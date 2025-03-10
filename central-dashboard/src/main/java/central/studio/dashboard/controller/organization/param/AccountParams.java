@@ -25,11 +25,9 @@
 package central.studio.dashboard.controller.organization.param;
 
 import central.data.organization.AccountInput;
-import central.util.Listx;
 import central.validation.Label;
 import central.validation.group.Insert;
 import central.validation.group.Update;
-import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -92,9 +90,8 @@ public class AccountParams {
     @NotNull
     private Boolean deleted;
 
-    @Valid
-    @Label("单位")
-    private List<AccountUnitParams> units;
+    @Label("组主键列表")
+    private List<String> groupIds;
 
     public AccountInput toInput() {
         return AccountInput.builder()
@@ -106,7 +103,7 @@ public class AccountParams {
                 .avatar(this.getAvatar())
                 .enabled(this.getEnabled())
                 .deleted(this.getDeleted())
-                .units(Listx.asStream(this.getUnits()).map(AccountUnitParams::toInput).toList())
+                .groupIds(this.getGroupIds())
                 .build();
     }
 }

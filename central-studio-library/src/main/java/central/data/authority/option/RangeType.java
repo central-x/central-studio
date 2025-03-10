@@ -39,18 +39,11 @@ import java.util.Objects;
 @AllArgsConstructor
 public enum RangeType implements OptionalEnum<String> {
     ACCOUNT("本人", "account"),
-    ACCOUNT_DEPARTMENT("本部门", "account_department"),
-    ACCOUNT_DEPARTMENT_RECURSION("本部门及子部门", "account_department_recursion"),
-    ACCOUNT_UNIT("本单位", "account_unit"),
-    ACCOUNT_UNIT_RECURSION("本单位及下级单位", "account_unit_recursion"),
+    ACCOUNT_GROUP("当前用户归属组", "account_group"),
+    ACCOUNT_GROUP_RECURSION("当前用户归属组（递归）", "account_group_recursion"),
 
-    DEPARTMENT("部门", "department"),
-    DEPARTMENT_RECURSION("部门（递归）", "department_recursion"),
-    UNIT("单位", "unit"),
-    UNIT_RECURSION("单位（递归）", "unit_recursion"),
-    AREA("行政区划", "area"),
-    AREA_RECURSION("行政区划（递归）", "area_recursion"),
-    ;
+    GROUP("用户组", "group"),
+    GROUP_RECURSION("用户组（递归）", "group_recursion");
 
     private final String name;
     private final String value;

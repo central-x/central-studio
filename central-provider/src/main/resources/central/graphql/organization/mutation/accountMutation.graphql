@@ -24,8 +24,8 @@ input AccountInput {
     deleted:                Boolean
     "用户配置"
     profile:                AccountProfileInput
-    "单位输入"
-    units:                 [AccountUnitInput]
+    "组主键列表"
+    groupIds:               [String]
 }
 
 """
@@ -41,9 +41,9 @@ input AccountProfileInput {
 """
 type AccountMutation {
     """
-    帐户单位关联关系修改
+    帐户组关联关系修改
     """
-    units: AccountUnitMutation
+    groups: AccountGroupMutation
 
     """
     保存数据

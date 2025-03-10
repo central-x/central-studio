@@ -103,7 +103,6 @@ public class AccountInput implements Serializable {
     @NotNull
     private AccountProfileInput profile;
 
-    @Valid
-    @Label("单位")
-    private List<AccountUnitInput> units;
+    @Label("组主键列表")
+    private List<String> groupIds;
 }

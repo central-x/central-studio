@@ -42,8 +42,8 @@ type Account implements Entity & Modifiable & Available & Deletable {
     "修改时间"
     modifyDate:             Timestamp!
 
-    "获取所属单位信息"
-    units(
+    "获取所属组信息"
+    groups(
         "数据量（不传的话，就返回所有数据）"
         limit: Long,
         "偏移量（跳过前 N 条数据）"
@@ -52,7 +52,7 @@ type Account implements Entity & Modifiable & Available & Deletable {
         conditions: [ConditionInput] = [],
         "数据列表"
         orders: [OrderInput] = []
-    ): [AccountUnit]
+    ): [AccountGroup]
 }
 
 """
@@ -68,9 +68,9 @@ type AccountProfile {
 """
 type AccountQuery {
     """
-    帐户与单位关联查询
+    帐户与组关联查询
     """
-    units: AccountUnitQuery
+    groups: AccountGroupQuery
 
     """
     查询数据

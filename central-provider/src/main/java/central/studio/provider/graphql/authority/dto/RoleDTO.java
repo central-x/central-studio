@@ -28,7 +28,7 @@ import central.starter.graphql.annotation.GraphQLGetter;
 import central.starter.graphql.annotation.GraphQLType;
 import central.studio.provider.database.persistence.authority.entity.RoleEntity;
 import central.studio.provider.graphql.organization.dto.AccountDTO;
-import central.studio.provider.graphql.organization.dto.UnitDTO;
+import central.studio.provider.graphql.organization.dto.GroupDTO;
 import central.studio.provider.graphql.saas.dto.ApplicationDTO;
 import lombok.EqualsAndHashCode;
 import org.dataloader.DataLoader;
@@ -53,7 +53,7 @@ public class RoleDTO extends RoleEntity {
 
     /// 单位信息
     @GraphQLGetter
-    public CompletableFuture<UnitDTO> getUnit(DataLoader<String, UnitDTO> loader) {
+    public CompletableFuture<GroupDTO> getUnit(DataLoader<String, GroupDTO> loader) {
         return loader.load(this.getUnitId());
     }
 

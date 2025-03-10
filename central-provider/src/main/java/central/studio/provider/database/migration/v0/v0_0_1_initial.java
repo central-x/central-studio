@@ -205,131 +205,6 @@ public class v0_0_1_initial extends Migration {
          **************************************************************************************************************/
 
         {
-            // 行政区划
-            var columns = List.of(
-                    Column.of("ID", true, SqlType.STRING, 32, "主键"),
-                    Column.of("PARENT_ID", SqlType.STRING, 32, "父区划主键"),
-                    Column.of("CODE", SqlType.STRING, 128, "标识"),
-                    Column.of("NAME", SqlType.STRING, 50, "名称"),
-                    Column.of("TYPE", SqlType.STRING, 32, "类型"),
-                    Column.of("ORDER", SqlType.INTEGER, "排序号"),
-                    Column.of("CREATOR_ID", SqlType.STRING, 36, "创建人主键"),
-                    Column.of("CREATE_DATE", SqlType.DATETIME, "创建时间"),
-                    Column.of("MODIFIER_ID", SqlType.STRING, 36, "更新人主键"),
-                    Column.of("MODIFY_DATE", SqlType.DATETIME, "更新时间"),
-                    Column.of("TENANT_CODE", SqlType.STRING, 32, "租户编码")
-            );
-
-            var indies = List.of(
-                    Index.of("X_OARE_PI", false, "PARENT_ID"),
-                    Index.of("X_OARE_CODE", false, "CODE")
-            );
-
-            var table = Table.of("X_ORG_AREA", "行政区划", columns, indies);
-
-            database.addTable(table);
-        }
-        {
-            // 单位
-            var columns = List.of(
-                    Column.of("ID", true, SqlType.STRING, 32, "主键"),
-                    Column.of("PARENT_ID", SqlType.STRING, 32, "父单位主键"),
-                    Column.of("CODE", SqlType.STRING, 128, "标识"),
-                    Column.of("NAME", SqlType.STRING, 50, "名称"),
-                    Column.of("AREA_ID", SqlType.STRING, 32, "行政区划主键"),
-                    Column.of("ORDER", SqlType.INTEGER, "排序号"),
-                    Column.of("CREATOR_ID", SqlType.STRING, 36, "创建人主键"),
-                    Column.of("CREATE_DATE", SqlType.DATETIME, "创建时间"),
-                    Column.of("MODIFIER_ID", SqlType.STRING, 36, "更新人主键"),
-                    Column.of("MODIFY_DATE", SqlType.DATETIME, "更新时间"),
-                    Column.of("TENANT_CODE", SqlType.STRING, 32, "租户编码")
-            );
-
-            var indies = List.of(
-                    Index.of("X_OUNI_PI", false, "PARENT_ID"),
-                    Index.of("X_OUNI_AI", false, "AREA_ID"),
-                    Index.of("X_OUNI_CODE", false, "CODE")
-            );
-
-            var table = Table.of("X_ORG_UNIT", "单位", columns, indies);
-
-            database.addTable(table);
-        }
-        {
-            // 部门
-            var columns = List.of(
-                    Column.of("ID", true, SqlType.STRING, 32, "主键"),
-                    Column.of("UNIT_ID", SqlType.STRING, 32, "单位主键"),
-                    Column.of("PARENT_ID", SqlType.STRING, 32, "父部门主键"),
-                    Column.of("CODE", SqlType.STRING, 128, "标识"),
-                    Column.of("NAME", SqlType.STRING, 50, "名称"),
-                    Column.of("ORDER", SqlType.INTEGER, "排序号"),
-                    Column.of("CREATOR_ID", SqlType.STRING, 36, "创建人主键"),
-                    Column.of("CREATE_DATE", SqlType.DATETIME, "创建时间"),
-                    Column.of("MODIFIER_ID", SqlType.STRING, 36, "更新人主键"),
-                    Column.of("MODIFY_DATE", SqlType.DATETIME, "更新时间"),
-                    Column.of("TENANT_CODE", SqlType.STRING, 32, "租户编码")
-            );
-
-            var indies = List.of(
-                    Index.of("X_ODEP_PI", false, "PARENT_ID"),
-                    Index.of("X_ODEP_UI", false, "UNIT_ID"),
-                    Index.of("X_ODEP_CODE", false, "CODE")
-            );
-
-            var table = Table.of("X_ORG_DEPARTMENT", "部门", columns, indies);
-
-            database.addTable(table);
-        }
-        {
-            // 职务
-            var columns = List.of(
-                    Column.of("ID", true, SqlType.STRING, 32, "主键"),
-                    Column.of("CODE", SqlType.STRING, 128, "标识"),
-                    Column.of("NAME", SqlType.STRING, 50, "名称"),
-                    Column.of("UNIT_ID", SqlType.STRING, 32, "单位主键"),
-                    Column.of("ORDER", SqlType.INTEGER, "排序号"),
-                    Column.of("CREATOR_ID", SqlType.STRING, 36, "创建人主键"),
-                    Column.of("CREATE_DATE", SqlType.DATETIME, "创建时间"),
-                    Column.of("MODIFIER_ID", SqlType.STRING, 36, "更新人主键"),
-                    Column.of("MODIFY_DATE", SqlType.DATETIME, "更新时间"),
-                    Column.of("TENANT_CODE", SqlType.STRING, 32, "租户编码")
-            );
-
-            var indies = List.of(
-                    Index.of("X_OPOS_CODE", false, "CODE"),
-                    Index.of("X_OPOS_UI", false, "UNIT_ID")
-            );
-
-            var table = Table.of("X_ORG_POST", "职务", columns, indies);
-
-            database.addTable(table);
-        }
-        {
-            // 职级
-            var columns = List.of(
-                    Column.of("ID", true, SqlType.STRING, 32, "主键"),
-                    Column.of("CODE", SqlType.STRING, 128, "标识"),
-                    Column.of("NAME", SqlType.STRING, 50, "名称"),
-                    Column.of("UNIT_ID", SqlType.STRING, 32, "单位主键"),
-                    Column.of("ORDER", SqlType.INTEGER, "排序号"),
-                    Column.of("CREATOR_ID", SqlType.STRING, 36, "创建人主键"),
-                    Column.of("CREATE_DATE", SqlType.DATETIME, "创建时间"),
-                    Column.of("MODIFIER_ID", SqlType.STRING, 36, "更新人主键"),
-                    Column.of("MODIFY_DATE", SqlType.DATETIME, "更新时间"),
-                    Column.of("TENANT_CODE", SqlType.STRING, 32, "租户编码")
-            );
-
-            var indies = List.of(
-                    Index.of("X_ORAN_CODE", false, "CODE"),
-                    Index.of("X_ORAN_UI", false, "UNIT_ID")
-            );
-
-            var table = Table.of("X_ORG_RANK", "职级", columns, indies);
-
-            database.addTable(table);
-        }
-        {
             // 帐户
             var columns = List.of(
                     Column.of("ID", true, SqlType.STRING, 32, "主键"),
@@ -362,50 +237,47 @@ public class v0_0_1_initial extends Migration {
             database.addTable(table);
         }
         {
-            // 帐户单位关联关系
+            // 组
             var columns = List.of(
                     Column.of("ID", true, SqlType.STRING, 32, "主键"),
-                    Column.of("ACCOUNT_ID", SqlType.STRING, 32, "帐户主键"),
-                    Column.of("UNIT_ID", SqlType.STRING, 32, "单位主键"),
-                    Column.of("RANK_ID", SqlType.STRING, 32, "职级主键"),
-                    Column.of("PRIMARY", SqlType.BOOLEAN, "是否主单位"),
+                    Column.of("PARENT_ID", SqlType.STRING, 32, "父组主键"),
+                    Column.of("CODE", SqlType.STRING, 128, "标识"),
+                    Column.of("NAME", SqlType.STRING, 50, "名称"),
+                    Column.of("TYPE", SqlType.STRING, 32, "类型"),
+                    Column.of("ORDER", SqlType.INTEGER, "排序号"),
                     Column.of("CREATOR_ID", SqlType.STRING, 36, "创建人主键"),
                     Column.of("CREATE_DATE", SqlType.DATETIME, "创建时间"),
+                    Column.of("MODIFIER_ID", SqlType.STRING, 36, "更新人主键"),
+                    Column.of("MODIFY_DATE", SqlType.DATETIME, "更新时间"),
                     Column.of("TENANT_CODE", SqlType.STRING, 32, "租户编码")
             );
 
             var indies = List.of(
-                    Index.of("X_OAU_AI", false, "ACCOUNT_ID"),
-                    Index.of("X_OAU_UI", false, "UNIT_ID"),
-                    Index.of("X_OAU_RI", false, "RANK_ID")
+                    Index.of("X_OGRUP_PI", false, "PARENT_ID"),
+                    Index.of("X_OGRUP_CODE", false, "CODE")
             );
 
-            var table = Table.of("X_ORG_ACCOUNT_UNIT", "帐户单位关联关系", columns, indies);
+            var table = Table.of("X_ORG_GROUP", "组", columns, indies);
 
             database.addTable(table);
         }
         {
-            // 帐户部门关联关系
+            // 帐户组关联关系
             var columns = List.of(
                     Column.of("ID", true, SqlType.STRING, 32, "主键"),
                     Column.of("ACCOUNT_ID", SqlType.STRING, 32, "帐户主键"),
-                    Column.of("UNIT_ID", SqlType.STRING, 32, "单位主键"),
-                    Column.of("DEPARTMENT_ID", SqlType.STRING, 32, "部门主键"),
-                    Column.of("POST_ID", SqlType.STRING, 32, "职务主键"),
-                    Column.of("PRIMARY", SqlType.BOOLEAN, "是否主单位"),
+                    Column.of("GROUP_ID", SqlType.STRING, 32, "组主键"),
                     Column.of("CREATOR_ID", SqlType.STRING, 36, "创建人主键"),
                     Column.of("CREATE_DATE", SqlType.DATETIME, "创建时间"),
                     Column.of("TENANT_CODE", SqlType.STRING, 32, "租户编码")
             );
 
             var indies = List.of(
-                    Index.of("X_OAD_AI", false, "ACCOUNT_ID"),
-                    Index.of("X_OAD_UI", false, "UNIT_ID"),
-                    Index.of("X_OAD_DI", false, "DEPARTMENT_ID"),
-                    Index.of("X_OAD_PI", false, "POST_ID")
+                    Index.of("X_OAGR_AI", false, "ACCOUNT_ID"),
+                    Index.of("X_OAGR_GI", false, "GROUP_ID")
             );
 
-            var table = Table.of("X_ORG_ACCOUNT_DEPARTMENT", "帐户部门关联关系", columns, indies);
+            var table = Table.of("X_ORG_ACCOUNT_GROUP", "帐户组关联关系", columns, indies);
 
             database.addTable(table);
         }
@@ -585,39 +457,14 @@ public class v0_0_1_initial extends Migration {
 
         // org
         {
-            var area = database.getTable("X_ORG_AREA");
-            if (area != null) {
-                area.drop();
+            var accountGroup = database.getTable("X_ORG_ACCOUNT_GROUP");
+            if (accountGroup != null) {
+                accountGroup.drop();
             }
 
-            var unit = database.getTable("X_ORG_UNIT");
-            if (unit != null) {
-                unit.drop();
-            }
-
-            var department = database.getTable("X_ORG_DEPARTMENT");
-            if (department != null) {
-                department.drop();
-            }
-
-            var post = database.getTable("X_ORG_POST");
-            if (post != null) {
-                post.drop();
-            }
-
-            var rank = database.getTable("X_ORG_RANK");
-            if (rank != null) {
-                rank.drop();
-            }
-
-            var accountUnit = database.getTable("X_ORG_ACCOUNT_UNIT");
-            if (accountUnit != null) {
-                accountUnit.drop();
-            }
-
-            var accountDepartment = database.getTable("X_ORG_ACCOUNT_DEPARTMENT");
-            if (accountDepartment != null) {
-                accountDepartment.drop();
+            var group = database.getTable("X_ORG_GROUP");
+            if (group != null) {
+                group.drop();
             }
         }
 

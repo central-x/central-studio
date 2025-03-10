@@ -29,9 +29,7 @@ import central.data.authority.RoleRangeInput;
 import central.data.authority.option.RangeCategory;
 import central.data.authority.option.RangeType;
 import central.data.organization.Account;
-import central.data.organization.Area;
-import central.data.organization.Department;
-import central.data.organization.Unit;
+import central.data.organization.Group;
 import central.sql.data.Entity;
 import central.validation.Enums;
 import central.validation.Label;
@@ -93,19 +91,11 @@ public class RoleRangeEntity extends Entity implements Tenantable {
     ///
     /// - [Account#getId()]
     ///     - [RangeType#ACCOUNT]
-    ///     - [RangeType#ACCOUNT_DEPARTMENT]
-    ///     - [RangeType#ACCOUNT_DEPARTMENT_RECURSION]
-    ///     - [RangeType#ACCOUNT_UNIT]
-    ///     - [RangeType#ACCOUNT_UNIT_RECURSION]
-    /// - [Department#getId()]
-    ///     - [RangeType#DEPARTMENT]
-    ///     - [RangeType#DEPARTMENT_RECURSION]
-    /// - [Unit#getId()]
-    ///     - [RangeType#UNIT]
-    ///     - [RangeType#UNIT_RECURSION]
-    /// - [Area#getId()]
-    ///     - [RangeType#AREA]
-    ///     - [RangeType#AREA_RECURSION]
+    ///     - [RangeType#ACCOUNT_GROUP]
+    ///     - [RangeType#ACCOUNT_GROUP_RECURSION]
+    /// - [Group#getId()]
+    ///     - [RangeType#GROUP]
+    ///     - [RangeType#GROUP_RECURSION]
     ///
     /// 如果授权分类是 [RangeCategory#DATA] 时，则为待授权的数据的主键
     @Label("数据主键")

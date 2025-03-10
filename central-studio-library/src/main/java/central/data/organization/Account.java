@@ -30,7 +30,6 @@ import central.bean.Nonnull;
 import central.bean.Nullable;
 import central.data.authority.Role;
 import central.sql.data.ModifiableEntity;
-import central.util.Listx;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -102,9 +101,9 @@ public class Account extends ModifiableEntity implements Available, Deletable {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     private AccountProfile profile;
 
-    /// 单列列表
+    /// 组列表
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private List<AccountUnit> units;
+    private List<Group> groups;
 
     /// 角色表
     @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -132,7 +131,6 @@ public class Account extends ModifiableEntity implements Available, Deletable {
                 .avatar(this.getAvatar())
                 .enabled(this.getEnabled())
                 .deleted(this.getDeleted())
-                .profile(this.getProfile().toInput())
-                .units(Listx.asStream(this.getUnits()).map(AccountUnit::toInput).map(AccountUnitInput.Builder::build).toList());
+                .profile(this.getProfile().toInput());
     }
 }

@@ -29,8 +29,7 @@ import central.starter.graphql.annotation.GraphQLGetter;
 import central.starter.graphql.annotation.GraphQLType;
 import central.studio.provider.database.persistence.authority.entity.RolePrincipalEntity;
 import central.studio.provider.graphql.organization.dto.AccountDTO;
-import central.studio.provider.graphql.organization.dto.DepartmentDTO;
-import central.studio.provider.graphql.organization.dto.UnitDTO;
+import central.studio.provider.graphql.organization.dto.GroupDTO;
 import central.studio.provider.graphql.saas.dto.ApplicationDTO;
 import lombok.EqualsAndHashCode;
 import org.dataloader.DataLoader;
@@ -73,18 +72,8 @@ public class RolePrincipalDTO extends RolePrincipalEntity {
 
     /// 单位信息（当 type 为 unit 时）
     @GraphQLGetter
-    public CompletableFuture<UnitDTO> getUnit(DataLoader<String, UnitDTO> loader) {
-        if (PrincipalType.resolve(this.getType()) == PrincipalType.UNIT) {
-            return loader.load(this.getPrincipalId());
-        } else {
-            return loader.load(null);
-        }
-    }
-
-    /// 部门信息（当 type 为 department 时）
-    @GraphQLGetter
-    public CompletableFuture<DepartmentDTO> getDepartment(DataLoader<String, DepartmentDTO> loader) {
-        if (PrincipalType.resolve(this.getType()) == PrincipalType.DEPARTMENT) {
+    public CompletableFuture<GroupDTO> getGroup(DataLoader<String, GroupDTO> loader) {
+        if (PrincipalType.resolve(this.getType()) == PrincipalType.GROUP) {
             return loader.load(this.getPrincipalId());
         } else {
             return loader.load(null);

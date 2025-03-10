@@ -25,11 +25,9 @@
 package central.studio.dashboard.controller.logging.query;
 
 import central.data.log.LogCollector;
-import central.data.organization.option.AreaType;
 import central.lang.Stringx;
 import central.sql.query.Conditions;
 import central.starter.web.query.PageQuery;
-import central.validation.Enums;
 import central.validation.Label;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -57,7 +55,6 @@ public class CollectorPageQuery extends PageQuery<LogCollector> {
     private String name;
 
     @Label("类型")
-    @Enums(value = AreaType.class)
     private String type;
 
     @Override

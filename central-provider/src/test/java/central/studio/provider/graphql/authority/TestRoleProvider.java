@@ -26,9 +26,8 @@ package central.studio.provider.graphql.authority;
 
 import central.data.authority.Role;
 import central.data.authority.RoleInput;
-import central.data.organization.AreaInput;
-import central.data.organization.UnitInput;
-import central.data.organization.option.AreaType;
+import central.data.organization.GroupInput;
+import central.data.organization.option.GroupType;
 import central.provider.graphql.authority.RoleProvider;
 import central.provider.scheduled.DataContext;
 import central.provider.scheduled.fetcher.DataFetcherType;
@@ -38,10 +37,8 @@ import central.sql.query.Conditions;
 import central.studio.provider.ProviderApplication;
 import central.studio.provider.database.persistence.authority.RolePersistence;
 import central.studio.provider.database.persistence.authority.entity.RoleEntity;
-import central.studio.provider.database.persistence.organization.AreaPersistence;
-import central.studio.provider.database.persistence.organization.UnitPersistence;
-import central.studio.provider.database.persistence.organization.entity.AreaEntity;
-import central.studio.provider.database.persistence.organization.entity.UnitEntity;
+import central.studio.provider.database.persistence.organization.GroupPersistence;
+import central.studio.provider.database.persistence.organization.entity.GroupEntity;
 import central.studio.provider.graphql.TestContext;
 import central.studio.provider.graphql.TestProvider;
 import central.util.Listx;
@@ -78,8 +75,7 @@ public class TestRoleProvider extends TestProvider {
     @BeforeAll
     public static void setup(@Autowired DataContext context,
                              @Autowired TestContext testContext,
-                             @Autowired UnitPersistence unitPersistence,
-                             @Autowired AreaPersistence areaPersistence) throws Exception {
+                             @Autowired GroupPersistence groupPersistence) throws Exception {
         SaasContainer container = null;
         while (container == null || container.getApplications().isEmpty()) {
             Thread.sleep(100);
@@ -87,31 +83,21 @@ public class TestRoleProvider extends TestProvider {
         }
 
         var tenant = testContext.getTenant();
-        var area = areaPersistence.insert(AreaInput.builder()
+        groupPersistence.insert(GroupInput.builder()
                 .parentId("")
                 .code("test")
-                .name("测试行政区划")
-                .type(AreaType.COUNTRY.getValue())
-                .order(0)
-                .build(), "syssa", tenant.getCode());
-
-        var unit = unitPersistence.insert(UnitInput.builder()
-                .parentId("")
-                .areaId(area.getId())
-                .code("test")
-                .name("测试单位")
+                .name("测试组")
+                .type(GroupType.UNIT)
                 .order(0)
                 .build(), "syssa", tenant.getCode());
     }
 
     @AfterAll
     public static void cleanup(@Autowired TestContext context,
-                               @Autowired UnitPersistence unitPersistence,
-                               @Autowired AreaPersistence areaPersistence) {
+                               @Autowired GroupPersistence groupPersistence) {
         var tenant = context.getTenant();
 
-        unitPersistence.deleteBy(Conditions.of(UnitEntity.class).eq(UnitEntity::getCode, "test"), tenant.getCode());
-        areaPersistence.deleteBy(Conditions.of(AreaEntity.class).eq(AreaEntity::getCode, "test"), tenant.getCode());
+        groupPersistence.deleteBy(Conditions.of(GroupEntity.class).eq(GroupEntity::getCode, "test"), tenant.getCode());
     }
 
     @AfterEach
@@ -124,10 +110,10 @@ public class TestRoleProvider extends TestProvider {
     }
 
     @Setter(onMethod_ = @Autowired)
-    private UnitPersistence unitPersistence;
+    private GroupPersistence groupPersistence;
 
-    public UnitEntity getUnit() {
-        return this.unitPersistence.findFirstBy(Columns.all(), Conditions.of(UnitEntity.class).eq(UnitEntity::getCode, "test"), null, this.context.getTenant().getCode());
+    public GroupEntity getGroup() {
+        return this.groupPersistence.findFirstBy(Columns.all(), Conditions.of(GroupEntity.class).eq(GroupEntity::getCode, "test"), null, this.context.getTenant().getCode());
     }
 
     /// @see RoleProvider#insert
@@ -140,11 +126,11 @@ public class TestRoleProvider extends TestProvider {
     public void case1() {
         var tenant = this.context.getTenant();
         var application = this.context.getApplication();
-        var unit = this.getUnit();
+        var group = this.getGroup();
 
         var input = RoleInput.builder()
                 .applicationId(application.getId())
-                .unitId(unit.getId())
+                .unitId(group.getId())
                 .code("test")
                 .name("测试角色")
                 .enabled(Boolean.TRUE)
@@ -229,11 +215,11 @@ public class TestRoleProvider extends TestProvider {
     public void case2() {
         var tenant = this.context.getTenant();
         var application = this.context.getApplication();
-        var unit = this.getUnit();
+        var group = this.getGroup();
 
         var input = RoleInput.builder()
                 .applicationId(application.getId())
-                .unitId(unit.getId())
+                .unitId(group.getId())
                 .code("test")
                 .name("测试角色")
                 .enabled(Boolean.TRUE)

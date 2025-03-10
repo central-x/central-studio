@@ -52,7 +52,7 @@ import java.util.List;
 ///
 /// @author Alan Yeh
 @Component
-@GraphQLSchema(path = "organization/mutation", types = {AccountDTO.class, AccountUnitMutation.class})
+@GraphQLSchema(path = "organization/mutation", types = {AccountDTO.class, AccountGroupMutation.class})
 public class AccountMutation {
 
     @Setter(onMethod_ = @Autowired)
@@ -134,11 +134,11 @@ public class AccountMutation {
     // 关联关系
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    /// Account Unit Mutation
+    /// Account Group Mutation
     ///
-    /// 帐户与单位关联关系修改
+    /// 帐户与组关联关系修改
     @GraphQLGetter
-    public AccountUnitMutation getUnits(@Autowired AccountUnitMutation mutation) {
+    public AccountGroupMutation getGroups(@Autowired AccountGroupMutation mutation) {
         return mutation;
     }
 }

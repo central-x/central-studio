@@ -36,51 +36,14 @@ import org.springframework.stereotype.Component;
 ///
 /// @author Alan Yeh
 @Component
-@GraphQLSchema(path = "organization", types = {AreaMutation.class, UnitMutation.class, DepartmentMutation.class, RankMutation.class, PostMutation.class, AccountMutation.class})
+@GraphQLSchema(path = "organization", types = {GroupMutation.class, AccountMutation.class, AccountGroupMutation.class})
 public class OrganizationMutation {
-    /// Area Mutation
-    ///
-    /// 行政区划修改
-    @GraphQLGetter
-    public AreaMutation getAreas(@Autowired AreaMutation mutation) {
-        return mutation;
-    }
 
-    /// Unit Mutation
+    /// Group Mutation
     ///
-    /// 单位修改
+    /// 组修改
     @GraphQLGetter
-    public UnitMutation getUnits(@Autowired UnitMutation mutation) {
-        return mutation;
-    }
-
-    /// Department Mutation
-    ///
-    /// 部门修改
-    ///
-    /// TODO 这个是不是应该放到 UnitMutation 下
-    @GraphQLGetter
-    public DepartmentMutation getDepartments(@Autowired DepartmentMutation mutation) {
-        return mutation;
-    }
-
-    /// Rank Mutation
-    ///
-    /// 职级修改
-    ///
-    /// TODO 这个是不是应该放到 UnitMutation 下
-    @GraphQLGetter
-    public RankMutation getRanks(@Autowired RankMutation mutation) {
-        return mutation;
-    }
-
-    /// Post Mutation
-    ///
-    /// 职务修改
-    ///
-    /// TODO 这个是不是应该放到 UnitMutation 下
-    @GraphQLGetter
-    public PostMutation getPosts(@Autowired PostMutation mutation) {
+    public GroupMutation getGroups(@Autowired GroupMutation mutation) {
         return mutation;
     }
 
@@ -89,6 +52,14 @@ public class OrganizationMutation {
     /// 帐户修改
     @GraphQLGetter
     public AccountMutation getAccounts(@Autowired AccountMutation mutation) {
+        return mutation;
+    }
+
+    /// AccountGroup Mutation
+    ///
+    /// 帐户组关联关系修改
+    @GraphQLGetter
+    public AccountGroupMutation getAccountGroups(@Autowired AccountGroupMutation mutation) {
         return mutation;
     }
 }

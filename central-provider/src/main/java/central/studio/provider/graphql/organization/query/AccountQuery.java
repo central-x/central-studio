@@ -59,7 +59,7 @@ import java.util.stream.Collectors;
 ///
 /// @author Alan Yeh
 @Component
-@GraphQLSchema(path = "organization/query", types = {AccountDTO.class, AccountUnitQuery.class})
+@GraphQLSchema(path = "organization/query", types = {AccountDTO.class, AccountGroupQuery.class})
 public class AccountQuery {
 
     @Setter(onMethod_ = @Autowired)
@@ -179,10 +179,10 @@ public class AccountQuery {
     // 关联查询
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    /// Account Unit Query
-    /// 帐户与单位关联关系查询
+    /// Account Group Query
+    /// 帐户与组关联关系查询
     @GraphQLGetter
-    public AccountUnitQuery getUnits(@Autowired AccountUnitQuery query) {
+    public AccountGroupQuery getGroups(@Autowired AccountGroupQuery query) {
         return query;
     }
 }

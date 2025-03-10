@@ -25,11 +25,9 @@
 package central.studio.dashboard.controller.identity.query;
 
 import central.data.identity.IdentityStrategy;
-import central.data.organization.option.AreaType;
 import central.lang.Stringx;
 import central.sql.query.Conditions;
 import central.starter.web.query.PageQuery;
-import central.validation.Enums;
 import central.validation.Label;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -52,7 +50,6 @@ public class StrategyPageQuery extends PageQuery<IdentityStrategy> {
     private String code;
 
     @Label("类型")
-    @Enums(value = AreaType.class)
     private String type;
 
     @Override

@@ -40,8 +40,7 @@ import java.util.Objects;
 public enum PrincipalType implements OptionalEnum<String> {
 
     ACCOUNT("个人", "account"),
-    UNIT("单位", "unit"),
-    DEPARTMENT("部门", "department");
+    GROUP("组", "group");
 
     private final String name;
     private final String value;

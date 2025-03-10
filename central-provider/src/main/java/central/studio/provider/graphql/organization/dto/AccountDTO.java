@@ -35,9 +35,9 @@ import central.starter.graphql.annotation.GraphQLType;
 import central.studio.provider.database.persistence.authority.RolePersistence;
 import central.studio.provider.database.persistence.organization.AccountPersistence;
 import central.studio.provider.database.persistence.organization.entity.AccountEntity;
-import central.studio.provider.database.persistence.organization.entity.AccountUnitEntity;
+import central.studio.provider.database.persistence.organization.entity.AccountGroupEntity;
 import central.studio.provider.graphql.authority.dto.RoleDTO;
-import central.studio.provider.graphql.organization.query.AccountUnitQuery;
+import central.studio.provider.graphql.organization.query.AccountGroupQuery;
 import central.util.Jsonx;
 import central.web.XForwardedHeaders;
 import graphql.schema.DataFetchingEnvironment;
@@ -90,15 +90,16 @@ public class AccountDTO extends AccountEntity implements DTO {
         return loader.load(this.getModifierId());
     }
 
-    /// 获取所属单位信息
+    /// 获取所属组信息
     @GraphQLGetter
-    public List<AccountUnitDTO> getUnits(@RequestParam(required = false) Long first,
-                                         @RequestParam(required = false) Long offset,
-                                         @RequestParam Conditions<AccountUnitDTO> conditions,
-                                         @RequestParam Orders<AccountUnitDTO> orders,
-                                         @RequestHeader(XForwardedHeaders.TENANT) String tenant,
-                                         @Autowired AccountUnitQuery query) {
-        return query.findBy(first, offset, Conditions.group(conditions).eq(AccountUnitEntity::getAccountId, this.getId()), orders, tenant);
+    public List<AccountGroupDTO> getGroups(DataFetchingEnvironment environment,
+                                          @RequestParam(required = false) Long first,
+                                          @RequestParam(required = false) Long offset,
+                                          @RequestParam Conditions<AccountGroupDTO> conditions,
+                                          @RequestParam Orders<AccountGroupDTO> orders,
+                                          @RequestHeader(XForwardedHeaders.TENANT) String tenant,
+                                          @Autowired AccountGroupQuery query) {
+        return query.findBy(environment, first, offset, Conditions.group(conditions).eq(AccountGroupEntity::getAccountId, this.getId()), orders, tenant);
     }
 
     /// 获取角色信息

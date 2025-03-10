@@ -32,9 +32,8 @@ import central.sql.query.Columns;
 import central.sql.query.Conditions;
 import central.sql.query.Orders;
 import central.studio.provider.ProviderProperties;
-import central.studio.provider.database.persistence.organization.entity.AccountDepartmentEntity;
 import central.studio.provider.database.persistence.organization.entity.AccountEntity;
-import central.studio.provider.database.persistence.organization.entity.AccountUnitEntity;
+import central.studio.provider.database.persistence.organization.entity.AccountGroupEntity;
 import central.studio.provider.database.persistence.organization.mapper.AccountMapper;
 import central.util.Listx;
 import central.validation.group.Insert;
@@ -68,10 +67,7 @@ public class AccountPersistence {
     private ProviderProperties properties;
 
     @Setter(onMethod_ = @Autowired)
-    private AccountDepartmentPersistence accountDepartmentPersistence;
-
-    @Setter(onMethod_ = @Autowired)
-    private AccountUnitPersistence accountUnitPersistence;
+    private AccountGroupPersistence accountGroupPersistence;
 
     /// 获取超级管理员帐号信息
     ///
@@ -315,8 +311,7 @@ public class AccountPersistence {
         var effected = this.mapper.deleteBy(Conditions.of(AccountEntity.class).in(AccountEntity::getId, ids).eq(AccountEntity::getTenantCode, tenant));
         if (effected > 0L) {
             // 级联删除
-            accountUnitPersistence.deleteBy(Conditions.of(AccountUnitEntity.class).in(AccountUnitEntity::getAccountId, ids), tenant);
-            accountDepartmentPersistence.deleteBy(Conditions.of(AccountDepartmentEntity.class).in(AccountDepartmentEntity::getAccountId, ids), tenant);
+            accountGroupPersistence.deleteBy(Conditions.of(AccountGroupEntity.class).in(AccountGroupEntity::getAccountId, ids), tenant);
         }
         return effected;
     }

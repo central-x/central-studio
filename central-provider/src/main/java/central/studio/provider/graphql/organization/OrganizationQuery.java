@@ -36,52 +36,14 @@ import org.springframework.stereotype.Component;
 ///
 /// @author Alan Yeh
 @Component
-@GraphQLSchema(path = "organization", types = {AreaQuery.class, UnitQuery.class, DepartmentQuery.class, RankQuery.class, PostQuery.class, AccountQuery.class})
+@GraphQLSchema(path = "organization", types = {GroupQuery.class, AccountQuery.class, AccountGroupQuery.class})
 public class OrganizationQuery {
 
-    /// Area Query
+    /// Group Query
     ///
-    /// 行政区划查询
+    /// 组查询
     @GraphQLGetter
-    public AreaQuery getAreas(@Autowired AreaQuery query) {
-        return query;
-    }
-
-    /// Unit Query
-    ///
-    /// 单位查询
-    @GraphQLGetter
-    public UnitQuery getUnits(@Autowired UnitQuery query) {
-        return query;
-    }
-
-    /// Department Query
-    ///
-    /// 部门查询
-    ///
-    /// TODO 这个是不是应该放到 UnitQuery 下
-    @GraphQLGetter
-    public DepartmentQuery getDepartments(@Autowired DepartmentQuery query) {
-        return query;
-    }
-
-    /// Rank Query
-    ///
-    /// 职级查询
-    ///
-    /// TODO 这个是不是应该放到 UnitQuery 下
-    @GraphQLGetter
-    public RankQuery getRanks(@Autowired RankQuery query) {
-        return query;
-    }
-
-    /// Post Query
-    ///
-    /// 职务查询
-    ///
-    /// TODO 这个是不是应该放到 UnitQuery 下
-    @GraphQLGetter
-    public PostQuery getPosts(@Autowired PostQuery query) {
+    public GroupQuery getGroups(@Autowired GroupQuery query) {
         return query;
     }
 
@@ -90,6 +52,14 @@ public class OrganizationQuery {
     /// 帐户查询
     @GraphQLGetter
     public AccountQuery getAccounts(@Autowired AccountQuery query) {
+        return query;
+    }
+
+    /// AccountGroup Query
+    ///
+    /// 帐户组关联关系查询
+    @GraphQLGetter
+    public AccountGroupQuery getAccountGroups(@Autowired AccountGroupQuery query) {
         return query;
     }
 }

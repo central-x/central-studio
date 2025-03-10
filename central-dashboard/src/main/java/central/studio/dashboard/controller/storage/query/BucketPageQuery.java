@@ -24,12 +24,10 @@
 
 package central.studio.dashboard.controller.storage.query;
 
-import central.data.organization.option.AreaType;
 import central.data.storage.StorageBucket;
 import central.lang.Stringx;
 import central.sql.query.Conditions;
 import central.starter.web.query.PageQuery;
-import central.validation.Enums;
 import central.validation.Label;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -60,7 +58,6 @@ public class BucketPageQuery extends PageQuery<StorageBucket> {
     private String code;
 
     @Label("类型")
-    @Enums(value = AreaType.class)
     private String type;
 
     @Override

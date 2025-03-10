@@ -25,11 +25,9 @@
 package central.studio.dashboard.controller.multicast.query;
 
 import central.data.multicast.MulticastBroadcaster;
-import central.data.organization.option.AreaType;
 import central.lang.Stringx;
 import central.sql.query.Conditions;
 import central.starter.web.query.PageQuery;
-import central.validation.Enums;
 import central.validation.Label;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -60,7 +58,6 @@ public class BroadcasterPageQuery extends PageQuery<MulticastBroadcaster> {
     private String code;
 
     @Label("类型")
-    @Enums(value = AreaType.class)
     private String type;
 
     @Override

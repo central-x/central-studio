@@ -28,8 +28,7 @@ import central.bean.Nonnull;
 import central.bean.Nullable;
 import central.data.authority.option.PrincipalType;
 import central.data.organization.Account;
-import central.data.organization.Department;
-import central.data.organization.Unit;
+import central.data.organization.Group;
 import central.data.saas.Application;
 import central.sql.data.Entity;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -89,12 +88,7 @@ public class RolePrincipal extends Entity {
     /// 单位信息（当 type 为 unit 时）
     @Nullable
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Unit unit;
-
-    /// 部门信息（当 type 为 department 时）
-    @Nullable
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Department department;
+    private Group group;
 
     /// 创建人信息
     @Nonnull

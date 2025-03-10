@@ -31,10 +31,8 @@ import central.data.authority.RolePrincipalInput;
 import central.data.authority.option.MenuType;
 import central.data.authority.option.PrincipalType;
 import central.data.organization.AccountInput;
-import central.data.organization.AreaInput;
-import central.data.organization.DepartmentInput;
-import central.data.organization.UnitInput;
-import central.data.organization.option.AreaType;
+import central.data.organization.GroupInput;
+import central.data.organization.option.GroupType;
 import central.provider.graphql.authority.RolePrincipalProvider;
 import central.provider.scheduled.DataContext;
 import central.provider.scheduled.fetcher.DataFetcherType;
@@ -49,13 +47,9 @@ import central.studio.provider.database.persistence.authority.entity.MenuEntity;
 import central.studio.provider.database.persistence.authority.entity.RoleEntity;
 import central.studio.provider.database.persistence.authority.entity.RolePrincipalEntity;
 import central.studio.provider.database.persistence.organization.AccountPersistence;
-import central.studio.provider.database.persistence.organization.AreaPersistence;
-import central.studio.provider.database.persistence.organization.DepartmentPersistence;
-import central.studio.provider.database.persistence.organization.UnitPersistence;
+import central.studio.provider.database.persistence.organization.GroupPersistence;
 import central.studio.provider.database.persistence.organization.entity.AccountEntity;
-import central.studio.provider.database.persistence.organization.entity.AreaEntity;
-import central.studio.provider.database.persistence.organization.entity.DepartmentEntity;
-import central.studio.provider.database.persistence.organization.entity.UnitEntity;
+import central.studio.provider.database.persistence.organization.entity.GroupEntity;
 import central.studio.provider.graphql.TestContext;
 import central.util.Listx;
 import lombok.Setter;
@@ -92,9 +86,7 @@ public class TestRolePrincipalProvider {
                              @Autowired MenuPersistence menuPersistence,
                              @Autowired RolePersistence rolePersistence,
                              @Autowired AccountPersistence accountPersistence,
-                             @Autowired DepartmentPersistence departmentPersistence,
-                             @Autowired UnitPersistence unitPersistence,
-                             @Autowired AreaPersistence areaPersistence) throws Exception {
+                             @Autowired GroupPersistence groupPersistence) throws Exception {
         SaasContainer container = null;
         while (container == null || container.getApplications().isEmpty()) {
             Thread.sleep(100);
@@ -126,27 +118,11 @@ public class TestRolePrincipalProvider {
                 .remark("测试角色")
                 .build(), "syssa", tenant.getCode());
 
-        var area = areaPersistence.insert(AreaInput.builder()
+        groupPersistence.insert(GroupInput.builder()
                 .parentId("")
                 .code("test")
-                .name("测试行政区划")
-                .type(AreaType.COUNTRY.getValue())
-                .order(0)
-                .build(), "syssa", tenant.getCode());
-
-        var unit = unitPersistence.insert(UnitInput.builder()
-                .parentId("")
-                .areaId(area.getId())
-                .code("test")
-                .name("测试单位")
-                .order(0)
-                .build(), "syssa", tenant.getCode());
-
-        var department = departmentPersistence.insert(DepartmentInput.builder()
-                .parentId("")
-                .unitId(unit.getId())
-                .code("test")
-                .name("测试部门")
+                .name("测试组")
+                .type(GroupType.UNIT)
                 .order(0)
                 .build(), "syssa", tenant.getCode());
 
@@ -163,20 +139,16 @@ public class TestRolePrincipalProvider {
 
     @AfterAll
     public static void cleanup(@Autowired TestContext testContext,
-                               @Autowired MenuPersistence menuPersistence,
-                               @Autowired RolePersistence rolePersistence,
-                               @Autowired AccountPersistence accountPersistence,
-                               @Autowired DepartmentPersistence departmentPersistence,
-                               @Autowired UnitPersistence unitPersistence,
-                               @Autowired AreaPersistence areaPersistence) {
+                              @Autowired MenuPersistence menuPersistence,
+                              @Autowired RolePersistence rolePersistence,
+                              @Autowired AccountPersistence accountPersistence,
+                              @Autowired GroupPersistence groupPersistence) {
         var tenant = testContext.getTenant();
 
         menuPersistence.deleteBy(Conditions.of(MenuEntity.class).eq(MenuEntity::getCode, "test"), tenant.getCode());
         rolePersistence.deleteBy(Conditions.of(RoleEntity.class).eq(RoleEntity::getCode, "test"), tenant.getCode());
         accountPersistence.deleteBy(Conditions.of(AccountEntity.class).eq(AccountEntity::getUsername, "test"), tenant.getCode());
-        areaPersistence.deleteBy(Conditions.of(AreaEntity.class).eq(AreaEntity::getCode, "test"), tenant.getCode());
-        unitPersistence.deleteBy(Conditions.of(UnitEntity.class).eq(UnitEntity::getCode, "test"), tenant.getCode());
-        departmentPersistence.deleteBy(Conditions.of(DepartmentEntity.class).eq(DepartmentEntity::getCode, "test"), tenant.getCode());
+        groupPersistence.deleteBy(Conditions.of(GroupEntity.class).eq(GroupEntity::getCode, "test"), tenant.getCode());
     }
 
     @AfterEach
@@ -202,17 +174,10 @@ public class TestRolePrincipalProvider {
     }
 
     @Setter(onMethod_ = @Autowired)
-    private UnitPersistence unitPersistence;
+    private GroupPersistence groupPersistence;
 
-    private UnitEntity getUnit() {
-        return unitPersistence.findFirstBy(Columns.all(), Conditions.of(UnitEntity.class).eq(UnitEntity::getCode, "test"), null, this.context.getTenant().getCode());
-    }
-
-    @Setter(onMethod_ = @Autowired)
-    private DepartmentPersistence departmentPersistence;
-
-    private DepartmentEntity getDepartment() {
-        return departmentPersistence.findFirstBy(Columns.all(), Conditions.of(DepartmentEntity.class).eq(DepartmentEntity::getCode, "test"), null, this.context.getTenant().getCode());
+    private GroupEntity getGroup() {
+        return groupPersistence.findFirstBy(Columns.all(), Conditions.of(GroupEntity.class).eq(GroupEntity::getCode, "test"), null, this.context.getTenant().getCode());
     }
 
     /// @see RolePrincipalProvider#insert
