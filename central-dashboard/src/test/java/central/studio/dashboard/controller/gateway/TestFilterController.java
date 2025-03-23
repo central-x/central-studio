@@ -57,7 +57,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT, classes = DashboardApplication.class)
 public class TestFilterController extends TestController {
 
-
     private static final String PATH = "/dashboard/api/gateway/filters";
 
     /// @see FilterController#add

@@ -81,10 +81,6 @@ public class RoleEntity extends ModifiableEntity implements Tenantable {
     @Size(min = 1, max = 50)
     private String name;
 
-    @Label("所属单位主键")
-    @Size(max = 32)
-    private String unitId;
-
     @Label("是否启用")
     @NotNull
     private Boolean enabled;
@@ -103,7 +99,6 @@ public class RoleEntity extends ModifiableEntity implements Tenantable {
         this.setApplicationId(input.getApplicationId());
         this.setCode(input.getCode());
         this.setName(input.getName());
-        this.setUnitId(input.getUnitId());
         this.setEnabled(input.getEnabled());
         this.setRemark(input.getRemark());
     }

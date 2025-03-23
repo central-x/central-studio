@@ -96,12 +96,6 @@ query AuthorizationProvider($accountId: String, $applicationId: String) {
                     code
                     name
                 }
-                unitId
-                unit {
-                    id
-                    code
-                    name
-                }
                 code
                 name
                 enabled

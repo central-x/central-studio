@@ -70,7 +70,7 @@ public class RolePrincipalDTO extends RolePrincipalEntity {
         }
     }
 
-    /// 单位信息（当 type 为 unit 时）
+    /// 组信息（当 type 为 group 时）
     @GraphQLGetter
     public CompletableFuture<GroupDTO> getGroup(DataLoader<String, GroupDTO> loader) {
         if (PrincipalType.resolve(this.getType()) == PrincipalType.GROUP) {

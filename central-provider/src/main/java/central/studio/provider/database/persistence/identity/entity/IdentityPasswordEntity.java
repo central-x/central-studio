@@ -85,5 +85,6 @@ public class IdentityPasswordEntity extends Entity implements Available, Tenanta
     public void fromInput(IdentityPasswordInput input) {
         this.setAccountId(input.getAccountId());
         this.setValue(Passwordx.encrypt(input.getValue()));
+        this.setEnabled(true);
     }
 }

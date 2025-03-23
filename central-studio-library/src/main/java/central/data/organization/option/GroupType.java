@@ -27,11 +27,10 @@ package central.data.organization.option;
 import central.bean.OptionalEnum;
 import central.lang.Arrayx;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonValue;
 import jakarta.annotation.Nullable;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-
-import java.util.Objects;
 
 /// 组类型
 ///
@@ -45,6 +44,7 @@ public enum GroupType implements OptionalEnum<String> {
     DEPARTMENT("部门", "department");
 
     private final String name;
+    @JsonValue
     private final String value;
 
     @Override
@@ -54,6 +54,6 @@ public enum GroupType implements OptionalEnum<String> {
 
     @JsonCreator
     public static @Nullable GroupType resolve(String value) {
-        return Arrayx.asStream(GroupType.values()).filter(it -> Objects.equals(it.getValue(), value)).findFirst().orElse(null);
+        return Arrayx.asStream(GroupType.values()).filter(it -> it.getValue().equalsIgnoreCase(value)).findFirst().orElse(null);
     }
 }

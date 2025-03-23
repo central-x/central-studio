@@ -29,12 +29,9 @@ query RolePrincipalProvider($id: String) {
                         username
                         name
                     }
-                    unit {
+                    group {
                         id
-                        name
-                    }
-                    department {
-                        id
+                        code
                         name
                     }
 
@@ -83,12 +80,9 @@ query RolePrincipalProvider($ids: [String]) {
                         username
                         name
                     }
-                    unit {
+                    group {
                         id
-                        name
-                    }
-                    department {
-                        id
+                        code
                         name
                     }
 
@@ -137,12 +131,9 @@ query RolePrincipalProvider($limit: Long, $offset: Long, $conditions: [Condition
                         username
                         name
                     }
-                    unit {
+                    group {
                         id
-                        name
-                    }
-                    department {
-                        id
+                        code
                         name
                     }
 
@@ -197,14 +188,6 @@ query RolePrincipalProvider($pageIndex: Long, $pageSize: Long, $conditions: [Con
                             account {
                                 id
                                 username
-                                name
-                            }
-                            unit {
-                                id
-                                name
-                            }
-                            department {
-                                id
                                 name
                             }
 
@@ -272,12 +255,9 @@ mutation RolePrincipalProvider($input: RolePrincipalInput, $operator: String) {
                         username
                         name
                     }
-                    unit {
+                    group {
                         id
-                        name
-                    }
-                    department {
-                        id
+                        code
                         name
                     }
 
@@ -326,12 +306,9 @@ mutation RolePrincipalProvider($inputs: [RolePrincipalInput], $operator: String)
                         username
                         name
                     }
-                    unit {
+                    group {
                         id
-                        name
-                    }
-                    department {
-                        id
+                        code
                         name
                     }
 

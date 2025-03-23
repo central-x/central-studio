@@ -43,4 +43,13 @@ public interface DataContext extends LifeCycle {
     /// @param <T>     数据类型
     /// @return 数据容器
     <T extends DataContainer> T getData(DataFetcherType fetcher);
+
+    /// 获取数据
+    ///
+    /// @param fetcher 数据获取器
+    /// @param <T>     数据类型
+    /// @return 数据容器
+    default <T extends DataContainer> T getData(DataFetcherType fetcher, Class<T> containerType) {
+        return getData(fetcher);
+    }
 }

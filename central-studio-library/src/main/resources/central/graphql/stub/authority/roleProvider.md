@@ -15,12 +15,6 @@ query RoleProvider($id: String) {
                     code
                     name
                 }
-                unitId
-                unit {
-                    id
-                    code
-                    name
-                }
                 code
                 name
                 enabled
@@ -64,12 +58,6 @@ query RoleProvider($ids: [String]) {
                     code
                     name
                 }
-                unitId
-                unit {
-                    id
-                    code
-                    name
-                }
                 code
                 name
                 enabled
@@ -109,12 +97,6 @@ query RoleProvider($limit: Long, $offset: Long, $conditions: [ConditionInput], $
                 id
                 applicationId
                 application {
-                    id
-                    code
-                    name
-                }
-                unitId
-                unit {
                     id
                     code
                     name
@@ -166,12 +148,6 @@ query RoleProvider($pageIndex: Long, $pageSize: Long, $conditions: [ConditionInp
                         id
                         applicationId
                         application {
-                            id
-                            code
-                            name
-                        }
-                        unitId
-                        unit {
                             id
                             code
                             name
@@ -236,12 +212,6 @@ mutation RoleProvider($input: RoleInput, $operator: String) {
                     code
                     name
                 }
-                unitId
-                unit {
-                    id
-                    code
-                    name
-                }
                 code
                 name
                 enabled
@@ -281,12 +251,6 @@ mutation RoleProvider($inputs: [RoleInput], $operator: String) {
                 id
                 applicationId
                 application {
-                    id
-                    code
-                    name
-                }
-                unitId
-                unit {
                     id
                     code
                     name
@@ -334,12 +298,6 @@ mutation RoleProvider($input: RoleInput, $operator: String) {
                     code
                     name
                 }
-                unitId
-                unit {
-                    id
-                    code
-                    name
-                }
                 code
                 name
                 enabled
@@ -379,12 +337,6 @@ mutation RoleProvider($inputs: [RoleInput], $operator: String) {
                 id
                 applicationId
                 application {
-                    id
-                    code
-                    name
-                }
-                unitId
-                unit {
                     id
                     code
                     name

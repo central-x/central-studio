@@ -127,6 +127,6 @@ public class IdentityStrategyMutation {
     @GraphQLFetcher
     public long deleteBy(@RequestParam Conditions<IdentityStrategyEntity> conditions,
                          @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
-        return this.deleteBy(conditions, tenant);
+        return this.persistence.deleteBy(conditions, tenant);
     }
 }

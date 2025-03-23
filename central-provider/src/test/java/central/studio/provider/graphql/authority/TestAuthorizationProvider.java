@@ -198,7 +198,6 @@ public class TestAuthorizationProvider {
                 .applicationId(application.getId())
                 .code("10000")
                 .name("测试角色")
-                .unitId("")
                 .enabled(Boolean.TRUE)
                 .remark("测试角色")
                 .build(), "syssa", tenant.getCode());

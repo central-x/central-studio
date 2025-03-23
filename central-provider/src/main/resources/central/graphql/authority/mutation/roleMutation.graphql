@@ -6,8 +6,6 @@ input RoleInput {
     id:                     ID
     "应用主键"
     applicationId:          String
-    "所属单位主键"
-    unitId:                 String
     "标识"
     code:                   String
     "名称"

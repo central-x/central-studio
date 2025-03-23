@@ -1,7 +1,7 @@
 """
 组
 """
-type Group implements Entity & Modifiable & Tenantable {
+type Group implements Entity & Modifiable {
     "主键"
     id:                     ID!
     "父组主键"
@@ -18,6 +18,17 @@ type Group implements Entity & Modifiable & Tenantable {
     order:                  Int!
     "租户标识"
     tenantCode:             String!
+    "子组"
+    children(
+        "数据量（不传的话，就返回所有数据）"
+        limit: Long,
+        "偏移量（跳过前 N 条数据）"
+        offset: Long,
+        "筛选条件"
+        conditions: [ConditionInput] = [],
+        "数据列表"
+        orders: [OrderInput] = []
+    ): [Group]
 
     "创建帐户信息"
     creator:                Account!

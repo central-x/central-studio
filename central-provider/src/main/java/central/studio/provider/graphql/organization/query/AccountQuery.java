@@ -158,7 +158,7 @@ public class AccountQuery {
                                             @RequestParam Orders<AccountDTO> orders,
                                             @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
         var columns = Columns.of(AccountDTO.class, environment.getSelectionSet().getFields().stream()
-                .filter(it -> "Page.data".equals(it.getParentField().getName()))
+                .filter(it -> "Page.data".equals(it.getParentField().getFullyQualifiedName()))
                 .map(SelectedField::getName).toList().toArray(new String[0]));
 
         var data = this.persistence.pageBy(pageIndex, pageSize, columns, conditions, orders, tenant);

@@ -24,11 +24,13 @@
 
 package central.studio.provider.database.persistence.organization.entity;
 
+import central.bean.Codeable;
 import central.bean.Tenantable;
 import central.data.organization.GroupInput;
 import central.data.organization.option.GroupType;
 import central.sql.data.ModifiableEntity;
 import central.sql.meta.annotation.Relation;
+import central.util.Objectx;
 import central.validation.Enums;
 import central.validation.Label;
 import jakarta.persistence.Id;
@@ -53,7 +55,7 @@ import java.io.Serial;
 @Table(name = "X_ORG_GROUP")
 @EqualsAndHashCode(callSuper = true)
 @Relation(alias = "parent", target = GroupEntity.class, property = "parentId")
-public class GroupEntity extends ModifiableEntity implements Tenantable {
+public class GroupEntity extends ModifiableEntity implements Codeable, Tenantable {
     @Serial
     private static final long serialVersionUID = 1L;
 
@@ -83,7 +85,7 @@ public class GroupEntity extends ModifiableEntity implements Tenantable {
     private String name;
 
     @Label("类型")
-    @NotBlank
+    @NotNull
     @Enums(GroupType.class)
     private String type;
 
@@ -98,7 +100,7 @@ public class GroupEntity extends ModifiableEntity implements Tenantable {
 
     public void fromInput(GroupInput input) {
         this.setId(input.getId());
-        this.setParentId(input.getParentId());
+        this.setParentId(Objectx.getOrDefault(input.getParentId(), ""));
         this.setCode(input.getCode());
         this.setName(input.getName());
         this.setType(input.getType().getValue());

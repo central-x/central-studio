@@ -51,10 +51,10 @@ public class TestIndexController extends TestController {
     ///
     /// 获取用户
     ///
-    /// @see IndexController#getAccount
+    /// @see SessionController#getAccount
     @Test
     public void case1(@Autowired MockMvc mvc) throws Exception {
-        var request = MockMvcRequestBuilders.get("/dashboard/api/account")
+        var request = MockMvcRequestBuilders.get("/dashboard/api/session/account")
                 .header(XForwardedHeaders.TENANT, "master")
                 .accept(MediaType.APPLICATION_JSON);
 
@@ -94,9 +94,9 @@ public class TestIndexController extends TestController {
     @Test
     public void case3(@Autowired MockMvc mvc, @Autowired CookieStore cookieStore) throws Exception {
         // 验证会话
-        var request = MockMvcRequestBuilders.get("/dashboard/api/account")
+        var request = MockMvcRequestBuilders.get("/dashboard/api/session/account")
                 .header(XForwardedHeaders.TENANT, "master")
-                .cookie(this.getSessionCookie("/dashboard/api/account", mvc, cookieStore))
+                .cookie(this.getSessionCookie("/dashboard/", mvc, cookieStore))
                 .accept(MediaType.APPLICATION_JSON);
 
         mvc.perform(request)

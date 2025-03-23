@@ -35,9 +35,9 @@ import central.provider.scheduled.fetcher.saas.SaasContainer;
 import central.starter.test.cookie.CookieStore;
 import central.studio.dashboard.DashboardApplication;
 import central.studio.dashboard.controller.TestController;
-import central.studio.dashboard.controller.authority.controller.MenuController;
-import central.studio.dashboard.controller.authority.param.MenuParams;
-import central.studio.dashboard.controller.authority.param.PermissionParams;
+import central.studio.dashboard.controller.applicational.authority.controller.MenuController;
+import central.studio.dashboard.controller.applicational.authority.param.MenuParams;
+import central.studio.dashboard.controller.applicational.authority.param.PermissionParams;
 import central.util.Jsonx;
 import central.util.Listx;
 import central.web.XForwardedHeaders;
@@ -132,6 +132,7 @@ public class TestMenuController extends TestController {
         var detailsRequest = MockMvcRequestBuilders.get(PATH + "/details")
                 .cookie(this.getSessionCookie(PATH + "/details", mvc, cookieStore))
                 .queryParam("id", body.getId())
+                .queryParam("applicationId", body.getApplicationId())
                 .header(XForwardedHeaders.TENANT, "master")
                 .accept(MediaType.APPLICATION_JSON);
 
@@ -178,6 +179,7 @@ public class TestMenuController extends TestController {
         var deleteRequest = MockMvcRequestBuilders.delete(PATH)
                 .cookie(this.getSessionCookie(PATH, mvc, cookieStore))
                 .queryParam("ids", body.getId())
+                .queryParam("applicationId", body.getApplicationId())
                 .header(XForwardedHeaders.TENANT, "master")
                 .accept(MediaType.APPLICATION_JSON);
 
@@ -273,6 +275,7 @@ public class TestMenuController extends TestController {
         var detailsRequest = MockMvcRequestBuilders.get(PATH + "/details")
                 .cookie(this.getSessionCookie(PATH + "/details", mvc, cookieStore))
                 .queryParam("id", body.getId())
+                .queryParam("applicationId", body.getApplicationId())
                 .header(XForwardedHeaders.TENANT, "master")
                 .accept(MediaType.APPLICATION_JSON);
 
@@ -295,6 +298,7 @@ public class TestMenuController extends TestController {
         var deleteRequest = MockMvcRequestBuilders.delete(PATH)
                 .cookie(this.getSessionCookie(PATH, mvc, cookieStore))
                 .queryParam("ids", body.getId())
+                .queryParam("applicationId", body.getApplicationId())
                 .header(XForwardedHeaders.TENANT, "master")
                 .accept(MediaType.APPLICATION_JSON);
 
@@ -428,6 +432,7 @@ public class TestMenuController extends TestController {
         var deletePermissionRequest = MockMvcRequestBuilders.delete(PATH + "/permissions")
                 .cookie(this.getSessionCookie(PATH + "/permissions", mvc, cookieStore))
                 .queryParam("ids", permissionBody.getId())
+                .queryParam("applicationId", body.getApplicationId())
                 .header(XForwardedHeaders.TENANT, "master")
                 .accept(MediaType.APPLICATION_JSON);
 
@@ -441,6 +446,7 @@ public class TestMenuController extends TestController {
         var deleteRequest = MockMvcRequestBuilders.delete(PATH)
                 .cookie(this.getSessionCookie(PATH, mvc, cookieStore))
                 .queryParam("ids", body.getId())
+                .queryParam("applicationId", body.getApplicationId())
                 .header(XForwardedHeaders.TENANT, "master")
                 .accept(MediaType.APPLICATION_JSON);
 

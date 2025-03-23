@@ -1,7 +1,7 @@
 """
 帐户组关联关系
 """
-type AccountGroup implements Entity & Tenantable {
+type AccountGroup implements Entity {
     "主键"
     id:                     ID!
     "帐户主键"
@@ -15,6 +15,19 @@ type AccountGroup implements Entity & Tenantable {
     account:                Account!
     "组信息"
     group:                  Group!
+
+    "创建帐户信息"
+    creator:                Account!
+    "创建帐户主键"
+    creatorId:              String!
+    "创建时间"
+    createDate:             Timestamp!
+    "修改帐户信息"
+    modifier:               Account!
+    "修改帐户主键"
+    modifierId:             String!
+    "修改时间"
+    modifyDate:             Timestamp!
 }
 
 """

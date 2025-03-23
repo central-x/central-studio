@@ -71,10 +71,6 @@ public class RoleInput implements Serializable {
     @Size(min = 1, max = 50)
     private String name;
 
-    @Label("所属单位主键")
-    @Size(max = 32)
-    private String unitId;
-
     @Label("是否启用")
     @NotNull
     private Boolean enabled;

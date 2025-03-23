@@ -114,6 +114,8 @@ public class Application extends ModifiableEntity implements Codeable, Available
                 .logo(this.getLogo())
                 .url(this.getUrl())
                 .contextPath(this.getContextPath())
+                .businessView(this.getBusinessView())
+                .consoleView(this.getConsoleView())
                 .secret(this.getSecret())
                 .enabled(this.getEnabled())
                 .remark(this.getRemark())

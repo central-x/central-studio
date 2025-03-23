@@ -10,7 +10,7 @@
     "permissions": {},
     "children": [
       {
-        "code": "system:dictionary",
+        "code": "dictionary",
         "name": "字典管理",
         "icon": "",
         "url": "@/system/dictionary",
@@ -18,16 +18,16 @@
         "enabled": true,
         "order": 0,
         "permissions": {
-          "system:dictionary:view": "查看",
-          "system:dictionary:add": "新增",
-          "system:dictionary:delete": "删除",
-          "system:dictionary:edit": "编辑",
-          "system:dictionary:disable": "禁用",
-          "system:dictionary:enable": "启用"
+          "view": "查看",
+          "add": "新增",
+          "delete": "删除",
+          "edit": "编辑",
+          "disable": "禁用",
+          "enable": "启用"
         }
       },
       {
-        "code": "system:database",
+        "code": "database",
         "name": "系统角色管理",
         "icon": "",
         "url": "@/system/database",
@@ -35,12 +35,12 @@
         "enabled": true,
         "order": 1,
         "permissions": {
-          "system:database:view": "查看",
-          "system:database:add": "新增",
-          "system:database:delete": "删除",
-          "system:database:edit": "编辑",
-          "system:database:disable": "禁用",
-          "system:database:enable": "启用"
+          "view": "查看",
+          "add": "新增",
+          "delete": "删除",
+          "edit": "编辑",
+          "disable": "禁用",
+          "enable": "启用"
         }
       }
     ]

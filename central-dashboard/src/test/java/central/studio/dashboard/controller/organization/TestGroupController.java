@@ -103,7 +103,7 @@ public class TestGroupController extends TestController {
                 .andExpect(jsonPath("$.id").value(body.getId()))
                 .andExpect(jsonPath("$.code").value(body.getCode()))
                 .andExpect(jsonPath("$.name").value(body.getName()))
-                .andExpect(jsonPath("$.type").value(body.getType()));
+                .andExpect(jsonPath("$.type").value(body.getType().getValue()));
 
         // 分页查询
         var listRequest = MockMvcRequestBuilders.get(PATH + "/page")
@@ -123,7 +123,7 @@ public class TestGroupController extends TestController {
                 .andExpect(jsonPath("$.data[0].id").value(body.getId()))
                 .andExpect(jsonPath("$.data[0].code").value(body.getCode()))
                 .andExpect(jsonPath("$.data[0].name").value(body.getName()))
-                .andExpect(jsonPath("$.data[0].type").value(body.getType()));
+                .andExpect(jsonPath("$.data[0].type").value(body.getType().getValue()));
 
         // 删除数据
         var deleteRequest = MockMvcRequestBuilders.delete(PATH)
@@ -193,7 +193,7 @@ public class TestGroupController extends TestController {
                 .andExpect(jsonPath("$.id").value(body.getId()))
                 .andExpect(jsonPath("$.code").value(body.getCode()))
                 .andExpect(jsonPath("$.name").value("CentralX Updated"))
-                .andExpect(jsonPath("$.type").value(body.getType()));
+                .andExpect(jsonPath("$.type").value(body.getType().getValue()));
 
         // 详情查询(更新了 name 属性)
         var detailsRequest = MockMvcRequestBuilders.get(PATH + "/details")
@@ -209,7 +209,7 @@ public class TestGroupController extends TestController {
                 .andExpect(jsonPath("$.id").value(body.getId()))
                 .andExpect(jsonPath("$.code").value(body.getCode()))
                 .andExpect(jsonPath("$.name").value("CentralX Updated"))
-                .andExpect(jsonPath("$.type").value(body.getType()));
+                .andExpect(jsonPath("$.type").value(body.getType().getValue()));
 
         // 删除数据
         var deleteRequest = MockMvcRequestBuilders.delete(PATH)

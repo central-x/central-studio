@@ -110,7 +110,6 @@ public class v0_0_1_initial extends Migration {
                     Column.of("APPLICATION_ID", SqlType.STRING, 32, "应用主键"),
                     Column.of("CODE", SqlType.STRING, 128, "标识"),
                     Column.of("NAME", SqlType.STRING, 50, "名称"),
-                    Column.of("UNIT_ID", SqlType.STRING, 32, "单位主键"),
                     Column.of("ENABLED", SqlType.BOOLEAN, "是否启用"),
                     Column.of("REMARK", SqlType.STRING, 1024, "备注"),
                     Column.of("CREATOR_ID", SqlType.STRING, 36, "创建人主键"),
@@ -121,8 +120,7 @@ public class v0_0_1_initial extends Migration {
             );
 
             var indies = List.of(
-                    Index.of("X_AROL_CODE", false, "CODE"),
-                    Index.of("X_AROL_UI", false, "UNIT_ID")
+                    Index.of("X_AROL_CODE", false, "CODE")
             );
 
             var table = Table.of("X_AUTH_ROLE", "角色", columns, indies);

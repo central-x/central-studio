@@ -85,7 +85,7 @@ public class RolePrincipal extends Entity {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     private Account account;
 
-    /// 单位信息（当 type 为 unit 时）
+    /// 单位信息（当 type 为 group 时）
     @Nullable
     @JsonInclude(JsonInclude.Include.NON_NULL)
     private Group group;

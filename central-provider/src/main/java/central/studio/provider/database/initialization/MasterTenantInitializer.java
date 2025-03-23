@@ -70,8 +70,7 @@ public class MasterTenantInitializer {
         var dashboardApp = new ApplicationEntity();
         dashboardApp.setId("y9llwWofojZAtx71JP1");
         dashboardApp.setCode("dashboard");
-//        dashboardApp.setName("控制中心");
-        dashboardApp.setName("记事本");
+        dashboardApp.setName("控制中心");
         dashboardApp.setLogoBytes(IOStreamx.readBytes(Thread.currentThread().getContextClassLoader().getResourceAsStream("central/logo/clipboard.png")));
         dashboardApp.setUrl("http://central-dashboard");
         dashboardApp.setContextPath("/dashboard/");
@@ -87,8 +86,7 @@ public class MasterTenantInitializer {
         var saasApp = new ApplicationEntity();
         saasApp.setId("UFQG4uh6DtrT4AgLA4Z");
         saasApp.setCode("saas");
-//        saasApp.setName("租户中心");
-        saasApp.setName("浏览器");
+        saasApp.setName("租户中心");
         saasApp.setLogoBytes(IOStreamx.readBytes(Thread.currentThread().getContextClassLoader().getResourceAsStream("central/logo/browser.png")));
         saasApp.setUrl("http://central-saas");
         saasApp.setContextPath("/saas/");
@@ -104,7 +102,7 @@ public class MasterTenantInitializer {
         var identityApp = new ApplicationEntity();
         identityApp.setId("v788o67covIaDMn67mN");
         identityApp.setCode("identity");
-        identityApp.setName("日历");
+        identityApp.setName("认证中心");
         identityApp.setLogoBytes(IOStreamx.readBytes(Thread.currentThread().getContextClassLoader().getResourceAsStream("central/logo/calendar.png")));
         identityApp.setUrl("http://central-identity");
         identityApp.setContextPath("/identity/");
@@ -120,7 +118,7 @@ public class MasterTenantInitializer {
         var storageApp = new ApplicationEntity();
         storageApp.setId("hrnxjZFkYK4P34EZBy2");
         storageApp.setCode("storage");
-        storageApp.setName("记事本");
+        storageApp.setName("存储中心");
         storageApp.setLogoBytes(IOStreamx.readBytes(Thread.currentThread().getContextClassLoader().getResourceAsStream("central/logo/clipboard.png")));
         storageApp.setUrl("http://central-storage");
         storageApp.setContextPath("/storage/");
@@ -136,7 +134,7 @@ public class MasterTenantInitializer {
         var multicastApp = new ApplicationEntity();
         multicastApp.setId("5HjlG6lusTufjoRapw");
         multicastApp.setCode("multicast");
-        multicastApp.setName("时钟");
+        multicastApp.setName("广播中心");
         multicastApp.setLogoBytes(IOStreamx.readBytes(Thread.currentThread().getContextClassLoader().getResourceAsStream("central/logo/clock.png")));
         multicastApp.setUrl("http://central-multicast");
         multicastApp.setContextPath("/multicast/");
@@ -152,7 +150,7 @@ public class MasterTenantInitializer {
         var gatewayApp = new ApplicationEntity();
         gatewayApp.setId("4yus43AGTA7kzyrDbbG");
         gatewayApp.setCode("gateway");
-        gatewayApp.setName("联系人");
+        gatewayApp.setName("网关中心");
         gatewayApp.setLogoBytes(IOStreamx.readBytes(Thread.currentThread().getContextClassLoader().getResourceAsStream("central/logo/contract.png")));
         gatewayApp.setUrl("http://central-gateway");
         gatewayApp.setContextPath("/gateway/");
@@ -168,7 +166,7 @@ public class MasterTenantInitializer {
         var loggingApp = new ApplicationEntity();
         loggingApp.setId("E3ukoTKWy965y453ZI6");
         loggingApp.setCode("logging");
-        loggingApp.setName("邮箱");
+        loggingApp.setName("日志中心");
         loggingApp.setLogoBytes(IOStreamx.readBytes(Thread.currentThread().getContextClassLoader().getResourceAsStream("central/logo/email.png")));
         loggingApp.setUrl("http://central-logging");
         loggingApp.setContextPath("/logging/");
@@ -282,7 +280,15 @@ public class MasterTenantInitializer {
         gatewayAppRel.setPrimary(Boolean.FALSE);
         gatewayAppRel.updateCreator("syssa");
 
+        var loggingAppRel = new TenantApplicationEntity();
+        loggingAppRel.setId("L1kpkzehI9oofBw2Eb1");
+        loggingAppRel.setTenantId(masterTenant.getId());
+        loggingAppRel.setApplicationId(applications.get("logging").getId());
+        loggingAppRel.setEnabled(Boolean.TRUE);
+        loggingAppRel.setPrimary(Boolean.FALSE);
+        loggingAppRel.updateCreator("syssa");
+
         var relMapper = this.executor.getMapper(TenantApplicationMapper.class);
-        relMapper.insertBatch(List.of(dashboardAppRel, tenantAppRel, identityAppRel, storageAppRel, multicastAppRel, gatewayAppRel));
+        relMapper.insertBatch(List.of(dashboardAppRel, tenantAppRel, identityAppRel, storageAppRel, multicastAppRel, gatewayAppRel, loggingAppRel));
     }
 }

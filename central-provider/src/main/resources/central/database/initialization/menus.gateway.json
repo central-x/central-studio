@@ -18,12 +18,12 @@
         "enabled": true,
         "order": 0,
         "permissions": {
-          "filter:view": "查看",
-          "filter:add": "新增",
-          "filter:delete": "删除",
-          "filter:edit": "编辑",
-          "filter:disable": "禁用",
-          "filter:enable": "启用"
+          "view": "查看",
+          "add": "新增",
+          "delete": "删除",
+          "edit": "编辑",
+          "disable": "禁用",
+          "enable": "启用"
         }
       },
       {
@@ -37,7 +37,7 @@
         "permissions": {},
         "children": [
           {
-            "code": "open:api",
+            "code": "api",
             "name": "接口管理",
             "icon": "",
             "url": "@/gateway/open/api",
@@ -45,15 +45,16 @@
             "enabled": true,
             "order": 0,
             "permissions": {
-              "open:api:view": "查看",
-              "open:api:add": "新增",
-              "open:api:delete": "删除",
-              "open:api:edit": "编辑",
-              "open:api:disable": "禁用",
-              "open:api:enable": "启用"
+              "view": "查看",
+              "add": "新增",
+              "delete": "删除",
+              "edit": "编辑",
+              "disable": "禁用",
+              "enable": "启用"
             }
-          },{
-            "code": "open:subscriber",
+          },
+          {
+            "code": "subscriber",
             "name": "订阅管理",
             "icon": "",
             "url": "@/gateway/open/subscriber",
@@ -61,12 +62,12 @@
             "enabled": true,
             "order": 1,
             "permissions": {
-              "open:subscriber:view": "查看",
-              "open:subscriber:add": "新增",
-              "open:subscriber:delete": "删除",
-              "open:subscriber:edit": "编辑",
-              "open:subscriber:disable": "禁用",
-              "open:subscriber:enable": "启用"
+              "view": "查看",
+              "add": "新增",
+              "delete": "删除",
+              "edit": "编辑",
+              "disable": "禁用",
+              "enable": "启用"
             }
           }
         ]

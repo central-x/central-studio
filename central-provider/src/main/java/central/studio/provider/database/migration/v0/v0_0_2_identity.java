@@ -47,6 +47,7 @@ public class v0_0_2_identity extends Migration {
                     Column.of("ID", true, SqlType.STRING, 32, "主键"),
                     Column.of("ACCOUNT_ID", SqlType.STRING, 36, "帐户主键"),
                     Column.of("VALUE", SqlType.STRING, 256, "密码"),
+                    Column.of("ENABLED", SqlType.BOOLEAN, "是否有效"),
                     Column.of("CREATOR_ID", SqlType.STRING, 36, "创建人主键"),
                     Column.of("CREATE_DATE", SqlType.DATETIME, "创建时间"),
                     Column.of("TENANT_CODE", SqlType.STRING, 32, "租户编码")

@@ -73,7 +73,7 @@ public class GroupInput implements Serializable {
     private String name;
 
     @Label("类型")
-    @NotBlank
+    @NotNull
     private GroupType type;
 
     @Label("排序号")

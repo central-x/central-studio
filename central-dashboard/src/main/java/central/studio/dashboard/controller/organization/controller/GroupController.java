@@ -52,10 +52,10 @@ public class GroupController {
 
     /// 权限
     public interface Permissions {
-        String VIEW = "organization:group:view";
-        String ADD = "organization:group:add";
-        String EDIT = "organization:group:edit";
-        String DELETE = "organization:group:delete";
+        String VIEW = "dashboard:organization:group:view";
+        String ADD = "dashboard:organization:group:add";
+        String EDIT = "dashboard:organization:group:edit";
+        String DELETE = "dashboard:organization:group:delete";
     }
 
     @Setter(onMethod_ = @Autowired)

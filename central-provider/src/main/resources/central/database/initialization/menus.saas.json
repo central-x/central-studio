@@ -18,12 +18,12 @@
         "enabled": true,
         "order": 0,
         "permissions": {
-          "tenant:view": "查看",
-          "tenant:add": "新增",
-          "tenant:delete": "删除",
-          "tenant:edit": "编辑",
-          "tenant:disable": "禁用",
-          "tenant:enable": "启用"
+          "view": "查看",
+          "add": "新增",
+          "delete": "删除",
+          "edit": "编辑",
+          "disable": "禁用",
+          "enable": "启用"
         }
       },
       {
@@ -35,12 +35,12 @@
         "enabled": true,
         "order": 1,
         "permissions": {
-          "application:view": "查看",
-          "application:add": "新增",
-          "application:delete": "删除",
-          "application:edit": "编辑",
-          "application:disable": "禁用",
-          "application:enable": "启用"
+          "view": "查看",
+          "add": "新增",
+          "delete": "删除",
+          "edit": "编辑",
+          "disable": "禁用",
+          "enable": "启用"
         }
       }
     ]

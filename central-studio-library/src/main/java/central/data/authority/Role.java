@@ -26,7 +26,6 @@ package central.data.authority;
 
 import central.bean.*;
 import central.data.organization.Account;
-import central.data.organization.Group;
 import central.data.saas.Application;
 import central.sql.data.ModifiableEntity;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -65,16 +64,6 @@ public class Role extends ModifiableEntity implements Codeable, Available, Remar
     @Nonnull
     private String name;
 
-    /// 所属单位主键
-    /// 如果为空，则该角色属于系统角色
-    @Nullable
-    private String unitId;
-
-    /// 所属单位信息
-    @Nullable
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Group group;
-
     /// 是否启用
     @Nonnull
     private Boolean enabled;
@@ -99,7 +88,6 @@ public class Role extends ModifiableEntity implements Codeable, Available, Remar
                 .applicationId(this.getApplicationId())
                 .code(this.getCode())
                 .name(this.getName())
-                .unitId(this.getUnitId())
                 .enabled(this.getEnabled())
                 .remark(this.getRemark());
     }

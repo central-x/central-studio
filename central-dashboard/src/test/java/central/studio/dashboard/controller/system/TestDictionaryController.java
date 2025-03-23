@@ -33,7 +33,7 @@ import central.provider.scheduled.fetcher.saas.SaasContainer;
 import central.starter.test.cookie.CookieStore;
 import central.studio.dashboard.DashboardApplication;
 import central.studio.dashboard.controller.TestController;
-import central.studio.dashboard.controller.system.controller.DictionaryController;
+import central.studio.dashboard.controller.applicational.system.controller.DictionaryController;
 import central.util.Jsonx;
 import central.util.Listx;
 import central.util.Mapx;

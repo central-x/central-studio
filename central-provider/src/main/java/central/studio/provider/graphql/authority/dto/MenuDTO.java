@@ -77,7 +77,9 @@ public class MenuDTO extends MenuEntity implements DTO {
     @GraphQLGetter
     public List<MenuDTO> getChildren(DataFetchingEnvironment environment,
                                      @Autowired MenuPersistence persistence,
-                                     @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
+                                     @RequestHeader(XForwardedHeaders.TENANT) String tenant,
+                                     DataLoader<String, MenuDTO> loader) {
+        
         var columns = Columns.of(MenuDTO.class, environment.getSelectionSet().getFields().stream()
                 .filter(it -> "children".equals(it.getParentField().getName()))
                 .map(SelectedField::getName).toList().toArray(new String[0]));

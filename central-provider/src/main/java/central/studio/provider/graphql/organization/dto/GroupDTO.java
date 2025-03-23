@@ -25,14 +25,24 @@
 package central.studio.provider.graphql.organization.dto;
 
 import central.provider.graphql.DTO;
+import central.sql.query.Columns;
+import central.sql.query.Conditions;
+import central.sql.query.Orders;
 import central.starter.graphql.annotation.GraphQLGetter;
 import central.starter.graphql.annotation.GraphQLType;
-import central.studio.provider.database.persistence.organization.entity.AccountEntity;
+import central.studio.provider.database.persistence.organization.GroupPersistence;
 import central.studio.provider.database.persistence.organization.entity.GroupEntity;
+import central.web.XForwardedHeaders;
+import graphql.schema.DataFetchingEnvironment;
+import graphql.schema.SelectedField;
 import lombok.EqualsAndHashCode;
 import org.dataloader.DataLoader;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.io.Serial;
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 /// 组信息
@@ -48,6 +58,23 @@ public class GroupDTO extends GroupEntity implements DTO {
     @GraphQLGetter
     public CompletableFuture<GroupDTO> getParent(DataLoader<String, GroupDTO> loader) {
         return loader.load(this.getParentId());
+    }
+
+    /// 获取子组
+    @GraphQLGetter
+    public List<GroupDTO> getChildren(DataFetchingEnvironment environment,
+                                      @RequestParam(required = false) Long limit,
+                                      @RequestParam(required = false) Long offset,
+                                      @RequestParam Conditions<GroupDTO> conditions,
+                                      @RequestParam Orders<GroupDTO> orders,
+                                      @RequestHeader(XForwardedHeaders.TENANT) String tenant,
+                                      @Autowired GroupPersistence persistence) {
+        var columns = Columns.of(GroupDTO.class, environment.getSelectionSet().getFields().stream()
+                .filter(it -> "groups".equals(it.getParentField().getName()))
+                .map(SelectedField::getName).toList().toArray(new String[0]));
+
+        var data = persistence.findBy(limit, offset, columns, Conditions.group(conditions).eq("parent.id", this.getId()), orders, tenant);
+        return DTO.wrap(data, GroupDTO.class);
     }
 
     /// 创建人信息

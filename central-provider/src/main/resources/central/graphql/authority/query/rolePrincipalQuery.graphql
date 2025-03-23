@@ -14,14 +14,12 @@ type RolePrincipal implements Entity {
     role:                   Role!
     "授权主体主键"
     principalId:            String
-    "类型（个人: account, 单位: unit, 部门: department）"
+    "类型（个人: account, 用户组: group）"
     type:                   String!
     "帐号信息（当 type 为 account 时）"
     account:                Account
-    "单位信息（当 type 为 unit 时）"
-    unit:                   Unit
-    "部门信息（当 type 为 department 时）"
-    department:             Department
+    "组信息（当 type 为 group 时）"
+    group:                  Group
 
     "创建帐户信息"
     creator:                Account!

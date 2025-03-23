@@ -26,6 +26,7 @@ package central.provider.scheduled;
 
 import central.lang.reflect.TypeRef;
 import central.util.Jsonx;
+import jakarta.annotation.Nullable;
 import lombok.Getter;
 
 import java.io.Serial;
@@ -42,7 +43,9 @@ public abstract class DataContainer implements Serializable {
     @Getter
     private final long timestamp = System.currentTimeMillis();
 
-    public <T> T clone(T source, TypeRef<T> type) {
+    public <T> @Nullable T clone(@Nullable T source, TypeRef<T> type) {
+        if (source == null) return null;
+
         var json = Jsonx.Default().serialize(source);
         return Jsonx.Default().deserialize(json, type);
     }

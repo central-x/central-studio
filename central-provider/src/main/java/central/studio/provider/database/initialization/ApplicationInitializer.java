@@ -79,8 +79,11 @@ public class ApplicationInitializer {
 
         // 使用 JSON 来初始化通用菜单
         var resources = List.of(
+                // 业务系统的菜单
                 new ClassPathResource(Stringx.format("/central/database/initialization/menus.{}.json", application.getCode())),
+                // 权限管理菜单
                 new ClassPathResource("/central/database/initialization/menus.authority.json"),
+                // 系统设置菜单
                 new ClassPathResource("/central/database/initialization/menus.system.json")
         );
 
@@ -93,7 +96,7 @@ public class ApplicationInitializer {
             }
 
             // 将菜单配置变成菜单输入，并保存到数据
-            var inputs = buildInput(application, "", configs);
+            var inputs = buildInput(application, "", application.getCode(), configs);
 
             var menus = inputs.stream().map(input -> {
                 var entity = new MenuEntity();
@@ -127,7 +130,7 @@ public class ApplicationInitializer {
     /// @param application 应用
     /// @param parentId    父菜单
     /// @param configs     菜单配置
-    private List<MenuInput> buildInput(@Nonnull ApplicationEntity application, @Nullable String parentId, @Nonnull List<MenuConfig> configs) {
+    private List<MenuInput> buildInput(@Nonnull ApplicationEntity application, @Nullable String parentId, @Nullable String parentCode, @Nonnull List<MenuConfig> configs) {
         var result = new ArrayList<MenuInput>();
 
         for (var config : configs) {
@@ -137,7 +140,7 @@ public class ApplicationInitializer {
                     .applicationId(application.getId())
                     .parentId(parentId)
                     // 菜单标识加上应用标识前缀
-                    .code(Stringx.removeSuffix(application.getCode() + ":" + config.getCode(), ":"))
+                    .code(Stringx.removeSuffix(Stringx.addSuffix(parentCode, ":") + config.getCode(), ":"))
                     .name(config.getName())
                     .icon(config.getIcon())
                     .url(config.getUrl())
@@ -155,7 +158,7 @@ public class ApplicationInitializer {
                             .applicationId(application.getId())
                             .menuId(menu.getId())
                             // 权限标识加上应用标识前缀
-                            .code(application.getCode() + ":" + entry.getKey())
+                            .code(Stringx.addSuffix(menu.getCode(), ":") + entry.getKey())
                             .name(entry.getValue())
                             .build();
                     menu.getPermissions().add(permission);
@@ -163,7 +166,7 @@ public class ApplicationInitializer {
             }
 
             if (Listx.isNotEmpty(config.getChildren())) {
-                var children = this.buildInput(application, menu.getId(), config.getChildren());
+                var children = this.buildInput(application, menu.getId(), menu.getCode(), config.getChildren());
                 result.addAll(children);
             }
 

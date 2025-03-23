@@ -113,7 +113,6 @@ public class TestRolePrincipalProvider {
                 .applicationId(application.getId())
                 .code("test")
                 .name("测试角色")
-                .unitId("")
                 .enabled(Boolean.TRUE)
                 .remark("测试角色")
                 .build(), "syssa", tenant.getCode());

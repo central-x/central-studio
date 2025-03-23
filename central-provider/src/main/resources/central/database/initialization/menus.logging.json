@@ -1,7 +1,6 @@
 [
   {
     "code": "",
-    "code": "",
     "name": "日志管理",
     "icon": "",
     "url": "",
@@ -19,12 +18,12 @@
         "enabled": true,
         "order": 0,
         "permissions": {
-          "collector:view": "查看",
-          "collector:add": "新增",
-          "collector:delete": "删除",
-          "collector:edit": "编辑",
-          "collector:disable": "禁用",
-          "collector:enable": "启用"
+          "view": "查看",
+          "add": "新增",
+          "delete": "删除",
+          "edit": "编辑",
+          "disable": "禁用",
+          "enable": "启用"
         }
       },
       {
@@ -36,12 +35,12 @@
         "enabled": true,
         "order": 1,
         "permissions": {
-          "storage:view": "查看",
-          "storage:add": "新增",
-          "storage:delete": "删除",
-          "storage:edit": "编辑",
-          "storage:disable": "禁用",
-          "storage:enable": "启用"
+          "view": "查看",
+          "add": "新增",
+          "delete": "删除",
+          "edit": "编辑",
+          "disable": "禁用",
+          "enable": "启用"
         }
       },
       {
@@ -53,12 +52,12 @@
         "enabled": true,
         "order": 2,
         "permissions": {
-          "filter:view": "查看",
-          "filter:add": "新增",
-          "filter:delete": "删除",
-          "filter:edit": "编辑",
-          "filter:disable": "禁用",
-          "filter:enable": "启用"
+          "view": "查看",
+          "add": "新增",
+          "delete": "删除",
+          "edit": "编辑",
+          "disable": "禁用",
+          "enable": "启用"
         }
       }
     ]

@@ -126,11 +126,9 @@ public class TestRoleProvider extends TestProvider {
     public void case1() {
         var tenant = this.context.getTenant();
         var application = this.context.getApplication();
-        var group = this.getGroup();
 
         var input = RoleInput.builder()
                 .applicationId(application.getId())
-                .unitId(group.getId())
                 .code("test")
                 .name("测试角色")
                 .enabled(Boolean.TRUE)
@@ -143,8 +141,6 @@ public class TestRoleProvider extends TestProvider {
         assertNotNull(insert.getId());
         assertEquals(input.getApplicationId(), insert.getApplicationId());
         assertEquals(input.getApplicationId(), insert.getApplication().getId());
-        assertEquals(input.getUnitId(), insert.getUnitId());
-        assertEquals(input.getUnitId(), insert.getUnit().getId());
         assertEquals(input.getCode(), insert.getCode());
         assertEquals(input.getName(), insert.getName());
         assertEquals(input.getEnabled(), insert.getEnabled());
@@ -167,8 +163,6 @@ public class TestRoleProvider extends TestProvider {
         assertEquals(insert.getId(), findById.getId());
         assertEquals(insert.getApplicationId(), findById.getApplicationId());
         assertEquals(insert.getApplicationId(), findById.getApplication().getId());
-        assertEquals(insert.getUnitId(), findById.getUnitId());
-        assertEquals(insert.getUnitId(), findById.getUnit().getId());
         assertEquals(insert.getCode(), findById.getCode());
         assertEquals(insert.getName(), findById.getName());
         assertEquals(insert.getEnabled(), findById.getEnabled());
@@ -191,8 +185,6 @@ public class TestRoleProvider extends TestProvider {
         assertEquals(insert.getId(), fetched.getId());
         assertEquals(insert.getApplicationId(), fetched.getApplicationId());
         assertEquals(insert.getApplicationId(), fetched.getApplication().getId());
-        assertEquals(insert.getUnitId(), fetched.getUnitId());
-        assertEquals(insert.getUnitId(), fetched.getUnit().getId());
         assertEquals("test2", fetched.getCode());
         assertEquals(insert.getName(), fetched.getName());
         assertEquals(Boolean.FALSE, fetched.getEnabled());
@@ -215,11 +207,9 @@ public class TestRoleProvider extends TestProvider {
     public void case2() {
         var tenant = this.context.getTenant();
         var application = this.context.getApplication();
-        var group = this.getGroup();
 
         var input = RoleInput.builder()
                 .applicationId(application.getId())
-                .unitId(group.getId())
                 .code("test")
                 .name("测试角色")
                 .enabled(Boolean.TRUE)
@@ -236,8 +226,6 @@ public class TestRoleProvider extends TestProvider {
         assertNotNull(insert.getId());
         assertEquals(input.getApplicationId(), insert.getApplicationId());
         assertEquals(input.getApplicationId(), insert.getApplication().getId());
-        assertEquals(input.getUnitId(), insert.getUnitId());
-        assertEquals(input.getUnitId(), insert.getUnit().getId());
         assertEquals(input.getCode(), insert.getCode());
         assertEquals(input.getName(), insert.getName());
         assertEquals(input.getEnabled(), insert.getEnabled());
@@ -256,8 +244,6 @@ public class TestRoleProvider extends TestProvider {
         assertEquals(insert.getId(), fetched.getId());
         assertEquals(insert.getApplicationId(), fetched.getApplicationId());
         assertEquals(insert.getApplicationId(), fetched.getApplication().getId());
-        assertEquals(insert.getUnitId(), fetched.getUnitId());
-        assertEquals(insert.getUnitId(), fetched.getUnit().getId());
         assertEquals(insert.getCode(), fetched.getCode());
         assertEquals(insert.getName(), fetched.getName());
         assertEquals(insert.getEnabled(), fetched.getEnabled());
@@ -280,8 +266,6 @@ public class TestRoleProvider extends TestProvider {
         assertEquals(insert.getId(), fetched.getId());
         assertEquals(insert.getApplicationId(), fetched.getApplicationId());
         assertEquals(insert.getApplicationId(), fetched.getApplication().getId());
-        assertEquals(insert.getUnitId(), fetched.getUnitId());
-        assertEquals(insert.getUnitId(), fetched.getUnit().getId());
         assertEquals("test2", fetched.getCode());
         assertEquals(insert.getName(), fetched.getName());
         assertEquals(Boolean.FALSE, fetched.getEnabled());

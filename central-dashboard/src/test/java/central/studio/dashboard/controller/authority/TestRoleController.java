@@ -40,11 +40,11 @@ import central.sql.query.Conditions;
 import central.starter.test.cookie.CookieStore;
 import central.studio.dashboard.DashboardApplication;
 import central.studio.dashboard.controller.TestController;
-import central.studio.dashboard.controller.authority.controller.RoleController;
-import central.studio.dashboard.controller.authority.param.RoleParams;
-import central.studio.dashboard.controller.authority.param.RolePermissionParams;
-import central.studio.dashboard.controller.authority.param.RolePrincipalParams;
-import central.studio.dashboard.controller.authority.param.RoleRangeParams;
+import central.studio.dashboard.controller.applicational.authority.controller.RoleController;
+import central.studio.dashboard.controller.applicational.authority.param.RoleParams;
+import central.studio.dashboard.controller.applicational.authority.param.RolePermissionParams;
+import central.studio.dashboard.controller.applicational.authority.param.RolePrincipalParams;
+import central.studio.dashboard.controller.applicational.authority.param.RoleRangeParams;
 import central.studio.dashboard.logic.authority.MenuLogic;
 import central.studio.dashboard.logic.authority.RoleLogic;
 import central.studio.dashboard.logic.organization.AccountLogic;
@@ -206,6 +206,7 @@ public class TestRoleController extends TestController {
         var detailsRequest = MockMvcRequestBuilders.get(PATH + "/details")
                 .cookie(this.getSessionCookie(PATH + "/details", mvc, cookieStore))
                 .queryParam("id", body.getId())
+                .queryParam("applicationId", body.getApplicationId())
                 .header(XForwardedHeaders.TENANT, "master")
                 .accept(MediaType.APPLICATION_JSON);
 
@@ -249,6 +250,7 @@ public class TestRoleController extends TestController {
         var deleteRequest = MockMvcRequestBuilders.delete(PATH)
                 .cookie(this.getSessionCookie(PATH, mvc, cookieStore))
                 .queryParam("ids", body.getId())
+                .queryParam("applicationId", body.getApplicationId())
                 .header(XForwardedHeaders.TENANT, "master")
                 .accept(MediaType.APPLICATION_JSON);
 
@@ -325,6 +327,7 @@ public class TestRoleController extends TestController {
         var detailsRequest = MockMvcRequestBuilders.get(PATH + "/details")
                 .cookie(this.getSessionCookie(PATH + "/details", mvc, cookieStore))
                 .queryParam("id", body.getId())
+                .queryParam("applicationId", body.getApplicationId())
                 .header(XForwardedHeaders.TENANT, "master")
                 .accept(MediaType.APPLICATION_JSON);
 
@@ -343,6 +346,7 @@ public class TestRoleController extends TestController {
         var deleteRequest = MockMvcRequestBuilders.delete(PATH)
                 .cookie(this.getSessionCookie(PATH, mvc, cookieStore))
                 .queryParam("ids", body.getId())
+                .queryParam("applicationId", body.getApplicationId())
                 .header(XForwardedHeaders.TENANT, "master")
                 .accept(MediaType.APPLICATION_JSON);
 
@@ -363,7 +367,6 @@ public class TestRoleController extends TestController {
                 .applicationId(application.getId())
                 .code("test")
                 .name("测试角色")
-                .unitId("")
                 .enabled(Boolean.TRUE)
                 .remark("测试用的角色")
                 .build(), "syssa", "master");
@@ -402,6 +405,7 @@ public class TestRoleController extends TestController {
         var getRequest = MockMvcRequestBuilders.get(PATH + "/permissions")
                 .cookie(this.getSessionCookie(PATH + "/permissions", mvc, cookieStore))
                 .queryParam("id", role.getId())
+                .queryParam("applicationId", body.getApplicationId())
                 .accept(MediaType.APPLICATION_JSON)
                 .header(XForwardedHeaders.TENANT, "master");
 
@@ -418,6 +422,7 @@ public class TestRoleController extends TestController {
         var deleteRequest = MockMvcRequestBuilders.delete(PATH + "/permissions")
                 .cookie(this.getSessionCookie(PATH + "/permissions", mvc, cookieStore))
                 .queryParam("ids", body.getId())
+                .queryParam("applicationId", body.getApplicationId())
                 .accept(MediaType.APPLICATION_JSON)
                 .header(XForwardedHeaders.TENANT, "master");
 
@@ -439,7 +444,6 @@ public class TestRoleController extends TestController {
                 .applicationId(application.getId())
                 .code("test")
                 .name("测试角色")
-                .unitId("")
                 .enabled(Boolean.TRUE)
                 .remark("测试用的角色")
                 .build(), "syssa", "master");
@@ -481,6 +485,7 @@ public class TestRoleController extends TestController {
         var getRequest = MockMvcRequestBuilders.get(PATH + "/principals")
                 .cookie(this.getSessionCookie(PATH + "/principals", mvc, cookieStore))
                 .queryParam("id", role.getId())
+                .queryParam("applicationId", body.getApplicationId())
                 .accept(MediaType.APPLICATION_JSON)
                 .header(XForwardedHeaders.TENANT, "master");
 
@@ -502,6 +507,7 @@ public class TestRoleController extends TestController {
         var deleteRequest = MockMvcRequestBuilders.delete(PATH + "/principals")
                 .cookie(this.getSessionCookie(PATH + "/principals", mvc, cookieStore))
                 .queryParam("ids", body.getId())
+                .queryParam("applicationId", body.getApplicationId())
                 .accept(MediaType.APPLICATION_JSON)
                 .header(XForwardedHeaders.TENANT, "master");
 
@@ -523,7 +529,6 @@ public class TestRoleController extends TestController {
                 .applicationId(application.getId())
                 .code("test")
                 .name("测试角色")
-                .unitId("")
                 .enabled(Boolean.TRUE)
                 .remark("测试用的角色")
                 .build(), "syssa", "master");
@@ -565,6 +570,7 @@ public class TestRoleController extends TestController {
         var getRequest = MockMvcRequestBuilders.get(PATH + "/ranges")
                 .cookie(this.getSessionCookie(PATH + "/ranges", mvc, cookieStore))
                 .queryParam("id", role.getId())
+                .queryParam("applicationId", body.getApplicationId())
                 .accept(MediaType.APPLICATION_JSON)
                 .header(XForwardedHeaders.TENANT, "master");
         mvc.perform(getRequest)
@@ -585,6 +591,7 @@ public class TestRoleController extends TestController {
         var deleteRequest = MockMvcRequestBuilders.delete(PATH + "/ranges")
                 .cookie(this.getSessionCookie(PATH + "/ranges", mvc, cookieStore))
                 .queryParam("ids", body.getId())
+                .queryParam("applicationId", body.getApplicationId())
                 .accept(MediaType.APPLICATION_JSON)
                 .header(XForwardedHeaders.TENANT, "master");
         mvc.perform(deleteRequest)

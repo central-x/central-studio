@@ -55,12 +55,12 @@ public class AccountController {
 
     /// 权限
     public interface Permissions {
-        String VIEW = "organization:account:view";
-        String ADD = "organization:account:add";
-        String EDIT = "organization:account:edit";
-        String DELETE = "organization:account:delete";
-        String ENABLE = "organization:account:enable";
-        String DISABLE = "organization:account:disable";
+        String VIEW = "dashboard:organization:account:view";
+        String ADD = "dashboard:organization:account:add";
+        String EDIT = "dashboard:organization:account:edit";
+        String DELETE = "dashboard:organization:account:delete";
+        String ENABLE = "dashboard:organization:account:enable";
+        String DISABLE = "dashboard:organization:account:disable";
     }
 
     @Setter(onMethod_ = @Autowired)

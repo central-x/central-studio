@@ -90,8 +90,8 @@ public class GroupQuery {
     /// @param tenant      租户标识
     @GraphQLFetcher
     public @Nullable GroupDTO findById(DataFetchingEnvironment environment,
-                                        @RequestParam String id,
-                                        @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
+                                       @RequestParam String id,
+                                       @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
         var columns = Columns.of(GroupDTO.class, environment.getSelectionSet().getFields().stream()
                 .filter(it -> "findById".equals(it.getParentField().getName()))
                 .map(SelectedField::getName).toList().toArray(new String[0]));
@@ -150,13 +150,13 @@ public class GroupQuery {
     /// @param tenant      租户标识
     @GraphQLFetcher
     public @Nonnull Page<GroupDTO> pageBy(DataFetchingEnvironment environment,
-                                           @RequestParam long pageIndex,
-                                           @RequestParam long pageSize,
-                                           @RequestParam Conditions<GroupDTO> conditions,
-                                           @RequestParam Orders<GroupDTO> orders,
-                                           @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
+                                          @RequestParam long pageIndex,
+                                          @RequestParam long pageSize,
+                                          @RequestParam Conditions<GroupDTO> conditions,
+                                          @RequestParam Orders<GroupDTO> orders,
+                                          @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
         var columns = Columns.of(GroupDTO.class, environment.getSelectionSet().getFields().stream()
-                .filter(it -> "pageBy".equals(it.getParentField().getName()))
+                .filter(it -> "Page.data".equals(it.getParentField().getFullyQualifiedName()))
                 .map(SelectedField::getName).toList().toArray(new String[0]));
 
         var data = this.persistence.pageBy(pageIndex, pageSize, columns, conditions, orders, tenant);

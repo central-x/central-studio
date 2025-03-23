@@ -66,9 +66,7 @@ public class GroupPersistence {
     /// @param id      主键
     /// @param columns 查询字段
     /// @param tenant  租户标识
-    public @Nullable GroupEntity findById(@Nullable String id,
-                                          @Nonnull Columns<? extends GroupEntity> columns,
-                                          @Nonnull String tenant) {
+    public @Nullable GroupEntity findById(@Nullable String id, @Nonnull Columns<? extends GroupEntity> columns, @Nonnull String tenant) {
         if (Stringx.isNullOrBlank(id)) {
             return null;
         }
@@ -81,9 +79,7 @@ public class GroupPersistence {
     /// @param ids     主键
     /// @param columns 查询字段
     /// @param tenant  租户标识
-    public @Nonnull List<GroupEntity> findByIds(@Nullable List<String> ids,
-                                                @Nonnull Columns<? extends GroupEntity> columns,
-                                                @Nonnull String tenant) {
+    public @Nonnull List<GroupEntity> findByIds(@Nullable List<String> ids, @Nonnull Columns<? extends GroupEntity> columns, @Nonnull String tenant) {
         if (Listx.isNullOrEmpty(ids)) {
             return new ArrayList<>();
         }
@@ -99,12 +95,7 @@ public class GroupPersistence {
     /// @param conditions 过滤条件
     /// @param orders     排序条件
     /// @param tenant     租户标识
-    public @Nonnull List<GroupEntity> findBy(@Nullable Long limit,
-                                              @Nullable Long offset,
-                                              @Nullable Columns<? extends GroupEntity> columns,
-                                              @Nullable Conditions<? extends GroupEntity> conditions,
-                                              @Nullable Orders<? extends GroupEntity> orders,
-                                              @Nonnull String tenant) {
+    public @Nonnull List<GroupEntity> findBy(@Nullable Long limit, @Nullable Long offset, @Nullable Columns<? extends GroupEntity> columns, @Nullable Conditions<? extends GroupEntity> conditions, @Nullable Orders<? extends GroupEntity> orders, @Nonnull String tenant) {
         conditions = Conditions.group(conditions).eq(GroupEntity::getTenantCode, tenant);
         return this.mapper.findBy(limit, offset, columns, conditions, orders);
     }
@@ -115,10 +106,7 @@ public class GroupPersistence {
     /// @param conditions 过滤条件
     /// @param orders     排序条件
     /// @param tenant     租户标识
-    public @Nullable GroupEntity findFirstBy(@Nullable Columns<? extends GroupEntity> columns,
-                                             @Nullable Conditions<? extends GroupEntity> conditions,
-                                             @Nullable Orders<? extends GroupEntity> orders,
-                                             @Nonnull String tenant) {
+    public @Nullable GroupEntity findFirstBy(@Nullable Columns<? extends GroupEntity> columns, @Nullable Conditions<? extends GroupEntity> conditions, @Nullable Orders<? extends GroupEntity> orders, @Nonnull String tenant) {
         conditions = Conditions.group(conditions).eq(GroupEntity::getTenantCode, tenant);
         return this.mapper.findFirstBy(columns, conditions, orders);
     }
@@ -131,12 +119,7 @@ public class GroupPersistence {
     /// @param conditions 过滤条件
     /// @param orders     排序条件
     /// @param tenant     租户标识
-    public @Nonnull Page<GroupEntity> pageBy(@Nonnull Long pageIndex,
-                                               @Nonnull Long pageSize,
-                                               @Nullable Columns<? extends GroupEntity> columns,
-                                               @Nullable Conditions<? extends GroupEntity> conditions,
-                                               @Nullable Orders<? extends GroupEntity> orders,
-                                               @Nonnull String tenant) {
+    public @Nonnull Page<GroupEntity> pageBy(@Nonnull Long pageIndex, @Nonnull Long pageSize, @Nullable Columns<? extends GroupEntity> columns, @Nullable Conditions<? extends GroupEntity> conditions, @Nullable Orders<? extends GroupEntity> orders, @Nonnull String tenant) {
         conditions = Conditions.group(conditions).eq(GroupEntity::getTenantCode, tenant);
         return this.mapper.findPageBy(pageIndex, pageSize, columns, conditions, orders);
     }
@@ -145,8 +128,7 @@ public class GroupPersistence {
     ///
     /// @param conditions 筛选条件
     /// @param tenant     租户标识
-    public Long countBy(@Nullable Conditions<? extends GroupEntity> conditions,
-                        @Nonnull String tenant) {
+    public Long countBy(@Nullable Conditions<? extends GroupEntity> conditions, @Nonnull String tenant) {
         conditions = Conditions.group(conditions).eq(GroupEntity::getTenantCode, tenant);
         return this.mapper.countBy(conditions);
     }
@@ -157,9 +139,7 @@ public class GroupPersistence {
     /// @param operator 操作帐号
     /// @param tenant   租户标识
     /// @return 保存后的数据
-    public @Nonnull GroupEntity insert(@Nonnull @Validated({Insert.class, Default.class}) GroupInput input,
-                                        @Nonnull String operator,
-                                        @Nonnull String tenant) {
+    public @Nonnull GroupEntity insert(@Nonnull @Validated({Insert.class, Default.class}) GroupInput input, @Nonnull String operator, @Nonnull String tenant) {
         // 唯一性校验
         if (this.mapper.existsBy(Conditions.of(GroupEntity.class).eq(GroupEntity::getCode, input.getCode()).eq(GroupEntity::getTenantCode, tenant))) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, Stringx.format("已存在组[code={}]", input.getCode()));
@@ -179,9 +159,7 @@ public class GroupPersistence {
     /// @param input    数据输入
     /// @param operator 操作人
     /// @param tenant   租户标识
-    public @Nonnull GroupEntity update(@Nonnull @Validated({Update.class, Default.class}) GroupInput input,
-                                        @Nonnull String operator,
-                                        @Nonnull String tenant) {
+    public @Nonnull GroupEntity update(@Nonnull @Validated({Update.class, Default.class}) GroupInput input, @Nonnull String operator, @Nonnull String tenant) {
         var entity = this.mapper.findFirstBy(Conditions.of(GroupEntity.class).eq(GroupEntity::getId, input.getId()).eq(GroupEntity::getTenantCode, tenant));
         if (entity == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, Stringx.format("数据[id={}]不存在", input.getId()));
@@ -207,9 +185,7 @@ public class GroupPersistence {
     /// @param operator 操作人
     /// @param tenant   租户标识
     /// @return 保存后的数据
-    public @Nonnull List<GroupEntity> insertBatch(@Nullable @Validated({Insert.class, Default.class}) List<GroupInput> inputs,
-                                                  @Nonnull String operator,
-                                                  @Nonnull String tenant) {
+    public @Nonnull List<GroupEntity> insertBatch(@Nullable @Validated({Insert.class, Default.class}) List<GroupInput> inputs, @Nonnull String operator, @Nonnull String tenant) {
         return Listx.asStream(inputs).map(it -> this.insert(it, operator, tenant)).toList();
     }
 
@@ -218,9 +194,7 @@ public class GroupPersistence {
     /// @param inputs   数据输入
     /// @param operator 操作人
     /// @param tenant   租户标识
-    public @Nonnull List<GroupEntity> updateBatch(@Nullable @Validated({Update.class, Default.class}) List<GroupInput> inputs,
-                                                  @Nonnull String operator,
-                                                  @Nonnull String tenant) {
+    public @Nonnull List<GroupEntity> updateBatch(@Nullable @Validated({Update.class, Default.class}) List<GroupInput> inputs, @Nonnull String operator, @Nonnull String tenant) {
         return Listx.asStream(inputs).map(it -> this.update(it, operator, tenant)).toList();
     }
 
@@ -229,8 +203,7 @@ public class GroupPersistence {
     /// @param ids    主键
     /// @param tenant 租户标识
     /// @return 受影响数据量
-    public long deleteByIds(@Nonnull List<String> ids,
-                            @Nonnull String tenant) {
+    public long deleteByIds(@Nonnull List<String> ids, @Nonnull String tenant) {
         if (Listx.isNullOrEmpty(ids)) {
             return 0;
         }
@@ -243,10 +216,8 @@ public class GroupPersistence {
     /// @param conditions 条件
     /// @param tenant     租户标识
     /// @return 受影响数据量
-    public long deleteBy(@Nonnull Conditions<? extends GroupEntity> conditions,
-                         @Nonnull String tenant) {
-        var ids = this.mapper.findBy(Columns.of(Entity::getId), Conditions.group(conditions).eq(GroupEntity::getTenantCode, tenant)).stream()
-                .map(Entity::getId).toList();
+    public long deleteBy(@Nonnull Conditions<? extends GroupEntity> conditions, @Nonnull String tenant) {
+        var ids = this.mapper.findBy(Columns.of(Entity::getId), Conditions.group(conditions).eq(GroupEntity::getTenantCode, tenant)).stream().map(Entity::getId).toList();
         return this.deleteByIds(ids, tenant);
     }
 }
