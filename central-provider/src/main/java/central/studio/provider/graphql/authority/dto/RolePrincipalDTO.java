@@ -28,8 +28,8 @@ import central.data.authority.option.PrincipalType;
 import central.starter.graphql.annotation.GraphQLGetter;
 import central.starter.graphql.annotation.GraphQLType;
 import central.studio.provider.database.persistence.authority.entity.RolePrincipalEntity;
-import central.studio.provider.graphql.organization.dto.AccountDTO;
-import central.studio.provider.graphql.organization.dto.GroupDTO;
+import central.studio.provider.graphql.identity.dto.IdentityAccountDTO;
+import central.studio.provider.graphql.identity.dto.IdentityGroupDTO;
 import central.studio.provider.graphql.saas.dto.ApplicationDTO;
 import lombok.EqualsAndHashCode;
 import org.dataloader.DataLoader;
@@ -62,7 +62,7 @@ public class RolePrincipalDTO extends RolePrincipalEntity {
 
     /// 帐号信息（当 type 为 account 时）
     @GraphQLGetter
-    public CompletableFuture<AccountDTO> getAccount(DataLoader<String, AccountDTO> loader) {
+    public CompletableFuture<IdentityAccountDTO> getAccount(DataLoader<String, IdentityAccountDTO> loader) {
         if (PrincipalType.resolve(this.getType()) == PrincipalType.ACCOUNT) {
             return loader.load(this.getPrincipalId());
         } else {
@@ -72,7 +72,7 @@ public class RolePrincipalDTO extends RolePrincipalEntity {
 
     /// 组信息（当 type 为 group 时）
     @GraphQLGetter
-    public CompletableFuture<GroupDTO> getGroup(DataLoader<String, GroupDTO> loader) {
+    public CompletableFuture<IdentityGroupDTO> getGroup(DataLoader<String, IdentityGroupDTO> loader) {
         if (PrincipalType.resolve(this.getType()) == PrincipalType.GROUP) {
             return loader.load(this.getPrincipalId());
         } else {
@@ -82,7 +82,7 @@ public class RolePrincipalDTO extends RolePrincipalEntity {
 
     /// 创建人信息
     @GraphQLGetter
-    public CompletableFuture<AccountDTO> getCreator(DataLoader<String, AccountDTO> loader) {
+    public CompletableFuture<IdentityAccountDTO> getCreator(DataLoader<String, IdentityAccountDTO> loader) {
         return loader.load(this.getCreatorId());
     }
 }

@@ -2,6 +2,14 @@
 认证数据查询
 """
 type IdentityQuery {
+    "组查询"
+    groups: IdentityGroupQuery!
+
+    "帐户查询"
+    accounts: IdentityAccountQuery!
+
+    "帐户组关联关系查询"
+    accountGroups: IdentityAccountGroupQuery!
 
     "密码查询"
     passwords: IdentityPasswordQuery!

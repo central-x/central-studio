@@ -28,7 +28,7 @@ import central.bean.Treeable;
 import central.data.authority.Menu;
 import central.data.authority.Permission;
 import central.data.authority.option.MenuType;
-import central.data.organization.Account;
+import central.data.identity.IdentityAccount;
 import central.data.saas.Application;
 import central.provider.graphql.authority.AuthorizationProvider;
 import central.provider.scheduled.DataContext;
@@ -37,7 +37,7 @@ import central.provider.scheduled.fetcher.saas.SaasContainer;
 import central.sql.data.Entity;
 import central.studio.dashboard.controller.index.param.UpdatePasswordParams;
 import central.studio.dashboard.controller.index.query.ApplicationQuery;
-import central.studio.dashboard.logic.organization.AccountLogic;
+import central.studio.dashboard.logic.identity.IdentityAccountLogic;
 import central.web.XForwardedHeaders;
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
@@ -61,7 +61,7 @@ import java.util.List;
 public class SessionController {
 
     @Setter(onMethod_ = @Autowired)
-    private AccountLogic accountLogic;
+    private IdentityAccountLogic accountLogic;
 
     @Setter(onMethod_ = @Autowired)
     private AuthorizationProvider provider;
@@ -72,7 +72,7 @@ public class SessionController {
 
     /// 获取当前用户信息
     @GetMapping("/account")
-    public @Nullable Account getAccount(@RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
+    public @Nullable IdentityAccount getAccount(@RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
         var account = accountLogic.findById(accountId, tenant);
         account.setCreator(null);
         account.setModifier(null);

@@ -24,7 +24,7 @@
 
 package central.studio.identity.core.session;
 
-import central.data.organization.Account;
+import central.data.identity.IdentityAccount;
 import central.identity.client.Session;
 import central.studio.identity.controller.session.support.Endpoint;
 import jakarta.annotation.Nonnull;
@@ -55,7 +55,7 @@ public interface SessionManager {
     /// @param claims     会话附加属性
     /// @return 已签发的话会
     @Nonnull
-    Session issue(@Nonnull String tenantCode, @Nonnull String issuer, @Nonnull Duration timeout, @Nonnull Account account, @Nonnull Endpoint endpoint, @Nonnull Integer limit, @Nonnull String ip, @Nullable Map<String, Object> claims);
+    Session issue(@Nonnull String tenantCode, @Nonnull String issuer, @Nonnull Duration timeout, @Nonnull IdentityAccount account, @Nonnull Endpoint endpoint, @Nonnull Integer limit, @Nonnull String ip, @Nullable Map<String, Object> claims);
 
     /// 使用已有的会话签发新会话
     ///

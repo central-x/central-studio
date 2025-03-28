@@ -31,7 +31,6 @@ import central.studio.provider.graphql.gateway.GatewayQuery;
 import central.studio.provider.graphql.identity.IdentityQuery;
 import central.studio.provider.graphql.log.LogQuery;
 import central.studio.provider.graphql.multicast.MulticastQuery;
-import central.studio.provider.graphql.organization.OrganizationQuery;
 import central.studio.provider.graphql.saas.SaasQuery;
 import central.studio.provider.graphql.storage.StorageQuery;
 import central.studio.provider.graphql.system.SystemQuery;
@@ -42,21 +41,13 @@ import org.springframework.stereotype.Component;
 ///
 /// @author Alan Yeh
 @Component
-@GraphQLSchema(types = {AuthorityQuery.class, OrganizationQuery.class, SystemQuery.class, SaasQuery.class, IdentityQuery.class, LogQuery.class, StorageQuery.class, MulticastQuery.class, GatewayQuery.class})
+@GraphQLSchema(types = {AuthorityQuery.class, SystemQuery.class, SaasQuery.class, IdentityQuery.class, LogQuery.class, StorageQuery.class, MulticastQuery.class, GatewayQuery.class})
 public class Query {
     /// Authority Query
     ///
     /// 权限相关相询
     @GraphQLGetter
     public AuthorityQuery getAuthority(@Autowired AuthorityQuery query) {
-        return query;
-    }
-
-    /// Organization Query
-    ///
-    /// 组织架构相关查询
-    @GraphQLGetter
-    public OrganizationQuery getOrganization(@Autowired OrganizationQuery query) {
         return query;
     }
 

@@ -31,7 +31,6 @@ import central.studio.provider.graphql.gateway.GatewayMutation;
 import central.studio.provider.graphql.identity.IdentityMutation;
 import central.studio.provider.graphql.log.LogMutation;
 import central.studio.provider.graphql.multicast.MulticastMutation;
-import central.studio.provider.graphql.organization.OrganizationMutation;
 import central.studio.provider.graphql.saas.SaasMutation;
 import central.studio.provider.graphql.storage.StorageMutation;
 import central.studio.provider.graphql.system.SystemMutation;
@@ -42,7 +41,7 @@ import org.springframework.stereotype.Component;
 ///
 /// @author Alan Yeh
 @Component
-@GraphQLSchema(types = {AuthorityMutation.class, IdentityMutation.class, OrganizationMutation.class, SystemMutation.class, SaasMutation.class, LogMutation.class, StorageMutation.class, MulticastMutation.class, GatewayMutation.class})
+@GraphQLSchema(types = {AuthorityMutation.class, IdentityMutation.class, SystemMutation.class, SaasMutation.class, LogMutation.class, StorageMutation.class, MulticastMutation.class, GatewayMutation.class})
 public class Mutation {
 
     /// Authority Mutation
@@ -50,14 +49,6 @@ public class Mutation {
     /// 权限相关修改
     @GraphQLGetter
     public AuthorityMutation getAuthority(@Autowired AuthorityMutation mutation) {
-        return mutation;
-    }
-
-    /// Organization Mutation
-    ///
-    /// 组织架构相关修改
-    @GraphQLGetter
-    public OrganizationMutation getOrganization(@Autowired OrganizationMutation mutation) {
         return mutation;
     }
 

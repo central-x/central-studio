@@ -26,7 +26,7 @@ package central.data.saas;
 
 import central.bean.Available;
 import central.bean.Nonnull;
-import central.data.organization.Account;
+import central.data.identity.IdentityAccount;
 import central.sql.data.ModifiableEntity;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;
@@ -77,12 +77,12 @@ public class TenantApplication extends ModifiableEntity implements Available {
     /// 创建人信息
     @Nonnull
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Account creator;
+    private IdentityAccount creator;
 
     /// 修改人信息
     @Nonnull
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Account modifier;
+    private IdentityAccount modifier;
 
     public TenantApplicationInput.Builder toInput() {
         return TenantApplicationInput.builder()

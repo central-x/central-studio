@@ -29,7 +29,7 @@ import central.data.authority.RolePermissionInput;
 import central.data.authority.RolePrincipalInput;
 import central.data.authority.option.MenuType;
 import central.data.authority.option.PrincipalType;
-import central.data.organization.AccountInput;
+import central.data.identity.IdentityAccountInput;
 import central.data.saas.Application;
 import central.provider.graphql.authority.AuthorizationProvider;
 import central.provider.scheduled.DataContext;
@@ -44,8 +44,8 @@ import central.studio.provider.database.persistence.authority.*;
 import central.studio.provider.database.persistence.authority.entity.MenuEntity;
 import central.studio.provider.database.persistence.authority.entity.PermissionEntity;
 import central.studio.provider.database.persistence.authority.entity.RoleEntity;
-import central.studio.provider.database.persistence.organization.AccountPersistence;
-import central.studio.provider.database.persistence.organization.entity.AccountEntity;
+import central.studio.provider.database.persistence.identity.IdentityAccountPersistence;
+import central.studio.provider.database.persistence.identity.entity.IdentityAccountEntity;
 import central.studio.provider.database.persistence.system.DictionaryPersistence;
 import central.studio.provider.database.persistence.system.entity.DictionaryEntity;
 import central.studio.provider.graphql.TestContext;
@@ -73,7 +73,7 @@ public class TestAuthorizationProvider {
     private AuthorizationProvider provider;
 
     @Setter(onMethod_ = @Autowired)
-    private AccountPersistence accountPersistence;
+    private IdentityAccountPersistence accountPersistence;
 
     @Setter(onMethod_ = @Autowired)
     private RolePersistence rolePersistence;
@@ -113,7 +113,7 @@ public class TestAuthorizationProvider {
                                @Autowired MenuPersistence menuPersistence,
                                @Autowired DictionaryPersistence dictionaryPersistence,
                                @Autowired RolePersistence rolePersistence,
-                               @Autowired AccountPersistence accountPersistence) {
+                               @Autowired IdentityAccountPersistence accountPersistence) {
         // 清理数据
         var tenant = testContext.getTenant();
         var application = testContext.getApplication();
@@ -121,7 +121,7 @@ public class TestAuthorizationProvider {
         menuPersistence.deleteBy(Conditions.of(MenuEntity.class).eq(MenuEntity::getApplicationId, application.getId()), tenant.getCode());
         dictionaryPersistence.deleteBy(Conditions.of(DictionaryEntity.class).eq(DictionaryEntity::getApplicationId, application.getId()), tenant.getCode());
         rolePersistence.deleteBy(Conditions.of(RoleEntity.class).eq(RoleEntity::getApplicationId, application.getId()), tenant.getCode());
-        accountPersistence.deleteBy(Conditions.of(AccountEntity.class).like(AccountEntity::getUsername, "test%"), tenant.getCode());
+        accountPersistence.deleteBy(Conditions.of(IdentityAccountEntity.class).like(IdentityAccountEntity::getUsername, "test%"), tenant.getCode());
     }
 
     /// @see AuthorizationProvider#findApplication
@@ -185,7 +185,7 @@ public class TestAuthorizationProvider {
         var application = this.context.getApplication();
 
         // 测试准备数据
-        var account = this.accountPersistence.insert(AccountInput.builder()
+        var account = this.accountPersistence.insert(IdentityAccountInput.builder()
                 .username("test")
                 .email("test@central-x.com")
                 .mobile("13111111111")

@@ -1,0 +1,72 @@
+"""
+帐户组关联关系输入
+"""
+input IdentityAccountGroupInput {
+    "主键"
+    id:                     ID
+    "帐户主键"
+    accountId:              String!
+    "组主键"
+    groupId:                String!
+}
+
+"""
+帐户组关联关系修改
+"""
+type IdentityAccountGroupMutation {
+    """
+    保存数据
+    """
+    insert(
+        "数据输入"
+        input: IdentityAccountGroupInput,
+        "操作人"
+        operator: String
+    ): IdentityAccountGroup
+
+    """
+    批量保存数据
+    """
+    insertBatch(
+        "数据输入"
+        inputs: [IdentityAccountGroupInput],
+        "操作人"
+        operator: String
+    ): [IdentityAccountGroup]
+
+    """
+    更新数据
+    """
+    update(
+        "数据输入"
+        input: IdentityAccountGroupInput,
+        "操作人"
+        operator: String
+    ): IdentityAccountGroup
+
+    """
+    批量更新数据
+    """
+    updateBatch(
+        "数据输入"
+        inputs: [IdentityAccountGroupInput],
+        "操作人"
+        operator: String
+    ): [IdentityAccountGroup]
+
+    """
+    删除数据
+    """
+    deleteByIds(
+        "主键"
+        ids: [String]
+    ): Long
+
+    """
+    删除数据
+    """
+    deleteBy(
+        "筛选条件"
+        conditions: [ConditionInput] = []
+    ): Long
+}

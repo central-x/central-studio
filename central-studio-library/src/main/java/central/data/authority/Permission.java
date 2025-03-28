@@ -26,7 +26,7 @@ package central.data.authority;
 
 import central.bean.Codeable;
 import central.bean.Nonnull;
-import central.data.organization.Account;
+import central.data.identity.IdentityAccount;
 import central.data.saas.Application;
 import central.sql.data.ModifiableEntity;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -77,12 +77,12 @@ public class Permission extends ModifiableEntity implements Codeable {
     /// 创建人信息
     @Nonnull
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Account creator;
+    private IdentityAccount creator;
 
     /// 修改人信息
     @Nonnull
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Account modifier;
+    private IdentityAccount modifier;
 
     public PermissionInput.Builder toInput() {
         return PermissionInput.builder()

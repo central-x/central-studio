@@ -28,8 +28,8 @@ import central.bean.Tenantable;
 import central.data.authority.RoleRangeInput;
 import central.data.authority.option.RangeCategory;
 import central.data.authority.option.RangeType;
-import central.data.organization.Account;
-import central.data.organization.Group;
+import central.data.identity.IdentityAccount;
+import central.data.identity.IdentityGroup;
 import central.sql.data.Entity;
 import central.validation.Enums;
 import central.validation.Label;
@@ -89,11 +89,11 @@ public class RoleRangeEntity extends Entity implements Tenantable {
 
     /// 如果授权分类是 [RangeCategory#ORGANIZATION] 时，则需要根据授权数据类型决定
     ///
-    /// - [Account#getId()]
+    /// - [IdentityAccount#getId()]
     ///     - [RangeType#ACCOUNT]
     ///     - [RangeType#ACCOUNT_GROUP]
     ///     - [RangeType#ACCOUNT_GROUP_RECURSION]
-    /// - [Group#getId()]
+    /// - [IdentityGroup#getId()]
     ///     - [RangeType#GROUP]
     ///     - [RangeType#GROUP_RECURSION]
     ///

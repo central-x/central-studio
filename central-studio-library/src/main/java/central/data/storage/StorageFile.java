@@ -28,7 +28,7 @@ import central.bean.Codeable;
 import central.bean.Nonnull;
 import central.bean.Nullable;
 import central.bean.Treeable;
-import central.data.organization.Account;
+import central.data.identity.IdentityAccount;
 import central.sql.data.ModifiableEntity;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;
@@ -90,11 +90,11 @@ public class StorageFile extends ModifiableEntity implements Codeable, Treeable<
     /// 创建人信息
     @Nonnull
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Account creator;
+    private IdentityAccount creator;
     /// 修改人信息
     @Nonnull
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Account modifier;
+    private IdentityAccount modifier;
 
     public StorageFileInput.Builder toInput() {
         return StorageFileInput.builder()

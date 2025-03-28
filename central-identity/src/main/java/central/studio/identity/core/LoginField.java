@@ -26,7 +26,7 @@ package central.studio.identity.core;
 
 import central.bean.Nullable;
 import central.bean.OptionalEnum;
-import central.data.organization.Account;
+import central.data.identity.IdentityAccount;
 import central.lang.Arrayx;
 import central.sql.query.Conditions;
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -43,18 +43,18 @@ import java.util.function.BiConsumer;
 @AllArgsConstructor
 public enum LoginField implements OptionalEnum<String> {
     USERNAME("用户名", "username", (account, conditions) -> {
-        conditions.eq(Account::getUsername, account.getUsername());
+        conditions.eq(IdentityAccount::getUsername, account.getUsername());
     }),
     MOBILE("手机号", "mobile", (account, conditions) -> {
-        conditions.eq(Account::getMobile, account.getMobile());
+        conditions.eq(IdentityAccount::getMobile, account.getMobile());
     }),
     EMAIL("邮箱", "email", (account, conditions) -> {
-        conditions.eq(Account::getEmail, account.getEmail());
+        conditions.eq(IdentityAccount::getEmail, account.getEmail());
     });
 
     private final String name;
     private final String value;
-    private final BiConsumer<Account, Conditions<Account>> filter;
+    private final BiConsumer<IdentityAccount, Conditions<IdentityAccount>> filter;
 
     @Override
     public String toString() {

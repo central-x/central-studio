@@ -25,7 +25,7 @@
 package central.data.saas;
 
 import central.bean.*;
-import central.data.organization.Account;
+import central.data.identity.IdentityAccount;
 import central.sql.data.ModifiableEntity;
 import central.util.Listx;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -99,12 +99,12 @@ public class Application extends ModifiableEntity implements Codeable, Available
     /// 创建人信息
     @Nonnull
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Account creator;
+    private IdentityAccount creator;
 
     /// 修改人信息
     @Nonnull
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Account modifier;
+    private IdentityAccount modifier;
 
     public ApplicationInput.Builder toInput() {
         return ApplicationInput.builder()

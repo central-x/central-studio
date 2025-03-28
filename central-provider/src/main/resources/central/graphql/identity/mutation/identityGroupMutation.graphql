@@ -1,0 +1,78 @@
+"""
+组输入
+"""
+input IdentityGroupInput {
+    "主键"
+    id:                     ID
+    "父组主键"
+    parentId:               String
+    "标识"
+    code:                   String!
+    "名称"
+    name:                   String!
+    "类型"
+    type:                   String!
+    "排序号"
+    order:                  Int!
+}
+
+"""
+组修改
+"""
+type IdentityGroupMutation {
+    """
+    保存数据
+    """
+    insert(
+        "数据输入"
+        input: IdentityGroupInput,
+        "操作人"
+        operator: String
+    ): IdentityGroup
+
+    """
+    批量保存数据
+    """
+    insertBatch(
+        "数据输入"
+        inputs: [IdentityGroupInput],
+        "操作人"
+        operator: String
+    ): [IdentityGroup]
+
+    """
+    更新数据
+    """
+    update(
+        "数据输入"
+        input: IdentityGroupInput,
+        "操作人"
+        operator: String
+    ): IdentityGroup
+
+    """
+    批量更新数据
+    """
+    updateBatch(
+        "数据输入"
+        inputs: [IdentityGroupInput],
+        "操作人"
+        operator: String
+    ): [IdentityGroup]
+
+    """
+    删除数据
+    """
+    deleteByIds(
+        "主键"
+        ids: [String]
+    ): Long
+
+    """
+    删除数据
+    """
+    deleteBy(
+        "筛选条件"
+        conditions: [ConditionInput] = []
+    ): Long
+}

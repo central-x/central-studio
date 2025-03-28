@@ -2,6 +2,14 @@
 认证数据修改
 """
 type IdentityMutation {
+    "组修改"
+    groups: IdentityGroupMutation!
+
+    "帐户修改"
+    accounts: IdentityAccountMutation!
+
+    "帐户组关联关系修改"
+    accountGroups: IdentityAccountGroupMutation!
 
     "密码修改"
     passwords: IdentityPasswordMutation!

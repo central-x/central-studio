@@ -28,7 +28,7 @@ import central.bean.Available;
 import central.bean.Codeable;
 import central.bean.Nonnull;
 import central.bean.Remarkable;
-import central.data.organization.Account;
+import central.data.identity.IdentityAccount;
 import central.data.saas.Application;
 import central.lang.Stringx;
 import central.sql.data.ModifiableEntity;
@@ -87,12 +87,12 @@ public class Dictionary extends ModifiableEntity implements Codeable, Available,
     /// 创建人信息
     @Nonnull
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Account creator;
+    private IdentityAccount creator;
 
     /// 修改人信息
     @Nonnull
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Account modifier;
+    private IdentityAccount modifier;
 
     /// 判断当前字典是否包含指定项典项值
     ///

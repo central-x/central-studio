@@ -10,6 +10,38 @@
     "permissions": {},
     "children": [
       {
+        "code": "group",
+        "name": "用户组管理",
+        "icon": "",
+        "url": "@/identity/groups",
+        "type": "console",
+        "enabled": true,
+        "order": 0,
+        "permissions": {
+          "view": "查看",
+          "add": "新增",
+          "delete": "删除",
+          "edit": "编辑"
+        }
+      },
+      {
+        "code": "account",
+        "name": "帐户管理",
+        "icon": "",
+        "url": "@/identity/accounts",
+        "type": "console",
+        "enabled": true,
+        "order": 0,
+        "permissions": {
+          "view": "查看",
+          "add": "新增",
+          "delete": "删除",
+          "edit": "编辑",
+          "disable": "禁用",
+          "enable": "启用"
+        }
+      },
+      {
         "code": "strategy",
         "name": "策略管理",
         "icon": "",

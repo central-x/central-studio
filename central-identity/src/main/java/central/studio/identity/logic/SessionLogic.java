@@ -24,13 +24,13 @@
 
 package central.studio.identity.logic;
 
+import central.data.identity.IdentityAccount;
 import central.data.identity.IdentityPassword;
-import central.data.organization.Account;
 import central.identity.client.Session;
 import central.lang.Stringx;
+import central.provider.graphql.identity.IdentityAccountProvider;
 import central.provider.graphql.identity.IdentityPasswordProvider;
 import central.provider.graphql.identity.IdentityRecordProvider;
-import central.provider.graphql.organization.AccountProvider;
 import central.security.Passwordx;
 import central.sql.query.Conditions;
 import central.starter.webmvc.servlet.HttpAttributes;
@@ -59,7 +59,7 @@ import java.util.Objects;
 public class SessionLogic {
 
     @Setter(onMethod_ = @Autowired)
-    private AccountProvider accountProvider;
+    private IdentityAccountProvider accountProvider;
 
     @Setter(onMethod_ = @Autowired)
     private IdentityPasswordProvider passwordProvider;
@@ -101,7 +101,7 @@ public class SessionLogic {
         if (account == null) {
             // 查询普通用户
             var loginFields = attributes.getRequiredAttribute(AuthenticateAttributes.LOGIN_FIELD);
-            var conditions = Conditions.of(Account.class);
+            var conditions = Conditions.of(IdentityAccount.class);
             for (var loginField : loginFields) {
                 if (!conditions.isEmpty()) {
                     conditions.or();

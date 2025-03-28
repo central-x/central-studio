@@ -25,7 +25,7 @@
 package central.data.system;
 
 import central.bean.*;
-import central.data.organization.Account;
+import central.data.identity.IdentityAccount;
 import central.data.saas.Application;
 import central.data.system.option.DatabaseType;
 import central.sql.data.ModifiableEntity;
@@ -100,12 +100,12 @@ public class Database extends ModifiableEntity implements Codeable, Available, R
     /// 创建人信息
     @Nonnull
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Account creator;
+    private IdentityAccount creator;
 
     /// 修改人信息
     @Nonnull
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Account modifier;
+    private IdentityAccount modifier;
 
     public DatabaseInput.Builder toInput() {
         return DatabaseInput.builder()

@@ -32,7 +32,7 @@ import central.provider.graphql.DTO;
 import central.starter.graphql.annotation.GraphQLGetter;
 import central.starter.graphql.annotation.GraphQLType;
 import central.studio.provider.database.persistence.saas.entity.ApplicationEntity;
-import central.studio.provider.graphql.organization.dto.AccountDTO;
+import central.studio.provider.graphql.identity.dto.IdentityAccountDTO;
 import central.util.Jsonx;
 import lombok.EqualsAndHashCode;
 import org.dataloader.DataLoader;
@@ -75,13 +75,13 @@ public class ApplicationDTO extends ApplicationEntity implements DTO {
 
     /// 创建人信息
     @GraphQLGetter
-    public CompletableFuture<AccountDTO> getCreator(DataLoader<String, AccountDTO> loader) {
+    public CompletableFuture<IdentityAccountDTO> getCreator(DataLoader<String, IdentityAccountDTO> loader) {
         return loader.load(this.getCreatorId());
     }
 
     /// 修改人信息
     @GraphQLGetter
-    public CompletableFuture<AccountDTO> getModifier(DataLoader<String, AccountDTO> loader) {
+    public CompletableFuture<IdentityAccountDTO> getModifier(DataLoader<String, IdentityAccountDTO> loader) {
         return loader.load(this.getModifierId());
     }
 }

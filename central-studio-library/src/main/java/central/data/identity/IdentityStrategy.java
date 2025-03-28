@@ -25,7 +25,6 @@
 package central.data.identity;
 
 import central.bean.*;
-import central.data.organization.Account;
 import central.sql.data.ModifiableEntity;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;
@@ -69,11 +68,11 @@ public class IdentityStrategy extends ModifiableEntity implements Codeable, Rema
     /// 创建人信息
     @Nonnull
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Account creator;
+    private IdentityAccount creator;
     /// 修改人信息
     @Nonnull
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Account modifier;
+    private IdentityAccount modifier;
 
     public IdentityStrategyInput.Builder toInput() {
         return IdentityStrategyInput.builder()

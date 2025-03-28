@@ -26,7 +26,6 @@ package central.data.identity;
 
 import central.bean.Available;
 import central.bean.Nonnull;
-import central.data.organization.Account;
 import central.sql.data.Entity;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;
@@ -56,7 +55,7 @@ public class IdentityPassword extends Entity implements Available {
     /// 帐户
     @Nonnull
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    public Account account;
+    public IdentityAccount account;
 
     /// 密码值
     @Nonnull
@@ -69,5 +68,5 @@ public class IdentityPassword extends Entity implements Available {
     /// 创建人信息
     @Nonnull
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Account creator;
+    private IdentityAccount creator;
 }

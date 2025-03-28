@@ -25,7 +25,7 @@
 package central.studio.identity.controller.sso.oauth.support;
 
 import central.bean.OptionalEnum;
-import central.data.organization.Account;
+import central.data.identity.IdentityAccount;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -40,14 +40,14 @@ import java.util.function.Function;
 @RequiredArgsConstructor
 public enum GrantScope implements OptionalEnum<String> {
     BASIC("用户基本信息（主键、用户名、姓名、头像）", "user:basic", List.of(
-            new DataFetcher("id", Account::getId),
-            new DataFetcher("username", Account::getUsername),
-            new DataFetcher("name", Account::getName),
-            new DataFetcher("avatar", Account::getAvatar)
+            new DataFetcher("id", IdentityAccount::getId),
+            new DataFetcher("username", IdentityAccount::getUsername),
+            new DataFetcher("name", IdentityAccount::getName),
+            new DataFetcher("avatar", IdentityAccount::getAvatar)
     )),
     CONTRACT("联系方式（邮箱、手机号）", "user:contract", List.of(
-            new DataFetcher("email", Account::getEmail),
-            new DataFetcher("mobile", Account::getMobile)
+            new DataFetcher("email", IdentityAccount::getEmail),
+            new DataFetcher("mobile", IdentityAccount::getMobile)
     ));
 
     private final String name;
@@ -59,6 +59,6 @@ public enum GrantScope implements OptionalEnum<String> {
         return OptionalEnum.resolve(GrantScope.class, value);
     }
 
-    public record DataFetcher(String field, Function<Account, Object> getter) {
+    public record DataFetcher(String field, Function<IdentityAccount, Object> getter) {
     }
 }

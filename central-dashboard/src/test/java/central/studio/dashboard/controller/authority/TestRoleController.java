@@ -29,8 +29,8 @@ import central.data.authority.option.MenuType;
 import central.data.authority.option.PrincipalType;
 import central.data.authority.option.RangeCategory;
 import central.data.authority.option.RangeType;
-import central.data.organization.Account;
-import central.data.organization.AccountInput;
+import central.data.identity.IdentityAccount;
+import central.data.identity.IdentityAccountInput;
 import central.data.saas.Application;
 import central.lang.reflect.TypeRef;
 import central.provider.scheduled.DataContext;
@@ -47,7 +47,7 @@ import central.studio.dashboard.controller.applicational.authority.param.RolePri
 import central.studio.dashboard.controller.applicational.authority.param.RoleRangeParams;
 import central.studio.dashboard.logic.authority.MenuLogic;
 import central.studio.dashboard.logic.authority.RoleLogic;
-import central.studio.dashboard.logic.organization.AccountLogic;
+import central.studio.dashboard.logic.identity.IdentityAccountLogic;
 import central.util.Jsonx;
 import central.util.Listx;
 import central.web.XForwardedHeaders;
@@ -81,7 +81,7 @@ public class TestRoleController extends TestController {
     @BeforeAll
     public static void setup(@Autowired DataContext context,
                              @Autowired MenuLogic menuLogic,
-                             @Autowired AccountLogic accountLogic) throws Exception {
+                             @Autowired IdentityAccountLogic accountLogic) throws Exception {
         SaasContainer container = null;
         while (container == null || Listx.isNullOrEmpty(container.getApplications())) {
             Thread.sleep(100);
@@ -114,7 +114,7 @@ public class TestRoleController extends TestController {
 
         var permission = menuLogic.insertPermission(permissionInput, "syssa", "master");
 
-        var accountInput = AccountInput.builder()
+        var accountInput = IdentityAccountInput.builder()
                 .username("centralx")
                 .email("support@central-x.com")
                 .mobile("13000000000")
@@ -128,12 +128,12 @@ public class TestRoleController extends TestController {
 
     @AfterAll
     public static void cleanup(@Autowired MenuLogic menuLogic,
-                               @Autowired AccountLogic accountLogic) {
+                               @Autowired IdentityAccountLogic accountLogic) {
         var menus = menuLogic.findBy(null, null, Conditions.of(Menu.class).eq(Menu::getCode, "dashboard-test"), null, "master");
         var menuIds = menus.stream().map(Menu::getId).toList();
         menuLogic.deletePermissionsBy(Conditions.of(Permission.class).in(Permission::getMenuId, menuIds), "syssa", "master");
         menuLogic.deleteByIds(menuIds, "syssa", "master");
-        accountLogic.deleteBy(Conditions.of(Account.class).eq(Account::getUsername, "centralx"), "syssa", "master");
+        accountLogic.deleteBy(Conditions.of(IdentityAccount.class).eq(IdentityAccount::getUsername, "centralx"), "syssa", "master");
     }
 
     @Setter(onMethod_ = @Autowired)
@@ -155,10 +155,10 @@ public class TestRoleController extends TestController {
     }
 
     @Setter(onMethod_ = @Autowired)
-    private AccountLogic accountLogic;
+    private IdentityAccountLogic accountLogic;
 
-    private Account getAccount() {
-        var accounts = accountLogic.findBy(1L, 0L, Conditions.of(Account.class).eq(Account::getUsername, "centralx"), null, "master");
+    private IdentityAccount getAccount() {
+        var accounts = accountLogic.findBy(1L, 0L, Conditions.of(IdentityAccount.class).eq(IdentityAccount::getUsername, "centralx"), null, "master");
         return Listx.getFirstOrNull(accounts);
     }
 

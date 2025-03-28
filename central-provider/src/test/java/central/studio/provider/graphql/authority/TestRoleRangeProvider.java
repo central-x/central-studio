@@ -28,7 +28,7 @@ import central.data.authority.*;
 import central.data.authority.option.MenuType;
 import central.data.authority.option.RangeCategory;
 import central.data.authority.option.RangeType;
-import central.data.organization.AccountInput;
+import central.data.identity.IdentityAccountInput;
 import central.provider.graphql.authority.RoleRangeProvider;
 import central.provider.scheduled.DataContext;
 import central.provider.scheduled.fetcher.DataFetcherType;
@@ -44,8 +44,8 @@ import central.studio.provider.database.persistence.authority.entity.MenuEntity;
 import central.studio.provider.database.persistence.authority.entity.PermissionEntity;
 import central.studio.provider.database.persistence.authority.entity.RoleEntity;
 import central.studio.provider.database.persistence.authority.entity.RoleRangeEntity;
-import central.studio.provider.database.persistence.organization.AccountPersistence;
-import central.studio.provider.database.persistence.organization.entity.AccountEntity;
+import central.studio.provider.database.persistence.identity.IdentityAccountPersistence;
+import central.studio.provider.database.persistence.identity.entity.IdentityAccountEntity;
 import central.studio.provider.graphql.TestContext;
 import central.util.Listx;
 import lombok.Setter;
@@ -82,7 +82,7 @@ public class TestRoleRangeProvider {
                              @Autowired MenuPersistence menuPersistence,
                              @Autowired PermissionPersistence permissionPersistence,
                              @Autowired RolePersistence rolePersistence,
-                             @Autowired AccountPersistence accountPersistence) throws Exception {
+                             @Autowired IdentityAccountPersistence accountPersistence) throws Exception {
         SaasContainer container = null;
         while (container == null || container.getApplications().isEmpty()) {
             Thread.sleep(100);
@@ -120,7 +120,7 @@ public class TestRoleRangeProvider {
                 .remark("测试角色")
                 .build(), "syssa", tenant.getCode());
 
-        accountPersistence.insert(AccountInput.builder()
+        accountPersistence.insert(IdentityAccountInput.builder()
                 .username("test")
                 .email("test@central-x.com")
                 .mobile("18888888888")
@@ -136,14 +136,14 @@ public class TestRoleRangeProvider {
                                @Autowired MenuPersistence menuPersistence,
                                @Autowired PermissionPersistence permissionPersistence,
                                @Autowired RolePersistence rolePersistence,
-                               @Autowired AccountPersistence accountPersistence) {
+                               @Autowired IdentityAccountPersistence accountPersistence) {
         var tenant = testContext.getTenant();
         var application = testContext.getApplication();
 
         menuPersistence.deleteBy(Conditions.of(MenuEntity.class).eq(MenuEntity::getApplicationId, application.getId()), tenant.getCode());
         permissionPersistence.deleteBy(Conditions.of(PermissionEntity.class).eq(PermissionEntity::getApplicationId, application.getId()), tenant.getCode());
         rolePersistence.deleteBy(Conditions.of(RoleEntity.class).eq(RoleEntity::getApplicationId, application.getId()), tenant.getCode());
-        accountPersistence.deleteBy(Conditions.of(AccountEntity.class).eq(AccountEntity::getUsername, "test"), tenant.getCode());
+        accountPersistence.deleteBy(Conditions.of(IdentityAccountEntity.class).eq(IdentityAccountEntity::getUsername, "test"), tenant.getCode());
     }
 
     @AfterEach
@@ -163,10 +163,10 @@ public class TestRoleRangeProvider {
     }
 
     @Setter(onMethod_ = @Autowired)
-    private AccountPersistence accountPersistence;
+    private IdentityAccountPersistence accountPersistence;
 
-    private AccountEntity getAccount() {
-        return accountPersistence.findFirstBy(Columns.all(), Conditions.of(AccountEntity.class).eq(AccountEntity::getUsername, "test"), null, this.context.getTenant().getCode());
+    private IdentityAccountEntity getAccount() {
+        return accountPersistence.findFirstBy(Columns.all(), Conditions.of(IdentityAccountEntity.class).eq(IdentityAccountEntity::getUsername, "test"), null, this.context.getTenant().getCode());
     }
 
     /// @see RoleRangeProvider#insert

@@ -26,7 +26,7 @@ package central.data.authority;
 
 import central.bean.*;
 import central.data.authority.option.MenuType;
-import central.data.organization.Account;
+import central.data.identity.IdentityAccount;
 import central.data.saas.Application;
 import central.sql.data.ModifiableEntity;
 import central.util.Listx;
@@ -116,12 +116,12 @@ public class Menu extends ModifiableEntity implements Codeable, Available, Remar
     /// 创建人信息
     @Nonnull
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Account creator;
+    private IdentityAccount creator;
 
     /// 修改人信息
     @Nonnull
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Account modifier;
+    private IdentityAccount modifier;
 
     public MenuInput.Builder toInput() {
         return MenuInput.builder()

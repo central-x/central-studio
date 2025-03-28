@@ -24,7 +24,7 @@
 
 package central.studio.identity.controller.session;
 
-import central.provider.graphql.organization.AccountProvider;
+import central.provider.graphql.identity.IdentityAccountProvider;
 import central.starter.webmvc.servlet.WebMvcRequest;
 import central.starter.webmvc.servlet.WebMvcResponse;
 import central.studio.identity.controller.session.param.*;
@@ -49,7 +49,7 @@ import org.springframework.web.server.ResponseStatusException;
 public class SessionController {
 
     @Setter(onMethod_ = @Autowired)
-    private AccountProvider accountProvider;
+    private IdentityAccountProvider accountProvider;
 
     @Setter(onMethod_ = @Autowired)
     private SessionManager manager;

@@ -25,7 +25,6 @@
 package central.data.identity;
 
 import central.bean.Nonnull;
-import central.data.organization.Account;
 import central.sql.data.ModifiableEntity;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;
@@ -75,11 +74,11 @@ public class IdentityRecord extends ModifiableEntity {
     /// 创建人信息
     @Nonnull
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Account creator;
+    private IdentityAccount creator;
     /// 修改人信息
     @Nonnull
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Account modifier;
+    private IdentityAccount modifier;
 
     public IdentityRecordInput.Builder toInput() {
         return IdentityRecordInput.builder()

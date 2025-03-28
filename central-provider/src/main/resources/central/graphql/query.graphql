@@ -1,6 +1,4 @@
 extend type Query {
-    "组织架构数据查询"
-    organization: OrganizationQuery!
 
     "权限数据查询"
     authority: AuthorityQuery!

@@ -25,7 +25,7 @@
 package central.data.storage;
 
 import central.bean.*;
-import central.data.organization.Account;
+import central.data.identity.IdentityAccount;
 import central.data.saas.Application;
 import central.sql.data.ModifiableEntity;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -77,11 +77,11 @@ public class StorageBucket extends ModifiableEntity implements Codeable, Remarka
     /// 创建人信息
     @Nonnull
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Account creator;
+    private IdentityAccount creator;
     /// 修改人信息
     @Nonnull
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Account modifier;
+    private IdentityAccount modifier;
 
     public StorageBucketInput.Builder toInput() {
         return StorageBucketInput.builder()

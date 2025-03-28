@@ -34,9 +34,9 @@ import central.starter.graphql.annotation.GraphQLType;
 import central.studio.provider.database.persistence.log.entity.LogCollectorEntity;
 import central.studio.provider.database.persistence.log.entity.LogFilterEntity;
 import central.studio.provider.database.persistence.log.entity.LogStorageEntity;
+import central.studio.provider.graphql.identity.dto.IdentityAccountDTO;
 import central.studio.provider.graphql.log.query.LogCollectorQuery;
 import central.studio.provider.graphql.log.query.LogStorageQuery;
-import central.studio.provider.graphql.organization.dto.AccountDTO;
 import central.util.Jsonx;
 import central.web.XForwardedHeaders;
 import lombok.EqualsAndHashCode;
@@ -92,13 +92,13 @@ public class LogFilterDTO extends LogFilterEntity {
 
     /// 创建人信息
     @GraphQLGetter
-    public CompletableFuture<AccountDTO> getCreator(DataLoader<String, AccountDTO> loader) {
+    public CompletableFuture<IdentityAccountDTO> getCreator(DataLoader<String, IdentityAccountDTO> loader) {
         return loader.load(this.getCreatorId());
     }
 
     /// 修改人信息
     @GraphQLGetter
-    public CompletableFuture<AccountDTO> getModifier(DataLoader<String, AccountDTO> loader) {
+    public CompletableFuture<IdentityAccountDTO> getModifier(DataLoader<String, IdentityAccountDTO> loader) {
         return loader.load(this.getModifierId());
     }
 }

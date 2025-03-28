@@ -24,12 +24,12 @@
 
 package central.studio.identity.controller.sso.oauth;
 
-import central.data.organization.Account;
+import central.data.identity.IdentityAccount;
 import central.data.saas.Application;
 import central.identity.client.SessionVerifier;
 import central.lang.Arrayx;
 import central.lang.Stringx;
-import central.provider.graphql.organization.AccountProvider;
+import central.provider.graphql.identity.IdentityAccountProvider;
 import central.provider.scheduled.DataContext;
 import central.provider.scheduled.fetcher.DataFetcherType;
 import central.provider.scheduled.fetcher.saas.SaasContainer;
@@ -104,7 +104,7 @@ public class OAuthController {
     private OAuthSession session;
 
     @Setter(onMethod_ = @Autowired)
-    private AccountProvider provider;
+    private IdentityAccountProvider provider;
 
     @Setter(onMethod_ = @Autowired)
     private KeyPair keyPair;
@@ -282,7 +282,7 @@ public class OAuthController {
         private static final long serialVersionUID = 1099644431930255452L;
 
         @Builder.Default
-        private Account account = new Account();
+        private IdentityAccount account = new IdentityAccount();
 
         @Builder.Default
         private Application application = new Application();

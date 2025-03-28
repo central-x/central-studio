@@ -24,13 +24,17 @@
 
 package central.studio.dashboard.controller.identity.query;
 
+import central.data.identity.IdentityGroup;
 import central.data.identity.IdentityStrategy;
+import central.data.identity.option.IdentityGroupType;
 import central.lang.Stringx;
 import central.sql.query.Conditions;
 import central.starter.web.query.PageQuery;
 import central.validation.Label;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+
+import java.io.Serial;
 
 /// Identity Strategy Page Query
 ///
@@ -72,5 +76,59 @@ public class StrategyPageQuery extends PageQuery<IdentityStrategy> {
             conditions.and(filter -> filter.like(IdentityStrategy::getCode, keyword).or().like(IdentityStrategy::getName, keyword));
         }
         return conditions;
+    }
+
+    /// 组分页查询
+    ///
+    /// @author Alan Yeh
+    @Data
+    @EqualsAndHashCode(callSuper = true)
+    public static class GroupPageQuery extends PageQuery<IdentityGroup> {
+        @Serial
+        private static final long serialVersionUID = 1L;
+
+        @Label("主键")
+        private String id;
+
+        @Label("父组主键")
+        private String parentId;
+
+        @Label("标识")
+        private String code;
+
+        @Label("名称")
+        private String name;
+
+        @Label("类型")
+        private IdentityGroupType type;
+
+        @Override
+        public Conditions<IdentityGroup> build() {
+            var conditions = Conditions.of(IdentityGroup.class);
+
+            // 精确字段搜索
+            if (Stringx.isNotEmpty(this.getId())) {
+                conditions.eq(IdentityGroup::getId, this.getId());
+            }
+            if (Stringx.isNotEmpty(this.getParentId())) {
+                conditions.eq(IdentityGroup::getParentId, this.getParentId());
+            }
+            if (Stringx.isNotEmpty(this.getCode())) {
+                conditions.like(IdentityGroup::getCode, this.getCode());
+            }
+            if (Stringx.isNotEmpty(this.getName())) {
+                conditions.like(IdentityGroup::getName, this.getName());
+            }
+            if (this.getType() != null) {
+                conditions.eq(IdentityGroup::getType, this.getType().getValue());
+            }
+
+            // 模糊字段搜索
+            for (String keyword : this.getKeywords()) {
+                conditions.and(filter -> filter.like(IdentityGroup::getCode, keyword).or().like(IdentityGroup::getName, keyword));
+            }
+
+            return conditions;
+        }
     }
 }

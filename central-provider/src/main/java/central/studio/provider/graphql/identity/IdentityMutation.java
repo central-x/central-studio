@@ -26,9 +26,7 @@ package central.studio.provider.graphql.identity;
 
 import central.starter.graphql.annotation.GraphQLGetter;
 import central.starter.graphql.annotation.GraphQLSchema;
-import central.studio.provider.graphql.identity.mutation.IdentityPasswordMutation;
-import central.studio.provider.graphql.identity.mutation.IdentityRecordMutation;
-import central.studio.provider.graphql.identity.mutation.IdentityStrategyMutation;
+import central.studio.provider.graphql.identity.mutation.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -38,8 +36,31 @@ import org.springframework.stereotype.Component;
 ///
 /// @author Alan Yeh
 @Component
-@GraphQLSchema(path = "identity", types = {IdentityPasswordMutation.class, IdentityStrategyMutation.class, IdentityRecordMutation.class})
+@GraphQLSchema(path = "identity", types = {IdentityGroupMutation.class, IdentityAccountMutation.class, IdentityAccountGroupMutation.class, IdentityPasswordMutation.class, IdentityStrategyMutation.class, IdentityRecordMutation.class})
 public class IdentityMutation {
+    /// Group Mutation
+    ///
+    /// 组修改
+    @GraphQLGetter
+    public IdentityGroupMutation getGroups(@Autowired IdentityGroupMutation mutation) {
+        return mutation;
+    }
+
+    /// Account Mutation
+    ///
+    /// 帐户修改
+    @GraphQLGetter
+    public IdentityAccountMutation getAccounts(@Autowired IdentityAccountMutation mutation) {
+        return mutation;
+    }
+
+    /// AccountGroup Mutation
+    ///
+    /// 帐户组关联关系修改
+    @GraphQLGetter
+    public IdentityAccountGroupMutation getAccountGroups(@Autowired IdentityAccountGroupMutation mutation) {
+        return mutation;
+    }
 
     /// Password Mutation
     ///

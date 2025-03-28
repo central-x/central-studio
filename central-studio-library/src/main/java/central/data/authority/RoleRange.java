@@ -27,7 +27,7 @@ package central.data.authority;
 import central.bean.Nonnull;
 import central.data.authority.option.RangeCategory;
 import central.data.authority.option.RangeType;
-import central.data.organization.Account;
+import central.data.identity.IdentityAccount;
 import central.data.saas.Application;
 import central.sql.data.Entity;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -88,5 +88,5 @@ public class RoleRange extends Entity {
     /// 创建人信息
     @Nonnull
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Account creator;
+    private IdentityAccount creator;
 }

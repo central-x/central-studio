@@ -33,10 +33,12 @@ import java.util.List;
 /// @author Alan Yeh
 public interface v0 {
     List<Migration> migrations = List.of(
-            new v0_0_1_initial(),
-            new v0_0_2_identity(),
-            new v0_0_3_log(),
-            new v0_0_4_storage(),
-            new v0_0_5_multicast(),
-            new v0_0_6_gateway());
+            new v0_0_1_saas(),
+            new v0_0_2_applicational(),
+            new v0_0_3_identity(),
+            new v0_0_4_log(),
+            new v0_0_5_storage(),
+            new v0_0_6_multicast(),
+            new v0_0_7_gateway(),
+            new v0_0_8_initialize());
 }

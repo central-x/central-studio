@@ -30,7 +30,6 @@ import central.data.identity.IdentityPasswordInput;
 import central.security.Passwordx;
 import central.sql.data.Entity;
 import central.sql.meta.annotation.Relation;
-import central.studio.provider.database.persistence.organization.entity.AccountEntity;
 import central.validation.Label;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -52,7 +51,7 @@ import java.io.Serial;
 @Table(name = "X_ID_PASSWORD")
 @EqualsAndHashCode(callSuper = true)
 @Builder(toBuilder = true, builderClassName = "Builder")
-@Relation(alias = "account", target = AccountEntity.class, property = "accountId")
+@Relation(alias = "account", target = IdentityAccountEntity.class, property = "accountId")
 public class IdentityPasswordEntity extends Entity implements Available, Tenantable {
 
     @Serial

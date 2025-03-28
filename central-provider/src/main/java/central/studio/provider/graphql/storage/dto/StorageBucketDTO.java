@@ -31,7 +31,7 @@ import central.provider.scheduled.fetcher.saas.SaasContainer;
 import central.starter.graphql.annotation.GraphQLGetter;
 import central.starter.graphql.annotation.GraphQLType;
 import central.studio.provider.database.persistence.storage.entity.StorageBucketEntity;
-import central.studio.provider.graphql.organization.dto.AccountDTO;
+import central.studio.provider.graphql.identity.dto.IdentityAccountDTO;
 import lombok.EqualsAndHashCode;
 import org.dataloader.DataLoader;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -62,13 +62,13 @@ public class StorageBucketDTO extends StorageBucketEntity {
 
     /// 创建人信息
     @GraphQLGetter
-    public CompletableFuture<AccountDTO> getCreator(DataLoader<String, AccountDTO> loader) {
+    public CompletableFuture<IdentityAccountDTO> getCreator(DataLoader<String, IdentityAccountDTO> loader) {
         return loader.load(this.getCreatorId());
     }
 
     /// 修改人信息
     @GraphQLGetter
-    public CompletableFuture<AccountDTO> getModifier(DataLoader<String, AccountDTO> loader) {
+    public CompletableFuture<IdentityAccountDTO> getModifier(DataLoader<String, IdentityAccountDTO> loader) {
         return loader.load(this.getModifierId());
     }
 }

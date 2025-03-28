@@ -27,7 +27,7 @@ package central.data.system;
 import central.bean.Codeable;
 import central.bean.Nonnull;
 import central.bean.Orderable;
-import central.data.organization.Account;
+import central.data.identity.IdentityAccount;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -65,7 +65,7 @@ public class DictionaryItem implements Serializable, Codeable, Orderable<Diction
     /// 修改人信息
     @Nonnull
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Account modifier;
+    private IdentityAccount modifier;
 
     public DictionaryItemInput.Builder toInput() {
         return DictionaryItemInput.builder()

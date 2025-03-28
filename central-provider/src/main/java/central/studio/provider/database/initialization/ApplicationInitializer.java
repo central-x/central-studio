@@ -89,6 +89,9 @@ public class ApplicationInitializer {
 
         for (var resource : resources) {
             List<MenuConfig> configs;
+            if (!resource.isReadable()) {
+                continue;
+            }
             try (var stream = resource.getInputStream()) {
                 configs = Jsonx.Default().deserialize(IOStreamx.readText(stream, StandardCharsets.UTF_8), TypeRef.ofList(MenuConfig.class));
             } catch (IOException ex) {

@@ -27,7 +27,7 @@ package central.studio.provider.graphql.authority.dto;
 import central.starter.graphql.annotation.GraphQLGetter;
 import central.starter.graphql.annotation.GraphQLType;
 import central.studio.provider.database.persistence.authority.entity.RolePermissionEntity;
-import central.studio.provider.graphql.organization.dto.AccountDTO;
+import central.studio.provider.graphql.identity.dto.IdentityAccountDTO;
 import central.studio.provider.graphql.saas.dto.ApplicationDTO;
 import lombok.EqualsAndHashCode;
 import org.dataloader.DataLoader;
@@ -66,7 +66,7 @@ public class RolePermissionDTO extends RolePermissionEntity {
 
     /// 创建人信息
     @GraphQLGetter
-    public CompletableFuture<AccountDTO> getCreator(DataLoader<String, AccountDTO> loader) {
+    public CompletableFuture<IdentityAccountDTO> getCreator(DataLoader<String, IdentityAccountDTO> loader) {
         return loader.load(this.getCreatorId());
     }
 }

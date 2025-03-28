@@ -26,9 +26,7 @@ package central.studio.provider.graphql.identity;
 
 import central.starter.graphql.annotation.GraphQLGetter;
 import central.starter.graphql.annotation.GraphQLSchema;
-import central.studio.provider.graphql.identity.query.IdentityPasswordQuery;
-import central.studio.provider.graphql.identity.query.IdentityRecordQuery;
-import central.studio.provider.graphql.identity.query.IdentityStrategyQuery;
+import central.studio.provider.graphql.identity.query.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -38,8 +36,31 @@ import org.springframework.stereotype.Component;
 ///
 /// @author Alan Yeh
 @Component
-@GraphQLSchema(path = "identity", types = {IdentityPasswordQuery.class, IdentityStrategyQuery.class, IdentityRecordQuery.class})
+@GraphQLSchema(path = "identity", types = {IdentityGroupQuery.class, IdentityAccountQuery.class, IdentityAccountGroupQuery.class, IdentityPasswordQuery.class, IdentityStrategyQuery.class, IdentityRecordQuery.class})
 public class IdentityQuery {
+    /// Group Query
+    ///
+    /// 组查询
+    @GraphQLGetter
+    public IdentityGroupQuery getGroups(@Autowired IdentityGroupQuery query) {
+        return query;
+    }
+
+    /// Account Query
+    ///
+    /// 帐户查询
+    @GraphQLGetter
+    public IdentityAccountQuery getAccounts(@Autowired IdentityAccountQuery query) {
+        return query;
+    }
+
+    /// AccountGroup Query
+    ///
+    /// 帐户组关联关系查询
+    @GraphQLGetter
+    public IdentityAccountGroupQuery getAccountGroups(@Autowired IdentityAccountGroupQuery query) {
+        return query;
+    }
 
     /// Password Query
     ///

@@ -17,12 +17,12 @@ type RolePrincipal implements Entity {
     "类型（个人: account, 用户组: group）"
     type:                   String!
     "帐号信息（当 type 为 account 时）"
-    account:                Account
+    account:                IdentityAccount
     "组信息（当 type 为 group 时）"
-    group:                  Group
+    group:                  IdentityGroup
 
     "创建帐户信息"
-    creator:                Account!
+    creator:                IdentityAccount!
     "创建帐户主键"
     creatorId:              String!
     "创建时间"

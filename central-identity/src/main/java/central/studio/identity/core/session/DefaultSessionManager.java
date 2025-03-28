@@ -24,7 +24,7 @@
 
 package central.studio.identity.core.session;
 
-import central.data.organization.Account;
+import central.data.identity.IdentityAccount;
 import central.identity.client.Session;
 import central.lang.Stringx;
 import central.security.signer.KeyPair;
@@ -66,7 +66,7 @@ public class DefaultSessionManager implements SessionManager {
 
     @NotNull
     @Override
-    public Session issue(@NotNull String tenantCode, @NotNull String issuer, @NotNull Duration timeout, @NotNull Account account, @NotNull Endpoint endpoint, @NotNull Integer limit, @Nonnull String ip, @Nullable Map<String, Object> claims) {
+    public Session issue(@NotNull String tenantCode, @NotNull String issuer, @NotNull Duration timeout, @NotNull IdentityAccount account, @NotNull Endpoint endpoint, @NotNull Integer limit, @Nonnull String ip, @Nullable Map<String, Object> claims) {
         var session = Session.builder()
                 // 用户主键
                 .accountId(account.getId())

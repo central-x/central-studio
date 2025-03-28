@@ -24,11 +24,11 @@
 
 package central.studio.identity.controller.index;
 
-import central.data.organization.Account;
+import central.data.identity.IdentityAccount;
 import central.identity.client.SessionClient;
 import central.identity.client.SessionVerifier;
 import central.lang.Stringx;
-import central.provider.graphql.organization.AccountProvider;
+import central.provider.graphql.identity.IdentityAccountProvider;
 import central.starter.webmvc.servlet.WebMvcRequest;
 import central.starter.webmvc.servlet.WebMvcResponse;
 import central.studio.identity.controller.index.param.IndexParams;
@@ -68,7 +68,7 @@ public class IdentityIndexController {
     private SessionVerifier verifier;
 
     @Setter(onMethod_ = @Autowired)
-    private AccountProvider provider;
+    private IdentityAccountProvider provider;
 
     @Setter(onMethod_ = @Autowired)
     private SessionClient client;
@@ -108,7 +108,7 @@ public class IdentityIndexController {
     /// 获取当前已登录的用户信息
     @ResponseBody
     @GetMapping("/api/account")
-    public Account getAccount(WebMvcRequest request) {
+    public IdentityAccount getAccount(WebMvcRequest request) {
         // 检测会话有效性
         var cookie = request.getRequiredAttribute(SessionAttributes.COOKIE);
         var token = cookie.get(request);

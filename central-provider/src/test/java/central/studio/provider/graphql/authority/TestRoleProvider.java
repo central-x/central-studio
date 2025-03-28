@@ -26,8 +26,8 @@ package central.studio.provider.graphql.authority;
 
 import central.data.authority.Role;
 import central.data.authority.RoleInput;
-import central.data.organization.GroupInput;
-import central.data.organization.option.GroupType;
+import central.data.identity.IdentityGroupInput;
+import central.data.identity.option.IdentityGroupType;
 import central.provider.graphql.authority.RoleProvider;
 import central.provider.scheduled.DataContext;
 import central.provider.scheduled.fetcher.DataFetcherType;
@@ -37,8 +37,8 @@ import central.sql.query.Conditions;
 import central.studio.provider.ProviderApplication;
 import central.studio.provider.database.persistence.authority.RolePersistence;
 import central.studio.provider.database.persistence.authority.entity.RoleEntity;
-import central.studio.provider.database.persistence.organization.GroupPersistence;
-import central.studio.provider.database.persistence.organization.entity.GroupEntity;
+import central.studio.provider.database.persistence.identity.IdentityGroupPersistence;
+import central.studio.provider.database.persistence.identity.entity.IdentityGroupEntity;
 import central.studio.provider.graphql.TestContext;
 import central.studio.provider.graphql.TestProvider;
 import central.util.Listx;
@@ -75,7 +75,7 @@ public class TestRoleProvider extends TestProvider {
     @BeforeAll
     public static void setup(@Autowired DataContext context,
                              @Autowired TestContext testContext,
-                             @Autowired GroupPersistence groupPersistence) throws Exception {
+                             @Autowired IdentityGroupPersistence groupPersistence) throws Exception {
         SaasContainer container = null;
         while (container == null || container.getApplications().isEmpty()) {
             Thread.sleep(100);
@@ -83,21 +83,21 @@ public class TestRoleProvider extends TestProvider {
         }
 
         var tenant = testContext.getTenant();
-        groupPersistence.insert(GroupInput.builder()
+        groupPersistence.insert(IdentityGroupInput.builder()
                 .parentId("")
                 .code("test")
                 .name("测试组")
-                .type(GroupType.UNIT)
+                .type(IdentityGroupType.UNIT)
                 .order(0)
                 .build(), "syssa", tenant.getCode());
     }
 
     @AfterAll
     public static void cleanup(@Autowired TestContext context,
-                               @Autowired GroupPersistence groupPersistence) {
+                               @Autowired IdentityGroupPersistence groupPersistence) {
         var tenant = context.getTenant();
 
-        groupPersistence.deleteBy(Conditions.of(GroupEntity.class).eq(GroupEntity::getCode, "test"), tenant.getCode());
+        groupPersistence.deleteBy(Conditions.of(IdentityGroupEntity.class).eq(IdentityGroupEntity::getCode, "test"), tenant.getCode());
     }
 
     @AfterEach
@@ -110,10 +110,10 @@ public class TestRoleProvider extends TestProvider {
     }
 
     @Setter(onMethod_ = @Autowired)
-    private GroupPersistence groupPersistence;
+    private IdentityGroupPersistence groupPersistence;
 
-    public GroupEntity getGroup() {
-        return this.groupPersistence.findFirstBy(Columns.all(), Conditions.of(GroupEntity.class).eq(GroupEntity::getCode, "test"), null, this.context.getTenant().getCode());
+    public IdentityGroupEntity getGroup() {
+        return this.groupPersistence.findFirstBy(Columns.all(), Conditions.of(IdentityGroupEntity.class).eq(IdentityGroupEntity::getCode, "test"), null, this.context.getTenant().getCode());
     }
 
     /// @see RoleProvider#insert

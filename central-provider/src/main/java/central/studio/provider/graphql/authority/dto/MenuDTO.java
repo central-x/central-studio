@@ -33,7 +33,7 @@ import central.starter.graphql.annotation.GraphQLType;
 import central.studio.provider.database.persistence.authority.MenuPersistence;
 import central.studio.provider.database.persistence.authority.PermissionPersistence;
 import central.studio.provider.database.persistence.authority.entity.MenuEntity;
-import central.studio.provider.graphql.organization.dto.AccountDTO;
+import central.studio.provider.graphql.identity.dto.IdentityAccountDTO;
 import central.studio.provider.graphql.saas.dto.ApplicationDTO;
 import central.web.XForwardedHeaders;
 import graphql.schema.DataFetchingEnvironment;
@@ -79,7 +79,7 @@ public class MenuDTO extends MenuEntity implements DTO {
                                      @Autowired MenuPersistence persistence,
                                      @RequestHeader(XForwardedHeaders.TENANT) String tenant,
                                      DataLoader<String, MenuDTO> loader) {
-        
+
         var columns = Columns.of(MenuDTO.class, environment.getSelectionSet().getFields().stream()
                 .filter(it -> "children".equals(it.getParentField().getName()))
                 .map(SelectedField::getName).toList().toArray(new String[0]));
@@ -103,15 +103,15 @@ public class MenuDTO extends MenuEntity implements DTO {
 
     /// 创建人信息
     @GraphQLGetter
-    public CompletableFuture<AccountDTO> getCreator(DataFetchingEnvironment environment,
-                                                    DataLoader<String, AccountDTO> loader) {
+    public CompletableFuture<IdentityAccountDTO> getCreator(DataFetchingEnvironment environment,
+                                                            DataLoader<String, IdentityAccountDTO> loader) {
         return loader.load(this.getCreatorId(), environment);
     }
 
     /// 修改人信息
     @GraphQLGetter
-    public CompletableFuture<AccountDTO> getModifier(DataFetchingEnvironment environment,
-                                                     DataLoader<String, AccountDTO> loader) {
+    public CompletableFuture<IdentityAccountDTO> getModifier(DataFetchingEnvironment environment,
+                                                             DataLoader<String, IdentityAccountDTO> loader) {
         return loader.load(this.getModifierId(), environment);
     }
 }

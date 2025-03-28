@@ -27,8 +27,8 @@ package central.data.authority;
 import central.bean.Nonnull;
 import central.bean.Nullable;
 import central.data.authority.option.PrincipalType;
-import central.data.organization.Account;
-import central.data.organization.Group;
+import central.data.identity.IdentityAccount;
+import central.data.identity.IdentityGroup;
 import central.data.saas.Application;
 import central.sql.data.Entity;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -83,15 +83,15 @@ public class RolePrincipal extends Entity {
     /// 帐号信息（当 type 为 account 时）
     @Nullable
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Account account;
+    private IdentityAccount account;
 
     /// 单位信息（当 type 为 group 时）
     @Nullable
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Group group;
+    private IdentityGroup group;
 
     /// 创建人信息
     @Nonnull
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    private Account creator;
+    private IdentityAccount creator;
 }

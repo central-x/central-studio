@@ -35,7 +35,7 @@ import central.studio.provider.ProviderProperties;
 import central.studio.provider.database.persistence.authority.entity.MenuEntity;
 import central.studio.provider.database.persistence.authority.entity.PermissionEntity;
 import central.studio.provider.database.persistence.authority.entity.RoleEntity;
-import central.studio.provider.database.persistence.organization.AccountPersistence;
+import central.studio.provider.database.persistence.identity.IdentityAccountPersistence;
 import central.studio.provider.graphql.authority.dto.PermissionDTO;
 import central.studio.provider.graphql.authority.dto.RoleDTO;
 import central.util.Listx;
@@ -65,7 +65,7 @@ public class AuthorizationPersistence {
     private DataContext context;
 
     @Setter(onMethod_ = @Autowired)
-    private AccountPersistence accountPersistence;
+    private IdentityAccountPersistence accountPersistence;
 
     @Setter(onMethod_ = @Autowired)
     private RolePersistence rolePersistence;

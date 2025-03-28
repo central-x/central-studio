@@ -24,13 +24,13 @@
 
 package central.studio.identity.controller.sso.cas;
 
-import central.data.organization.Account;
+import central.data.identity.IdentityAccount;
 import central.identity.client.SessionVerifier;
 import central.lang.Stringx;
 import central.net.http.executor.apache.ApacheHttpClientExecutor;
 import central.net.http.proxy.HttpProxyFactory;
 import central.net.http.proxy.contract.spring.SpringContract;
-import central.provider.graphql.organization.AccountProvider;
+import central.provider.graphql.identity.IdentityAccountProvider;
 import central.provider.scheduled.DataContext;
 import central.provider.scheduled.fetcher.DataFetcherType;
 import central.provider.scheduled.fetcher.saas.SaasContainer;
@@ -100,7 +100,7 @@ public class CasController {
     private SessionVerifier verifier;
 
     @Setter(onMethod_ = @Autowired)
-    private AccountProvider accountProvider;
+    private IdentityAccountProvider accountProvider;
 
     private static final AtomicInteger serial = new AtomicInteger(1000);
 
@@ -269,7 +269,7 @@ public class CasController {
         return getSuccessView(request, response, account, null);
     }
 
-    private ModelAndView getSuccessView(WebMvcRequest request, WebMvcResponse response, Account account, String pgt) {
+    private ModelAndView getSuccessView(WebMvcRequest request, WebMvcResponse response, IdentityAccount account, String pgt) {
         ModelAndView mv = new ModelAndView();
         mv.setStatus(HttpStatus.OK);
 

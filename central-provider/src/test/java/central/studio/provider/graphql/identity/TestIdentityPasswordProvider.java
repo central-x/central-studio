@@ -24,9 +24,9 @@
 
 package central.studio.provider.graphql.identity;
 
+import central.data.identity.IdentityAccountInput;
 import central.data.identity.IdentityPassword;
 import central.data.identity.IdentityPasswordInput;
-import central.data.organization.AccountInput;
 import central.provider.graphql.identity.IdentityPasswordProvider;
 import central.provider.scheduled.DataContext;
 import central.provider.scheduled.fetcher.DataFetcherType;
@@ -35,10 +35,10 @@ import central.security.Passwordx;
 import central.sql.query.Columns;
 import central.sql.query.Conditions;
 import central.studio.provider.ProviderApplication;
+import central.studio.provider.database.persistence.identity.IdentityAccountPersistence;
 import central.studio.provider.database.persistence.identity.IdentityPasswordPersistence;
+import central.studio.provider.database.persistence.identity.entity.IdentityAccountEntity;
 import central.studio.provider.database.persistence.identity.entity.IdentityPasswordEntity;
-import central.studio.provider.database.persistence.organization.AccountPersistence;
-import central.studio.provider.database.persistence.organization.entity.AccountEntity;
 import central.studio.provider.graphql.TestContext;
 import central.studio.provider.graphql.TestProvider;
 import central.util.Listx;
@@ -66,7 +66,7 @@ public class TestIdentityPasswordProvider extends TestProvider {
     private IdentityPasswordPersistence persistence;
 
     @Setter(onMethod_ = @Autowired)
-    private AccountPersistence accountPersistence;
+    private IdentityAccountPersistence accountPersistence;
 
     @Setter(onMethod_ = @Autowired)
     private TestContext context;
@@ -85,7 +85,7 @@ public class TestIdentityPasswordProvider extends TestProvider {
         var tenant = this.context.getTenant();
         // 清空测试数据
         this.persistence.deleteBy(Conditions.of(IdentityPasswordEntity.class), tenant.getCode());
-        this.accountPersistence.deleteBy(Conditions.of(AccountEntity.class).eq(AccountEntity::getUsername, "test"), tenant.getCode());
+        this.accountPersistence.deleteBy(Conditions.of(IdentityAccountEntity.class).eq(IdentityAccountEntity::getUsername, "test"), tenant.getCode());
     }
 
     /// @see IdentityPasswordProvider#insert
@@ -96,7 +96,7 @@ public class TestIdentityPasswordProvider extends TestProvider {
     @Test
     public void case1() {
         var tenant = this.context.getTenant();
-        var account = this.accountPersistence.insert(AccountInput.builder()
+        var account = this.accountPersistence.insert(IdentityAccountInput.builder()
                 .username("test")
                 .email("test@central-x.com")
                 .mobile("18888888888")
@@ -162,7 +162,7 @@ public class TestIdentityPasswordProvider extends TestProvider {
     @Test
     public void case2() {
         var tenant = this.context.getTenant();
-        var account = this.accountPersistence.insert(AccountInput.builder()
+        var account = this.accountPersistence.insert(IdentityAccountInput.builder()
                 .username("test")
                 .email("test@central-x.com")
                 .mobile("18888888888")
