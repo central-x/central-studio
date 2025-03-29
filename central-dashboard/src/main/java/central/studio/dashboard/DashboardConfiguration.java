@@ -29,7 +29,10 @@ import central.logging.EnableCentralLogging;
 import central.provider.EnableCentralProvider;
 import central.starter.identity.EnableIdentity;
 import central.starter.probe.EnableProbe;
+import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.info.Info;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 
@@ -45,5 +48,12 @@ import org.springframework.context.annotation.Configuration;
 @ComponentScan("central.studio.dashboard")
 @EnableConfigurationProperties(DashboardProperties.class)
 public class DashboardConfiguration {
-
+    @Bean
+    public OpenAPI customOpenAPI() {
+        return new OpenAPI()
+                .info(new Info()
+                        .title("Central Dashboard API")
+                        .version("1.0")
+                        .description("微服务控制台接口文档"));
+    }
 }
