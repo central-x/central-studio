@@ -1,0 +1,6 @@
+springdoc:
+  swagger-ui:
+    path: "/dashboard/api/"
+    ui-path: /dashboard/api/
+  api-docs:
+    path: /dashboard/api/docs

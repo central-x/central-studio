@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "ant-design": {
+      "command": "antd",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}
