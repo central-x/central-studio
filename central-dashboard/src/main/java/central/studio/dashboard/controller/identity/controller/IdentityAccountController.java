@@ -29,7 +29,7 @@ import central.data.identity.IdentityAccount;
 import central.starter.web.param.IdParams;
 import central.starter.web.param.IdsParams;
 import central.starter.web.query.IdQuery;
-import central.studio.dashboard.controller.identity.param.AccountParams;
+import central.studio.dashboard.controller.identity.param.IdentityAccountParams;
 import central.studio.dashboard.controller.identity.query.AccountPageQuery;
 import central.studio.dashboard.logic.identity.IdentityAccountLogic;
 import central.validation.group.Insert;
@@ -96,7 +96,7 @@ public class IdentityAccountController {
     /// @return 新增后数据
     @PostMapping
     @RequiresPermissions(Permissions.ADD)
-    public IdentityAccount add(@RequestBody @Validated({Insert.class, Default.class}) AccountParams params, @RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
+    public IdentityAccount add(@RequestBody @Validated({Insert.class, Default.class}) IdentityAccountParams params, @RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
         return this.logic.insert(params.toInput(), accountId, tenant);
     }
 
@@ -108,7 +108,7 @@ public class IdentityAccountController {
     /// @return 更新后数据
     @PutMapping
     @RequiresPermissions(Permissions.EDIT)
-    public IdentityAccount update(@RequestBody @Validated({Update.class, Default.class}) AccountParams params, @RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
+    public IdentityAccount update(@RequestBody @Validated({Update.class, Default.class}) IdentityAccountParams params, @RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
         return this.logic.update(params.toInput(), accountId, tenant);
     }
 

@@ -30,6 +30,7 @@ import central.bean.Remarkable;
 import central.bean.Tenantable;
 import central.data.storage.StorageBucketInput;
 import central.sql.data.ModifiableEntity;
+import central.util.Objectx;
 import central.validation.Label;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -114,7 +115,7 @@ public class StorageBucketEntity extends ModifiableEntity implements Codeable, A
         this.setName(input.getName());
         this.setType(input.getType());
         this.setEnabled(input.getEnabled());
-        this.setRemark(input.getRemark());
+        this.setRemark(Objectx.getOrDefault(input.getRemark(), ""));
         this.setParams(input.getParams());
     }
 }

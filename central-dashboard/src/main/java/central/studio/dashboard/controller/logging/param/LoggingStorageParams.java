@@ -22,9 +22,9 @@
  * SOFTWARE.
  */
 
-package central.studio.dashboard.controller.multicast.param;
+package central.studio.dashboard.controller.logging.param;
 
-import central.data.multicast.MulticastBroadcasterInput;
+import central.data.log.LogStorageInput;
 import central.validation.Label;
 import central.validation.group.Insert;
 import central.validation.group.Update;
@@ -34,26 +34,22 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-/// Multicast Broadcaster Params
+/// Log Storage Params
 ///
-/// 广播器入参
+/// 日志存储器入参
 ///
 /// @author Alan Yeh
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class BroadcasterParams {
+public class LoggingStorageParams {
+
     @Label("主键")
     @Null(groups = Insert.class)
     @NotBlank(groups = Update.class)
     @Size(min = 1, max = 32, groups = Insert.class)
     private String id;
-
-    @Label("应用主键")
-    @NotNull
-    @Size(min = 1, max = 32)
-    private String applicationId;
 
     @Label("标识")
     @NotBlank
@@ -89,10 +85,9 @@ public class BroadcasterParams {
     @Size(min = 1, max = 5 * 1024 * 1024)
     private String params;
 
-    public MulticastBroadcasterInput toInput() {
-        return MulticastBroadcasterInput.builder()
+    public LogStorageInput toInput() {
+        return LogStorageInput.builder()
                 .id(this.getId())
-                .applicationId(this.getApplicationId())
                 .code(this.getCode())
                 .name(this.getName())
                 .type(this.getType())

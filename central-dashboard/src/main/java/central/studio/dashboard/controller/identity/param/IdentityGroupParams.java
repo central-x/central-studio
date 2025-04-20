@@ -22,38 +22,37 @@
  * SOFTWARE.
  */
 
-package central.studio.dashboard.controller.logging.param;
+package central.studio.dashboard.controller.identity.param;
 
-import central.data.log.LogFilterInput;
-import central.util.Listx;
+import central.data.identity.IdentityGroupInput;
+import central.data.identity.option.IdentityGroupType;
 import central.validation.Label;
 import central.validation.group.Insert;
 import central.validation.group.Update;
-import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.List;
-
-/// Log Filter Params
-///
-/// 日志过滤器入参
+/// 组参数
 ///
 /// @author Alan Yeh
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class FilterParams {
+public class IdentityGroupParams {
 
     @Label("主键")
     @Null(groups = Insert.class)
     @NotBlank(groups = Update.class)
     @Size(min = 1, max = 32, groups = Insert.class)
     private String id;
+
+    @Label("父组主键")
+    @Size(max = 32)
+    private String parentId;
 
     @Label("标识")
     @NotBlank
@@ -71,36 +70,22 @@ public class FilterParams {
     @Size(min = 1, max = 50)
     private String name;
 
-    @Label("是否启用")
+    @Label("类型")
     @NotNull
-    private Boolean enabled;
+    private IdentityGroupType type;
 
-    @Label("备注")
-    @Size(max = 1024)
-    private String remark;
+    @Label("排序号")
+    @NotNull
+    private Integer order;
 
-    @Label("采集器主键")
-    @NotEmpty
-    private List<String> collectorIds;
-
-    @Label("存储器主键")
-    @NotEmpty
-    private List<String> storageIds;
-
-    @Label("断言")
-    @Valid
-    private List<PredicateParams> predicates;
-
-    public LogFilterInput toInput() {
-        return LogFilterInput.builder()
+    public IdentityGroupInput toInput() {
+        return IdentityGroupInput.builder()
                 .id(this.getId())
+                .parentId(this.getParentId())
                 .code(this.getCode())
                 .name(this.getName())
-                .enabled(this.getEnabled())
-                .remark(this.getRemark())
-                .collectorIds(this.getCollectorIds())
-                .storageIds(this.getStorageIds())
-                .predicates(Listx.asStream(this.getPredicates()).map(PredicateParams::toInput).toList())
+                .type(this.getType())
+                .order(this.getOrder())
                 .build();
     }
 }

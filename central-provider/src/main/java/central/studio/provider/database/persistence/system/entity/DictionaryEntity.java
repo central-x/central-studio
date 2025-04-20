@@ -30,6 +30,7 @@ import central.sql.data.ModifiableEntity;
 import central.sql.meta.annotation.Relation;
 import central.studio.provider.database.persistence.saas.entity.ApplicationEntity;
 import central.util.Jsonx;
+import central.util.Objectx;
 import central.validation.Label;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -107,7 +108,7 @@ public class DictionaryEntity extends ModifiableEntity implements Tenantable {
         this.setCode(input.getCode());
         this.setName(input.getName());
         this.setEnabled(input.getEnabled());
-        this.setRemark(input.getRemark());
+        this.setRemark(Objectx.getOrDefault(input.getRemark(), ""));
         this.setItemsJson(Jsonx.Default().serialize(input.getItems()));
     }
 }

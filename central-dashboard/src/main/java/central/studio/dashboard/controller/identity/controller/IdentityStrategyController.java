@@ -29,7 +29,7 @@ import central.data.identity.IdentityStrategy;
 import central.starter.web.param.IdParams;
 import central.starter.web.param.IdsParams;
 import central.starter.web.query.IdQuery;
-import central.studio.dashboard.controller.identity.param.StrategyParams;
+import central.studio.dashboard.controller.identity.param.IdentityStrategyParams;
 import central.studio.dashboard.controller.identity.query.StrategyPageQuery;
 import central.studio.dashboard.logic.identity.IdentityStrategyLogic;
 import central.validation.group.Insert;
@@ -96,7 +96,7 @@ public class IdentityStrategyController {
     /// @return 新增后的数据
     @PostMapping
     @RequiresPermissions(Permissions.ADD)
-    public IdentityStrategy add(@RequestBody @Validated({Insert.class, Default.class}) StrategyParams params, @RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
+    public IdentityStrategy add(@RequestBody @Validated({Insert.class, Default.class}) IdentityStrategyParams params, @RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
         return this.logic.insert(params.toInput(), accountId, tenant);
     }
 
@@ -108,7 +108,7 @@ public class IdentityStrategyController {
     /// @return 更新后的数据
     @PutMapping
     @RequiresPermissions(Permissions.EDIT)
-    public IdentityStrategy update(@RequestBody @Validated({Update.class, Default.class}) StrategyParams params, @RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
+    public IdentityStrategy update(@RequestBody @Validated({Update.class, Default.class}) IdentityStrategyParams params, @RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
         return this.logic.update(params.toInput(), accountId, tenant);
     }
 

@@ -29,7 +29,7 @@ import central.data.log.LogStorage;
 import central.starter.web.param.IdParams;
 import central.starter.web.param.IdsParams;
 import central.starter.web.query.IdQuery;
-import central.studio.dashboard.controller.logging.param.StorageParams;
+import central.studio.dashboard.controller.logging.param.LoggingStorageParams;
 import central.studio.dashboard.controller.logging.query.StoragePageQuery;
 import central.studio.dashboard.logic.log.LogLogic;
 import central.validation.group.Insert;
@@ -96,7 +96,7 @@ public class StorageController {
     /// @return 新增后的数据
     @PostMapping
     @RequiresPermissions(Permissions.ADD)
-    public LogStorage add(@RequestBody @Validated({Insert.class, Default.class}) StorageParams params, @RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
+    public LogStorage add(@RequestBody @Validated({Insert.class, Default.class}) LoggingStorageParams params, @RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
         return this.logic.insertStorage(params.toInput(), accountId, tenant);
     }
 
@@ -108,7 +108,7 @@ public class StorageController {
     /// @return 更新后的数据
     @PutMapping
     @RequiresPermissions(Permissions.EDIT)
-    public LogStorage update(@RequestBody @Validated({Update.class, Default.class}) StorageParams params, @RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
+    public LogStorage update(@RequestBody @Validated({Update.class, Default.class}) LoggingStorageParams params, @RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
         return this.logic.updateStorage(params.toInput(), accountId, tenant);
     }
 

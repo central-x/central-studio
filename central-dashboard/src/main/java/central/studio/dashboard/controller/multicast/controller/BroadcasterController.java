@@ -30,7 +30,7 @@ import central.data.multicast.MulticastMessage;
 import central.starter.web.param.IdParams;
 import central.starter.web.param.IdsParams;
 import central.starter.web.query.IdQuery;
-import central.studio.dashboard.controller.multicast.param.BroadcasterParams;
+import central.studio.dashboard.controller.multicast.param.MulticastBroadcasterParams;
 import central.studio.dashboard.controller.multicast.query.BroadcasterPageQuery;
 import central.studio.dashboard.controller.multicast.query.MessagePageQuery;
 import central.studio.dashboard.logic.multicast.MulticastLogic;
@@ -101,7 +101,7 @@ public class BroadcasterController {
     /// @return 新增后的数据
     @PostMapping
     @RequiresPermissions(Permissions.ADD)
-    public MulticastBroadcaster add(@RequestBody @Validated({Insert.class, Default.class}) BroadcasterParams params, @RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
+    public MulticastBroadcaster add(@RequestBody @Validated({Insert.class, Default.class}) MulticastBroadcasterParams params, @RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
         return this.logic.insert(params.toInput(), accountId, tenant);
     }
 
@@ -113,7 +113,7 @@ public class BroadcasterController {
     /// @return 更新后的数据
     @PutMapping
     @RequiresPermissions(Permissions.EDIT)
-    public MulticastBroadcaster update(@RequestBody @Validated({Update.class, Default.class}) BroadcasterParams params, @RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
+    public MulticastBroadcaster update(@RequestBody @Validated({Update.class, Default.class}) MulticastBroadcasterParams params, @RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
         return this.logic.update(params.toInput(), accountId, tenant);
     }
 

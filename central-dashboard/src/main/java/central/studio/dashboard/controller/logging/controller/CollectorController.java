@@ -29,7 +29,7 @@ import central.data.log.LogCollector;
 import central.starter.web.param.IdParams;
 import central.starter.web.param.IdsParams;
 import central.starter.web.query.IdQuery;
-import central.studio.dashboard.controller.logging.param.CollectorParams;
+import central.studio.dashboard.controller.logging.param.LoggingCollectorParams;
 import central.studio.dashboard.controller.logging.query.CollectorPageQuery;
 import central.studio.dashboard.logic.log.LogLogic;
 import central.validation.group.Insert;
@@ -93,7 +93,7 @@ public class CollectorController {
     /// @param tenant    租户标识
     /// @return 新增后的数据
     @PostMapping
-    public LogCollector add(@RequestBody @Validated({Insert.class, Default.class}) CollectorParams params, @RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
+    public LogCollector add(@RequestBody @Validated({Insert.class, Default.class}) LoggingCollectorParams params, @RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
         return this.logic.insertCollector(params.toInput(), accountId, tenant);
     }
 
@@ -104,7 +104,7 @@ public class CollectorController {
     /// @param tenant    租户标识
     /// @return 更新后的数据
     @PutMapping
-    public LogCollector update(@RequestBody @Validated({Update.class, Default.class}) CollectorParams params, @RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
+    public LogCollector update(@RequestBody @Validated({Update.class, Default.class}) LoggingCollectorParams params, @RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
         return this.logic.updateCollector(params.toInput(), accountId, tenant);
     }
 

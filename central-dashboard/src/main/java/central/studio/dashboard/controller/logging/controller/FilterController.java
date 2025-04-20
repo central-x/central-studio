@@ -29,7 +29,7 @@ import central.data.log.LogFilter;
 import central.starter.web.param.IdParams;
 import central.starter.web.param.IdsParams;
 import central.starter.web.query.IdQuery;
-import central.studio.dashboard.controller.logging.param.FilterParams;
+import central.studio.dashboard.controller.logging.param.LoggingFilterParams;
 import central.studio.dashboard.controller.logging.query.FilterPageQuery;
 import central.studio.dashboard.logic.log.LogLogic;
 import central.validation.group.Insert;
@@ -96,7 +96,7 @@ public class FilterController {
     /// @return 新增后的数据
     @PostMapping
     @RequiresPermissions(Permissions.ADD)
-    public LogFilter add(@RequestBody @Validated({Insert.class, Default.class}) FilterParams params, @RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
+    public LogFilter add(@RequestBody @Validated({Insert.class, Default.class}) LoggingFilterParams params, @RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
         return this.logic.insertFilter(params.toInput(), accountId, tenant);
     }
 
@@ -108,7 +108,7 @@ public class FilterController {
     /// @return 更新后的数据
     @PutMapping
     @RequiresPermissions(Permissions.EDIT)
-    public LogFilter update(@RequestBody @Validated({Update.class, Default.class}) FilterParams params, @RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
+    public LogFilter update(@RequestBody @Validated({Update.class, Default.class}) LoggingFilterParams params, @RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
         return this.logic.updateFilter(params.toInput(), accountId, tenant);
     }
 

@@ -30,6 +30,7 @@ import central.bean.Remarkable;
 import central.data.log.LogStorageInput;
 import central.sql.data.ModifiableEntity;
 import central.sql.meta.annotation.TableRelation;
+import central.util.Objectx;
 import central.validation.Label;
 import jakarta.annotation.Nonnull;
 import jakarta.persistence.Id;
@@ -103,7 +104,7 @@ public class LogStorageEntity extends ModifiableEntity implements Codeable, Avai
         this.setName(input.getName());
         this.setType(input.getType());
         this.setEnabled(input.getEnabled());
-        this.setRemark(input.getRemark());
+        this.setRemark(Objectx.getOrDefault(input.getRemark(), ""));
         this.setParams(input.getParams());
     }
 }

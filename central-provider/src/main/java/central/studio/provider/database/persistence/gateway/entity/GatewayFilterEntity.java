@@ -31,6 +31,7 @@ import central.bean.Tenantable;
 import central.data.gateway.GatewayFilterInput;
 import central.sql.data.ModifiableEntity;
 import central.util.Jsonx;
+import central.util.Objectx;
 import central.validation.Label;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -105,7 +106,7 @@ public class GatewayFilterEntity extends ModifiableEntity implements Available, 
         this.setPath(input.getPath());
         this.setOrder(input.getOrder());
         this.setEnabled(input.getEnabled());
-        this.setRemark(input.getRemark());
+        this.setRemark(Objectx.getOrDefault(input.getRemark(), ""));
         this.setParams(input.getParams());
         this.setPredicateJson(Jsonx.Default().serialize(input.getPredicates()));
     }

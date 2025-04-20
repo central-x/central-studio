@@ -31,6 +31,7 @@ import central.data.log.LogFilterInput;
 import central.sql.data.ModifiableEntity;
 import central.util.Jsonx;
 import central.util.Listx;
+import central.util.Objectx;
 import central.validation.Label;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -95,7 +96,7 @@ public class LogFilterEntity extends ModifiableEntity implements Codeable, Avail
         this.setCode(input.getCode());
         this.setName(input.getName());
         this.setEnabled(input.getEnabled());
-        this.setRemark(input.getRemark());
+        this.setRemark(Objectx.getOrDefault(input.getRemark(), ""));
         if (Listx.isNotEmpty(input.getPredicates())) {
             this.setPredicateJson(Jsonx.Default().serialize(input.getPredicates()));
         } else {

@@ -22,9 +22,9 @@
  * SOFTWARE.
  */
 
-package central.studio.dashboard.controller.identity.param;
+package central.studio.dashboard.controller.logging.param;
 
-import central.data.identity.IdentityStrategyInput;
+import central.data.log.LogCollectorInput;
 import central.validation.Label;
 import central.validation.group.Insert;
 import central.validation.group.Update;
@@ -34,16 +34,16 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-/// Identity Strategy Params
+/// Log Collector Params
 ///
-/// 认证策略入参
+/// 日志采集器入参
 ///
 /// @author Alan Yeh
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class StrategyParams {
+public class LoggingCollectorParams {
 
     @Label("主键")
     @Null(groups = Insert.class)
@@ -85,8 +85,8 @@ public class StrategyParams {
     @Size(min = 1, max = 5 * 1024 * 1024)
     private String params;
 
-    public IdentityStrategyInput toInput() {
-        return IdentityStrategyInput.builder()
+    public LogCollectorInput toInput() {
+        return LogCollectorInput.builder()
                 .id(this.getId())
                 .code(this.getCode())
                 .name(this.getName())

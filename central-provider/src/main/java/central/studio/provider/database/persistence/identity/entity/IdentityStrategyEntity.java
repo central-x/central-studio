@@ -30,6 +30,7 @@ import central.bean.Remarkable;
 import central.bean.Tenantable;
 import central.data.identity.IdentityStrategyInput;
 import central.sql.data.ModifiableEntity;
+import central.util.Objectx;
 import central.validation.Label;
 import jakarta.annotation.Nonnull;
 import jakarta.persistence.Id;
@@ -109,7 +110,7 @@ public class IdentityStrategyEntity extends ModifiableEntity implements Codeable
         this.setName(input.getName());
         this.setType(input.getType());
         this.setEnabled(input.getEnabled());
-        this.setRemark(input.getRemark());
+        this.setRemark(Objectx.getOrDefault(input.getRemark(), ""));
         this.setParams(input.getParams());
     }
 }

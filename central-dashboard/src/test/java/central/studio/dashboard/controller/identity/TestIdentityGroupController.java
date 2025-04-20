@@ -31,7 +31,7 @@ import central.starter.test.cookie.CookieStore;
 import central.studio.dashboard.DashboardApplication;
 import central.studio.dashboard.controller.TestController;
 import central.studio.dashboard.controller.identity.controller.IdentityGroupController;
-import central.studio.dashboard.controller.identity.param.GroupParams;
+import central.studio.dashboard.controller.identity.param.IdentityGroupParams;
 import central.util.Jsonx;
 import central.web.XForwardedHeaders;
 import org.hamcrest.Matchers;
@@ -66,7 +66,7 @@ public class TestIdentityGroupController extends TestController {
         var addRequest = MockMvcRequestBuilders.post(PATH)
                 .cookie(this.getSessionCookie(PATH, mvc, cookieStore))
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(Jsonx.Default().serialize(GroupParams.builder()
+                .content(Jsonx.Default().serialize(IdentityGroupParams.builder()
                         .code("centralx")
                         .name("CentralX")
                         .type(IdentityGroupType.UNIT)
@@ -149,7 +149,7 @@ public class TestIdentityGroupController extends TestController {
         var addRequest = MockMvcRequestBuilders.post(PATH)
                 .cookie(this.getSessionCookie(PATH, mvc, cookieStore))
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(Jsonx.Default().serialize(GroupParams.builder()
+                .content(Jsonx.Default().serialize(IdentityGroupParams.builder()
                         .code("centralx")
                         .name("CentralX")
                         .type(IdentityGroupType.UNIT)
@@ -176,7 +176,7 @@ public class TestIdentityGroupController extends TestController {
         var updateRequest = MockMvcRequestBuilders.put(PATH)
                 .cookie(this.getSessionCookie(PATH, mvc, cookieStore))
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(Jsonx.Default().serialize(GroupParams.builder()
+                .content(Jsonx.Default().serialize(IdentityGroupParams.builder()
                         .id(body.getId())
                         .code(body.getCode())
                         .name("CentralX Updated")

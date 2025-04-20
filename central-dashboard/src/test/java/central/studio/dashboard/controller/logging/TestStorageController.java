@@ -31,7 +31,7 @@ import central.starter.test.cookie.CookieStore;
 import central.studio.dashboard.DashboardApplication;
 import central.studio.dashboard.controller.TestController;
 import central.studio.dashboard.controller.logging.controller.StorageController;
-import central.studio.dashboard.controller.logging.param.StorageParams;
+import central.studio.dashboard.controller.logging.param.LoggingStorageParams;
 import central.studio.dashboard.controller.storage.param.BucketParams;
 import central.util.Jsonx;
 import central.util.Mapx;
@@ -67,7 +67,7 @@ public class TestStorageController extends TestController {
         var addRequest = MockMvcRequestBuilders.post(PATH)
                 .cookie(this.getSessionCookie(PATH, mvc, cookieStore))
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(Jsonx.Default().serialize(StorageParams.builder()
+                .content(Jsonx.Default().serialize(LoggingStorageParams.builder()
                         .code("test")
                         .name("测试本地存储器")
                         .type("file")
@@ -167,7 +167,7 @@ public class TestStorageController extends TestController {
         var addRequest = MockMvcRequestBuilders.post(PATH)
                 .cookie(this.getSessionCookie(PATH, mvc, cookieStore))
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(Jsonx.Default().serialize(StorageParams.builder()
+                .content(Jsonx.Default().serialize(LoggingStorageParams.builder()
                         .code("test")
                         .name("测试本地存储器")
                         .type("file")

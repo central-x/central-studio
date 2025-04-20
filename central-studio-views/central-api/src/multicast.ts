@@ -1,0 +1,128 @@
+/**
+ * Multicast API
+ *
+ * 广播管理
+ *
+ * @author Alan Yeh
+ */
+
+import {AxiosInstance} from 'axios';
+import {MulticastBroadcaster, MulticastMessage, Page, PageQuery} from './types';
+
+export interface MulticastBroadcasterParams {
+    id?: string;
+    applicationId: string;
+    name: string;
+    code: string;
+    type: string;
+    enabled: boolean;
+    remark?: string;
+    params: string;
+}
+
+export interface MulticastBroadcasterPageQuery extends PageQuery {
+    id?: string;
+    name?: string;
+    code?: string;
+    enabled?: boolean;
+}
+
+export interface MulticastMessagePageQuery extends PageQuery {
+    broadcasterId?: string;
+    sender?: string;
+    startTime?: string;
+    endTime?: string;
+}
+
+export const MulticastBroadcasterPermissions = {
+    VIEW: 'multicast:broadcaster:view',
+    ADD: 'multicast:broadcaster:add',
+    EDIT: 'multicast:broadcaster:edit',
+    DELETE: 'multicast:broadcaster:delete',
+    ENABLE: 'multicast:broadcaster:enable',
+    DISABLE: 'multicast:broadcaster:disable',
+    MESSAGE_VIEW: 'multicast:broadcaster:message:view',
+    MESSAGE_DELETE: 'multicast:broadcaster:message:delete',
+} as const;
+
+/**
+ * Multicast API 客户端
+ */
+export class MulticastApi {
+    constructor(private client: AxiosInstance) {
+    }
+
+    /**
+     * 按条件分页查询列表
+     */
+    async page(query: MulticastBroadcasterPageQuery): Promise<Page<MulticastBroadcaster>> {
+        const response = await this.client.get('/dashboard/api/multicast/broadcasters/page', {params: query});
+        return response.data;
+    }
+
+    /**
+     * 根据主键查询详情
+     */
+    async details(id: string): Promise<MulticastBroadcaster> {
+        const response = await this.client.get('/dashboard/api/multicast/broadcasters/details', {params: {id}});
+        return response.data;
+    }
+
+    /**
+     * 新增数据
+     */
+    async add(params: MulticastBroadcasterParams): Promise<MulticastBroadcaster> {
+        const response = await this.client.post('/dashboard/api/multicast/broadcasters', params);
+        return response.data;
+    }
+
+    /**
+     * 更新数据
+     */
+    async update(params: MulticastBroadcasterParams): Promise<MulticastBroadcaster> {
+        const response = await this.client.put('/dashboard/api/multicast/broadcasters', params);
+        return response.data;
+    }
+
+    /**
+     * 启用数据
+     */
+    async enable(id: string): Promise<MulticastBroadcaster> {
+        const response = await this.client.put('/dashboard/api/multicast/broadcasters/enable', {id});
+        return response.data;
+    }
+
+    /**
+     * 禁用数据
+     */
+    async disable(id: string): Promise<MulticastBroadcaster> {
+        const response = await this.client.put('/dashboard/api/multicast/broadcasters/disable', {id});
+        return response.data;
+    }
+
+    /**
+     * 删除数据
+     */
+    async delete(ids: string[]): Promise<number> {
+        const response = await this.client.delete('/dashboard/api/multicast/broadcasters', {params: {ids}});
+        return response.data;
+    }
+
+    /**
+     * 按条件分页查询消息列表
+     */
+    async pageMessages(query: MulticastMessagePageQuery): Promise<Page<MulticastMessage>> {
+        const response = await this.client.get('/dashboard/api/multicast/broadcasters/messages/page', {params: query});
+        return response.data;
+    }
+
+    /**
+     * 删除消息
+     */
+    async deleteMessages(ids: string[]): Promise<number> {
+        const response = await this.client.delete('/dashboard/api/multicast/broadcasters/messages', {params: {ids}});
+        return response.data;
+    }
+}
+
+export default MulticastApi;

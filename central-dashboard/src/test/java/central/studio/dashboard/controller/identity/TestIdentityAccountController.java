@@ -30,7 +30,7 @@ import central.starter.test.cookie.CookieStore;
 import central.studio.dashboard.DashboardApplication;
 import central.studio.dashboard.controller.TestController;
 import central.studio.dashboard.controller.identity.controller.IdentityAccountController;
-import central.studio.dashboard.controller.identity.param.AccountParams;
+import central.studio.dashboard.controller.identity.param.IdentityAccountParams;
 import central.util.Jsonx;
 import central.web.XForwardedHeaders;
 import org.hamcrest.Matchers;
@@ -65,7 +65,7 @@ public class TestIdentityAccountController extends TestController {
         var addRequest = MockMvcRequestBuilders.post(PATH)
                 .cookie(this.getSessionCookie(PATH, mvc, cookieStore))
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(Jsonx.Default().serialize(AccountParams.builder()
+                .content(Jsonx.Default().serialize(IdentityAccountParams.builder()
                         .username("centralx")
                         .email("support@central-x.com")
                         .mobile("13000000000")
@@ -159,7 +159,7 @@ public class TestIdentityAccountController extends TestController {
         var addRequest = MockMvcRequestBuilders.post(PATH)
                 .cookie(this.getSessionCookie(PATH, mvc, cookieStore))
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(Jsonx.Default().serialize(AccountParams.builder()
+                .content(Jsonx.Default().serialize(IdentityAccountParams.builder()
                         .username("centralx")
                         .email("support@central-x.com")
                         .mobile("13000000000")
@@ -192,7 +192,7 @@ public class TestIdentityAccountController extends TestController {
         var updateRequest = MockMvcRequestBuilders.put(PATH)
                 .cookie(this.getSessionCookie(PATH, mvc, cookieStore))
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(Jsonx.Default().serialize(AccountParams.builder()
+                .content(Jsonx.Default().serialize(IdentityAccountParams.builder()
                         .id(body.getId())
                         .username("central-x")
                         .email(body.getEmail())

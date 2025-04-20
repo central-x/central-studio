@@ -26,6 +26,7 @@ package central.studio.provider.database.persistence.saas.entity;
 
 import central.data.saas.TenantInput;
 import central.sql.data.ModifiableEntity;
+import central.util.Objectx;
 import central.validation.Label;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -92,6 +93,6 @@ public class TenantEntity extends ModifiableEntity {
         this.setName(input.getName());
         this.setDatabaseId(input.getDatabaseId());
         this.setEnabled(input.getEnabled());
-        this.setRemark(input.getRemark());
+        this.setRemark(Objectx.getOrDefault(input.getRemark(), ""));
     }
 }

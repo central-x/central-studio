@@ -1,15 +1,41 @@
 {
   "name": "@centralx/api",
-  "private": true,
-  "version": "0.0.1",
+  "version": "1.0.0",
+  "description": "CentralX Dashboard API TypeScript Client",
   "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview"
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
   },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest",
+    "test:coverage": "vitest --coverage",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "centralx",
+    "api",
+    "dashboard"
+  ],
+  "author": "Alan Yeh",
+  "license": "MIT",
   "devDependencies": {
+    "@types/node": "^25.9.1",
+    "dotenv": "^17.4.2",
     "typescript": "~5.8.3",
-    "vite": "^7.0.0"
+    "vitest": "^4.1.7"
+  },
+  "dependencies": {
+    "axios": "^1.7.0"
   }
 }

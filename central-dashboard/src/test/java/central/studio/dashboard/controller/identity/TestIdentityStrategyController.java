@@ -31,7 +31,7 @@ import central.starter.test.cookie.CookieStore;
 import central.studio.dashboard.DashboardApplication;
 import central.studio.dashboard.controller.TestController;
 import central.studio.dashboard.controller.identity.controller.IdentityStrategyController;
-import central.studio.dashboard.controller.identity.param.StrategyParams;
+import central.studio.dashboard.controller.identity.param.IdentityStrategyParams;
 import central.studio.dashboard.controller.storage.param.BucketParams;
 import central.util.Jsonx;
 import central.util.Mapx;
@@ -70,7 +70,7 @@ public class TestIdentityStrategyController extends TestController {
         var addRequest = MockMvcRequestBuilders.post(PATH)
                 .cookie(this.getSessionCookie(PATH, mvc, cookieStore))
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(Jsonx.Default().serialize(StrategyParams.builder()
+                .content(Jsonx.Default().serialize(IdentityStrategyParams.builder()
                         .code("oauth")
                         .name("测试 OAuth 策略")
                         .type("oauth")
@@ -168,7 +168,7 @@ public class TestIdentityStrategyController extends TestController {
         var addRequest = MockMvcRequestBuilders.post(PATH)
                 .cookie(this.getSessionCookie(PATH, mvc, cookieStore))
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(Jsonx.Default().serialize(StrategyParams.builder()
+                .content(Jsonx.Default().serialize(IdentityStrategyParams.builder()
                         .code("oauth")
                         .name("测试 OAuth 策略")
                         .type("oauth")

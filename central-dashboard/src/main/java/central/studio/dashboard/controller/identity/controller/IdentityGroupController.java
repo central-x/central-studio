@@ -28,7 +28,7 @@ import central.bean.Page;
 import central.data.identity.IdentityGroup;
 import central.starter.web.param.IdsParams;
 import central.starter.web.query.IdQuery;
-import central.studio.dashboard.controller.identity.param.GroupParams;
+import central.studio.dashboard.controller.identity.param.IdentityGroupParams;
 import central.studio.dashboard.controller.identity.query.StrategyPageQuery;
 import central.studio.dashboard.logic.identity.IdentityGroupLogic;
 import central.validation.group.Insert;
@@ -91,7 +91,7 @@ public class IdentityGroupController {
     /// @return 新增后数据
     @PostMapping
     @RequiresPermissions(Permissions.ADD)
-    public IdentityGroup add(@RequestBody @Validated({Insert.class, Default.class}) GroupParams params, @RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
+    public IdentityGroup add(@RequestBody @Validated({Insert.class, Default.class}) IdentityGroupParams params, @RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
         return this.logic.insert(params.toInput(), accountId, tenant);
     }
 
@@ -103,7 +103,7 @@ public class IdentityGroupController {
     /// @return 更新后数据
     @PutMapping
     @RequiresPermissions(Permissions.EDIT)
-    public IdentityGroup update(@RequestBody @Validated({Update.class, Default.class}) GroupParams params, @RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
+    public IdentityGroup update(@RequestBody @Validated({Update.class, Default.class}) IdentityGroupParams params, @RequestAttribute String accountId, @RequestHeader(XForwardedHeaders.TENANT) String tenant) {
         return this.logic.update(params.toInput(), accountId, tenant);
     }
 

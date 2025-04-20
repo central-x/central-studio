@@ -28,6 +28,7 @@ import central.bean.Tenantable;
 import central.data.authority.RoleInput;
 import central.sql.data.ModifiableEntity;
 import central.sql.meta.annotation.TableRelation;
+import central.util.Objectx;
 import central.validation.Label;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -100,6 +101,6 @@ public class RoleEntity extends ModifiableEntity implements Tenantable {
         this.setCode(input.getCode());
         this.setName(input.getName());
         this.setEnabled(input.getEnabled());
-        this.setRemark(input.getRemark());
+        this.setRemark(Objectx.getOrDefault(input.getRemark(), ""));
     }
 }

@@ -30,6 +30,7 @@ import central.data.authority.option.MenuType;
 import central.sql.data.ModifiableEntity;
 import central.sql.meta.annotation.Relation;
 import central.studio.provider.database.persistence.saas.entity.ApplicationEntity;
+import central.util.Objectx;
 import central.validation.Enums;
 import central.validation.Label;
 import jakarta.persistence.Id;
@@ -123,14 +124,14 @@ public class MenuEntity extends ModifiableEntity implements Tenantable {
     public void fromInput(MenuInput input) {
         this.setId(input.getId());
         this.setApplicationId(input.getApplicationId());
-        this.setParentId(input.getParentId());
+        this.setParentId(Objectx.getOrDefault(input.getParentId(), ""));
         this.setCode(input.getCode());
         this.setName(input.getName());
-        this.setIcon(input.getIcon());
-        this.setUrl(input.getUrl());
+        this.setIcon(Objectx.getOrDefault(input.getIcon(), ""));
+        this.setUrl(Objectx.getOrDefault(input.getUrl(), ""));
         this.setType(input.getType());
         this.setEnabled(input.getEnabled());
         this.setOrder(input.getOrder());
-        this.setRemark(input.getRemark());
+        this.setRemark(Objectx.getOrDefault(input.getRemark(), ""));
     }
 }

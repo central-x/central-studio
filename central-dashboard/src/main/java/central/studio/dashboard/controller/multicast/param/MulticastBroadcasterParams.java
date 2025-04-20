@@ -22,10 +22,9 @@
  * SOFTWARE.
  */
 
-package central.studio.dashboard.controller.identity.param;
+package central.studio.dashboard.controller.multicast.param;
 
-import central.data.identity.IdentityGroupInput;
-import central.data.identity.option.IdentityGroupType;
+import central.data.multicast.MulticastBroadcasterInput;
 import central.validation.Label;
 import central.validation.group.Insert;
 import central.validation.group.Update;
@@ -35,24 +34,26 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-/// 组参数
+/// Multicast Broadcaster Params
+///
+/// 广播器入参
 ///
 /// @author Alan Yeh
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class GroupParams {
-
+public class MulticastBroadcasterParams {
     @Label("主键")
     @Null(groups = Insert.class)
     @NotBlank(groups = Update.class)
     @Size(min = 1, max = 32, groups = Insert.class)
     private String id;
 
-    @Label("父组主键")
-    @Size(max = 32)
-    private String parentId;
+    @Label("应用主键")
+    @NotNull
+    @Size(min = 1, max = 32)
+    private String applicationId;
 
     @Label("标识")
     @NotBlank
@@ -71,21 +72,33 @@ public class GroupParams {
     private String name;
 
     @Label("类型")
-    @NotNull
-    private IdentityGroupType type;
+    @NotBlank
+    @Size(min = 1, max = 32)
+    private String type;
 
-    @Label("排序号")
+    @Label("是否启用")
     @NotNull
-    private Integer order;
+    private Boolean enabled;
 
-    public IdentityGroupInput toInput() {
-        return IdentityGroupInput.builder()
+    @Label("备注")
+    @Size(max = 1024)
+    private String remark;
+
+    @Label("初始化参数")
+    @NotNull
+    @Size(min = 1, max = 5 * 1024 * 1024)
+    private String params;
+
+    public MulticastBroadcasterInput toInput() {
+        return MulticastBroadcasterInput.builder()
                 .id(this.getId())
-                .parentId(this.getParentId())
+                .applicationId(this.getApplicationId())
                 .code(this.getCode())
                 .name(this.getName())
                 .type(this.getType())
-                .order(this.getOrder())
+                .enabled(this.getEnabled())
+                .remark(this.getRemark())
+                .params(this.getParams())
                 .build();
     }
 }

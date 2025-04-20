@@ -19,3 +19,12 @@ studio:
         permissions:
           includes:
             - identity:*
+    supervisor:
+      username: syssa
+      email: syssa@central-x.com
+      name: 超级管理员
+      password: x.123456
+      location: "Guangzhou, China"
+      website: https://central-x.com
+      avatar: ""
+      enabled: true

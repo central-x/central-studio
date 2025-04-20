@@ -25,6 +25,7 @@
 package central.studio.dashboard.controller.identity.param;
 
 import central.data.identity.IdentityAccountInput;
+import central.data.identity.IdentityAccountProfileInput;
 import central.validation.Label;
 import central.validation.group.Insert;
 import central.validation.group.Update;
@@ -45,7 +46,7 @@ import java.util.List;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class AccountParams {
+public class IdentityAccountParams {
 
     @Label("主键")
     @Null(groups = Insert.class)
@@ -93,6 +94,9 @@ public class AccountParams {
     @Label("组主键列表")
     private List<String> groupIds;
 
+    @Label("用户配置")
+    private IdentityAccountProfileInput profile;
+
     public IdentityAccountInput toInput() {
         return IdentityAccountInput.builder()
                 .id(this.getId())
@@ -104,6 +108,7 @@ public class AccountParams {
                 .enabled(this.getEnabled())
                 .deleted(this.getDeleted())
                 .groupIds(this.getGroupIds())
+                .profile(this.getProfile())
                 .build();
     }
 }

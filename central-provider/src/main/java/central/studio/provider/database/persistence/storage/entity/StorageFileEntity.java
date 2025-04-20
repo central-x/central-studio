@@ -28,6 +28,7 @@ import central.bean.Codeable;
 import central.bean.Tenantable;
 import central.data.storage.StorageFileInput;
 import central.sql.data.ModifiableEntity;
+import central.util.Objectx;
 import central.validation.Label;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -103,7 +104,7 @@ public class StorageFileEntity extends ModifiableEntity implements Codeable, Ten
     public void fromInput(StorageFileInput input) {
         this.setId(input.getId());
         this.setBucketId(input.getBucketId());
-        this.setParentId(input.getParentId());
+        this.setParentId(Objectx.getOrDefault(input.getParentId(), ""));
         this.setCode(input.getCode());
         this.setName(input.getName());
         this.setDirectory(input.getDirectory());

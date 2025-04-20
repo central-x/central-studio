@@ -42,7 +42,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class PredicateParams {
+public class LoggingPredicateParams {
 
     @Label("断言类型")
     @NotBlank

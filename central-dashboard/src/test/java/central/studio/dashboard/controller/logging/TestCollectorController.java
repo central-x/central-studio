@@ -31,7 +31,7 @@ import central.starter.test.cookie.CookieStore;
 import central.studio.dashboard.DashboardApplication;
 import central.studio.dashboard.controller.TestController;
 import central.studio.dashboard.controller.logging.controller.CollectorController;
-import central.studio.dashboard.controller.logging.param.CollectorParams;
+import central.studio.dashboard.controller.logging.param.LoggingCollectorParams;
 import central.studio.dashboard.controller.storage.param.BucketParams;
 import central.util.Jsonx;
 import central.util.Mapx;
@@ -67,7 +67,7 @@ public class TestCollectorController extends TestController {
         var addRequest = MockMvcRequestBuilders.post(PATH)
                 .cookie(this.getSessionCookie(PATH, mvc, cookieStore))
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(Jsonx.Default().serialize(CollectorParams.builder()
+                .content(Jsonx.Default().serialize(LoggingCollectorParams.builder()
                         .code("test")
                         .name("测试 Http 采集器")
                         .type("http")
@@ -163,7 +163,7 @@ public class TestCollectorController extends TestController {
         var addRequest = MockMvcRequestBuilders.post(PATH)
                 .cookie(this.getSessionCookie(PATH, mvc, cookieStore))
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(Jsonx.Default().serialize(CollectorParams.builder()
+                .content(Jsonx.Default().serialize(LoggingCollectorParams.builder()
                         .code("test")
                         .name("测试 Http 采集器")
                         .type("http")

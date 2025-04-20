@@ -32,8 +32,8 @@ import central.starter.test.cookie.CookieStore;
 import central.studio.dashboard.DashboardApplication;
 import central.studio.dashboard.controller.TestController;
 import central.studio.dashboard.controller.logging.controller.FilterController;
-import central.studio.dashboard.controller.logging.param.FilterParams;
-import central.studio.dashboard.controller.logging.param.PredicateParams;
+import central.studio.dashboard.controller.logging.param.LoggingFilterParams;
+import central.studio.dashboard.controller.logging.param.LoggingPredicateParams;
 import central.studio.provider.database.persistence.log.entity.LogCollectorEntity;
 import central.studio.provider.database.persistence.log.entity.LogStorageEntity;
 import central.studio.provider.database.persistence.log.mapper.LogCollectorMapper;
@@ -83,7 +83,7 @@ public class TestFilterController extends TestController {
         var addRequest = MockMvcRequestBuilders.post(PATH)
                 .cookie(this.getSessionCookie(PATH, mvc, cookieStore))
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(Jsonx.Default().serialize(FilterParams.builder()
+                .content(Jsonx.Default().serialize(LoggingFilterParams.builder()
                         .code("test")
                         .name("测试过滤器")
                         .enabled(Boolean.TRUE)
@@ -91,7 +91,7 @@ public class TestFilterController extends TestController {
                         .collectorIds(List.of(collector.getId()))
                         .storageIds(List.of(storage.getId()))
                         .predicates(List.of(
-                                PredicateParams.builder().type("tenant").params(Jsonx.Default().serialize(Map.of("tenantCode", "master"))).build()
+                                LoggingPredicateParams.builder().type("tenant").params(Jsonx.Default().serialize(Map.of("tenantCode", "master"))).build()
                         )).build()))
                 .accept(MediaType.APPLICATION_JSON)
                 .header(XForwardedHeaders.TENANT, "master");
@@ -183,7 +183,7 @@ public class TestFilterController extends TestController {
         var addRequest = MockMvcRequestBuilders.post(PATH)
                 .cookie(this.getSessionCookie(PATH, mvc, cookieStore))
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(Jsonx.Default().serialize(FilterParams.builder()
+                .content(Jsonx.Default().serialize(LoggingFilterParams.builder()
                         .code("test")
                         .name("测试过滤器")
                         .enabled(Boolean.TRUE)
@@ -191,7 +191,7 @@ public class TestFilterController extends TestController {
                         .collectorIds(List.of(collector.getId()))
                         .storageIds(List.of(storage.getId()))
                         .predicates(List.of(
-                                PredicateParams.builder().type("tenant").params(Jsonx.Default().serialize(Map.of("tenantCode", "master"))).build()
+                                LoggingPredicateParams.builder().type("tenant").params(Jsonx.Default().serialize(Map.of("tenantCode", "master"))).build()
                         )).build()))
                 .accept(MediaType.APPLICATION_JSON)
                 .header(XForwardedHeaders.TENANT, "master");
@@ -216,7 +216,7 @@ public class TestFilterController extends TestController {
         var updateRequest = MockMvcRequestBuilders.put(PATH)
                 .cookie(this.getSessionCookie(PATH, mvc, cookieStore))
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(Jsonx.Default().serialize(FilterParams.builder()
+                .content(Jsonx.Default().serialize(LoggingFilterParams.builder()
                         .id(body.getId())
                         .code(body.getCode())
                         .name(body.getName())
@@ -225,7 +225,7 @@ public class TestFilterController extends TestController {
                         .collectorIds(List.of(collector.getId()))
                         .storageIds(List.of(storage.getId()))
                         .predicates(List.of(
-                                PredicateParams.builder().type("tenant").params(Jsonx.Default().serialize(Map.of("tenantCode", "master"))).build()
+                                LoggingPredicateParams.builder().type("tenant").params(Jsonx.Default().serialize(Map.of("tenantCode", "master"))).build()
                         )).build()))
                 .accept(MediaType.APPLICATION_JSON)
                 .header(XForwardedHeaders.TENANT, "master");
