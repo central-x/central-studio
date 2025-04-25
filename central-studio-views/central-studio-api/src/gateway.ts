@@ -8,6 +8,7 @@
 
 import {AxiosInstance} from 'axios';
 import {GatewayFilter, Page, PageQuery} from './types';
+import {getClient} from './client';
 
 export interface GatewayFilterParams {
     id?: string;
@@ -45,8 +46,11 @@ export const GatewayFilterPermissions = {
  * Gateway API 客户端
  */
 export class GatewayApi {
-    constructor(private client: AxiosInstance) {
+    constructor(client?: AxiosInstance) {
+        this.client = client ?? getClient();
     }
+
+    private client: AxiosInstance;
 
     /**
      * 按条件分页查询列表
@@ -105,4 +109,5 @@ export class GatewayApi {
     }
 }
 
-export default GatewayApi;
+const gatewayApi = new GatewayApi();
+export default gatewayApi;

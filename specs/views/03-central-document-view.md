@@ -55,5 +55,5 @@
 
 ## 依赖
 
-- `central-api`
+- `central-studio-api`
 - `central-document` (后端)

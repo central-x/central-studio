@@ -1,0 +1,18 @@
+# <type>(<scope>)：<summary>
+#
+# Types: feature | fix | docs | refactor | test | perf | chore | style | ci
+#
+# --- Example ---
+# feature(central-starter-logging)：新增 Log4J 的支持
+#
+# - 新增 HttpAppender，支持通过网络传输日志到 central-logging
+# - 新增 FileAppender，支持自定义格式的日志
+#
+################
+# 详细说明（可选）：
+#
+################
+# 影响范围（可选）：
+# - 用户可见变化
+# - 需要更新文档
+# - 需要数据迁移

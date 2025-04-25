@@ -56,5 +56,5 @@
 
 ## 依赖
 
-- `central-api`
+- `central-studio-api`
 - `central-identity` (后端)

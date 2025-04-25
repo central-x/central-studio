@@ -8,6 +8,7 @@
 
 import {AxiosInstance} from 'axios';
 import {Page, PageQuery, StorageBucket, StorageObject} from './types';
+import {getClient} from './client';
 
 export interface StorageBucketParams {
     id?: string;
@@ -53,8 +54,11 @@ export const StoragePermissions = {
  * Storage API 客户端
  */
 export class StorageApi {
-    constructor(private client: AxiosInstance) {
+    constructor(client?: AxiosInstance) {
+        this.client = client ?? getClient();
     }
+
+    private client: AxiosInstance;
 
     /**
      * 按条件分页查询存储桶列表
@@ -137,4 +141,5 @@ export class StorageApi {
     }
 }
 
-export default StorageApi;
+const storageApi = new StorageApi();
+export default storageApi;

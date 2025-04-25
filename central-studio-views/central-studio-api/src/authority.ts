@@ -8,6 +8,7 @@
 
 import {AxiosInstance} from 'axios';
 import {Menu, Page, PageQuery, PrincipalType, RangeType, Role, RolePermission, RolePrincipal, RoleRange} from './types';
+import {getClient} from './client';
 
 // ============ Role API ============
 
@@ -59,8 +60,11 @@ export const RolePermissions = {
  * Role API 客户端
  */
 export class RoleApi {
-    constructor(private client: AxiosInstance) {
+    constructor(client?: AxiosInstance) {
+        this.client = client ?? getClient();
     }
+
+    private client: AxiosInstance;
 
     /**
      * 按条件分页查询数据列表
@@ -254,8 +258,11 @@ export const MenuPermissions = {
  * Menu API 客户端
  */
 export class MenuApi {
-    constructor(private client: AxiosInstance) {
+    constructor(client?: AxiosInstance) {
+        this.client = client ?? getClient();
     }
+
+    private client: AxiosInstance;
 
     /**
      * 按条件查询数据列表（菜单数据量不大，一次性返回所有数据）
@@ -338,4 +345,7 @@ export class MenuApi {
     }
 }
 
-export default {RoleApi, MenuApi};
+const roleApi = new RoleApi();
+const menuApi = new MenuApi();
+export {roleApi, menuApi};
+export default {roleApi, menuApi};

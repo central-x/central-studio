@@ -1,8 +1,8 @@
-# Central API
+# Central Studio API
 
 ## 模块概述
 
-- **项目**: `central-api`
+- **项目**: `central-studio-api`
 - **定位**: 共享 API 基础库，封装后端服务 API 为 npm 类库
 - **发布方式**: npm 包，供内部视图和外部前端项目使用
 
@@ -49,11 +49,11 @@
 ## 使用方式
 
 ```bash
-npm install central-api
+npm install central-studio-api
 ```
 
 ```typescript
-import {IdentityAPI, DashboardAPI, StorageAPI} from 'central-api';
+import {IdentityAPI, DashboardAPI, StorageAPI} from 'central-studio-api';
 ```
 
 ## 依赖方

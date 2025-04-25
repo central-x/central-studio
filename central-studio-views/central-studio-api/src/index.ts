@@ -7,27 +7,28 @@
 // 类型导出
 export * from './types/index';
 
-// 客户端工厂
-export {createClient} from './client';
-export type {AxiosInstance} from 'axios';
+// 客户端配置
+export {configureClient, getClient} from './client';
+export type {AxiosInstance, AxiosStatic} from 'axios';
 
-// Session API
-export {SessionApi} from './session';
+// ============ Session API ============
+export {SessionApi, default as sessionApi} from './session';
 export type {SessionAccount, UpdatePasswordParams} from './session';
 
-// SaaS API
-export {TenantApi, ApplicationApi} from './saas';
+// ============ SaaS API ============
+export {TenantApi, ApplicationApi, default as saasApi} from './saas';
 export type {
     TenantParams,
     TenantPageQuery,
     TenantPermissions,
     ApplicationParams,
+    ApplicationRouteParams,
     ApplicationPageQuery,
     ApplicationPermissions,
 } from './saas';
 
-// Storage API
-export {StorageApi} from './storage';
+// ============ Storage API ============
+export {StorageApi, default as storageApi} from './storage';
 export type {
     StorageBucketParams,
     StorageBucketPageQuery,
@@ -36,8 +37,8 @@ export type {
     StoragePermissions,
 } from './storage';
 
-// Identity API
-export {IdentityAccountApi, IdentityGroupApi, IdentityStrategyApi} from './identity';
+// ============ Identity API ============
+export {IdentityAccountApi, IdentityGroupApi, IdentityStrategyApi, default as identityApi} from './identity';
 export type {
     IdentityAccountParams,
     IdentityAccountPageQuery,
@@ -50,8 +51,8 @@ export type {
     IdentityStrategyPermissions,
 } from './identity';
 
-// Authority API
-export {RoleApi, MenuApi} from './authority';
+// ============ Authority API ============
+export {RoleApi, MenuApi, default as authorityApi} from './authority';
 export type {
     RoleParams,
     RolePageQuery,
@@ -64,16 +65,17 @@ export type {
     MenuPermissions,
 } from './authority';
 
-// Gateway API
-export {GatewayApi} from './gateway';
+// ============ Gateway API ============
+export {GatewayApi, default as gatewayApi} from './gateway';
 export type {
     GatewayFilterParams,
     GatewayFilterPageQuery,
+    GatewayPredicateInput,
     GatewayFilterPermissions,
 } from './gateway';
 
-// Logging API
-export {LogCollectorApi, LogFilterApi, LogStorageApi} from './logging';
+// ============ Logging API ============
+export {LogCollectorApi, LogFilterApi, LogStorageApi, default as loggingApi} from './logging';
 export type {
     LoggingCollectorParams,
     LoggingCollectorPageQuery,
@@ -87,8 +89,8 @@ export type {
     LoggingStoragePermissions,
 } from './logging';
 
-// Multicast API
-export {MulticastApi} from './multicast';
+// ============ Multicast API ============
+export {MulticastApi, default as multicastApi} from './multicast';
 export type {
     MulticastBroadcasterParams,
     MulticastBroadcasterPageQuery,
@@ -96,15 +98,15 @@ export type {
     MulticastBroadcasterPermissions,
 } from './multicast';
 
-// System API
-export {DatabaseApi, DictionaryApi} from './system';
+// ============ System API ============
+export {DatabaseApi, DictionaryApi, default as systemApi} from './system';
 export type {
     DatabaseParams,
+    DatabasePropertiesParams,
     DatabasePageQuery,
     DatabasePermissions,
     DictionaryParams,
     DictionaryPageQuery,
     DictionaryItemParams,
-    DictionaryItemPageQuery,
     DictionaryPermissions,
 } from './system';

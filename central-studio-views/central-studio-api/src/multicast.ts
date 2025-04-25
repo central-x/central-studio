@@ -8,6 +8,7 @@
 
 import {AxiosInstance} from 'axios';
 import {MulticastBroadcaster, MulticastMessage, Page, PageQuery} from './types';
+import {getClient} from './client';
 
 export interface MulticastBroadcasterParams {
     id?: string;
@@ -49,8 +50,11 @@ export const MulticastBroadcasterPermissions = {
  * Multicast API 客户端
  */
 export class MulticastApi {
-    constructor(private client: AxiosInstance) {
+    constructor(client?: AxiosInstance) {
+        this.client = client ?? getClient();
     }
+
+    private client: AxiosInstance;
 
     /**
      * 按条件分页查询列表
@@ -125,4 +129,5 @@ export class MulticastApi {
     }
 }
 
-export default MulticastApi;
+const multicastApi = new MulticastApi();
+export default multicastApi;

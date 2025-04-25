@@ -11,7 +11,7 @@
 | `src/saas.ts`      | 租户、应用管理 API       |
 | `src/identity.ts`  | 身份认证 API（账户、组、策略） |
 | `src/authority.ts` | 权限管理 API（角色、菜单）   |
-| `src/storage.ts`    | 存储 API            |
+| `src/storage.ts`   | 存储 API            |
 | `src/gateway.ts`   | 网关过滤 API          |
 | `src/logging.ts`   | 日志中心 API          |
 | `src/multicast.ts` | 广播中心 API          |
@@ -35,7 +35,8 @@ Params（新增/修改参数）、PageQuery（分页查询参数）等定义必�
 
 ### 单元测试逻辑必须与后端一致
 
-central-api 的单元测试逻辑必须与 central-dashboard 的单元测试逻辑保持一致，包括：
+central-studio-api 的单元测试逻辑必须与 central-dashboard 的单元测试逻辑保持一致，包括：
+
 - 测试用例的顺序和编号（case0, case1 等）
 - 每个测试用例验证的字段和断言
 - 测试数据的准备方式
@@ -45,7 +46,7 @@ central-api 的单元测试逻辑必须与 central-dashboard 的单元测试逻�
 
 ### 规格文档
 
-修改代码前应阅读 `specs/views/04-central-api.md` 了解模块设计目标和边界约束。
+修改代码前应阅读 `specs/views/04-central-studio-api.md` 了解模块设计目标和边界约束。
 
 ## 注意事项
 

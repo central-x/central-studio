@@ -8,6 +8,7 @@
 
 import {AxiosInstance} from 'axios';
 import {Application, IdentityAccount, Menu} from './types';
+import {getClient} from './client';
 
 export interface SessionAccount extends Omit<IdentityAccount, 'password' | 'groupId'> {
     password?: string;
@@ -23,8 +24,11 @@ export interface UpdatePasswordParams {
  * Session API 客户端
  */
 export class SessionApi {
-    constructor(private client: AxiosInstance) {
+    constructor(client?: AxiosInstance) {
+        this.client = client ?? getClient();
     }
+
+    private client: AxiosInstance;
 
     /**
      * 获取当前用户信息
@@ -69,4 +73,5 @@ export class SessionApi {
     }
 }
 
-export default SessionApi;
+const sessionApi = new SessionApi();
+export default sessionApi;

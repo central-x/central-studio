@@ -8,6 +8,7 @@
 
 import {AxiosInstance} from 'axios';
 import {LogCollector, LogFilter, LogPredicate, LogStorage, Page, PageQuery} from './types';
+import {getClient} from './client';
 
 // ============ Collector API ============
 
@@ -42,8 +43,11 @@ export const LoggingCollectorPermissions = {
  * Log Collector API 客户端
  */
 export class LogCollectorApi {
-    constructor(private client: AxiosInstance) {
+    constructor(client?: AxiosInstance) {
+        this.client = client ?? getClient();
     }
+
+    private client: AxiosInstance;
 
     /**
      * 按条件分页查询列表
@@ -143,8 +147,11 @@ export const LoggingFilterPermissions = {
  * Log Filter API 客户端
  */
 export class LogFilterApi {
-    constructor(private client: AxiosInstance) {
+    constructor(client?: AxiosInstance) {
+        this.client = client ?? getClient();
     }
+
+    private client: AxiosInstance;
 
     /**
      * 按条件分页查询列表
@@ -260,8 +267,11 @@ export const LoggingStoragePermissions = {
  * Log Storage API 客户端
  */
 export class LogStorageApi {
-    constructor(private client: AxiosInstance) {
+    constructor(client?: AxiosInstance) {
+        this.client = client ?? getClient();
     }
+
+    private client: AxiosInstance;
 
     /**
      * 按条件分页查询列表
@@ -320,4 +330,8 @@ export class LogStorageApi {
     }
 }
 
-export default {LogCollectorApi, LogFilterApi, LogStorageApi};
+const logCollectorApi = new LogCollectorApi();
+const logFilterApi = new LogFilterApi();
+const logStorageApi = new LogStorageApi();
+export {logCollectorApi, logFilterApi, logStorageApi};
+export default {logCollectorApi, logFilterApi, logStorageApi};

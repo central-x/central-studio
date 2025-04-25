@@ -46,5 +46,5 @@
 
 ## 依赖
 
-- `central-api`
+- `central-studio-api`
 - `central-dashboard` (后端)

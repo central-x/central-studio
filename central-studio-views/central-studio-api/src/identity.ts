@@ -8,6 +8,7 @@
 
 import {AxiosInstance} from 'axios';
 import {IdentityAccount, IdentityGroup, IdentityStrategy, Page, PageQuery} from './types';
+import {getClient} from './client';
 
 // ============ Account API ============
 
@@ -52,8 +53,11 @@ export const IdentityAccountPermissions = {
  * Identity Account API 客户端
  */
 export class IdentityAccountApi {
-    constructor(private client: AxiosInstance) {
+    constructor(client?: AxiosInstance) {
+        this.client = client ?? getClient();
     }
+
+    private client: AxiosInstance;
 
     /**
      * 按条件分页查询数据列表
@@ -161,8 +165,11 @@ export const IdentityGroupPermissions = {
  * Identity Group API 客户端
  */
 export class IdentityGroupApi {
-    constructor(private client: AxiosInstance) {
+    constructor(client?: AxiosInstance) {
+        this.client = client ?? getClient();
     }
+
+    private client: AxiosInstance;
 
     /**
      * 按条件分页查询数据列表
@@ -261,8 +268,11 @@ export const IdentityStrategyPermissions = {
  * Identity Strategy API 客户端
  */
 export class IdentityStrategyApi {
-    constructor(private client: AxiosInstance) {
+    constructor(client?: AxiosInstance) {
+        this.client = client ?? getClient();
     }
+
+    private client: AxiosInstance;
 
     /**
      * 按条件分页查询数据列表
@@ -305,4 +315,12 @@ export class IdentityStrategyApi {
     }
 }
 
-export default {IdentityAccountApi, IdentityGroupApi, IdentityStrategyApi};
+const identityAccountApi = new IdentityAccountApi();
+const identityGroupApi = new IdentityGroupApi();
+const identityStrategyApi = new IdentityStrategyApi();
+export {identityAccountApi, identityGroupApi, identityStrategyApi};
+export default {
+    identityAccountApi,
+    identityGroupApi,
+    identityStrategyApi,
+};

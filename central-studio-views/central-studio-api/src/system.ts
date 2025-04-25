@@ -8,6 +8,7 @@
 
 import {AxiosInstance} from 'axios';
 import {Database, Dictionary, Page, PageQuery} from './types';
+import {getClient} from './client';
 
 // ============ Database API ============
 
@@ -50,8 +51,11 @@ export const DatabasePermissions = {
  * Database API 客户端
  */
 export class DatabaseApi {
-    constructor(private client: AxiosInstance) {
+    constructor(client?: AxiosInstance) {
+        this.client = client ?? getClient();
     }
+
+    private client: AxiosInstance;
 
     /**
      * 按条件分页查询字典列表
@@ -147,8 +151,11 @@ export const DictionaryPermissions = {
  * Dictionary API 客户端
  */
 export class DictionaryApi {
-    constructor(private client: AxiosInstance) {
+    constructor(client?: AxiosInstance) {
+        this.client = client ?? getClient();
     }
+
+    private client: AxiosInstance;
 
     /**
      * 按条件分页查询字典列表
@@ -191,4 +198,7 @@ export class DictionaryApi {
     }
 }
 
-export default {DatabaseApi, DictionaryApi};
+const databaseApi = new DatabaseApi();
+const dictionaryApi = new DictionaryApi();
+export {databaseApi, dictionaryApi};
+export default {databaseApi, dictionaryApi};

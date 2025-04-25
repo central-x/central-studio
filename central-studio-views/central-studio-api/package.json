@@ -1,6 +1,6 @@
 {
-  "name": "@centralx/api",
-  "version": "1.0.0",
+  "name": "@centralx/central-studio-api",
+  "version": "0.0.1",
   "description": "CentralX Dashboard API TypeScript Client",
   "type": "module",
   "main": "./dist/index.js",

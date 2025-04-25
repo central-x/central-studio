@@ -35,12 +35,17 @@ export const TenantPermissions = {
     DISABLE: 'saas:tenant:disable',
 } as const;
 
+import {getClient} from './client';
+
 /**
  * Tenant API 客户端
  */
 export class TenantApi {
-    constructor(private client: AxiosInstance) {
+    constructor(client?: AxiosInstance) {
+        this.client = client ?? getClient();
     }
+
+    private client: AxiosInstance;
 
     /**
      * 按条件分页查询列表
@@ -146,8 +151,11 @@ export const ApplicationPermissions = {
  * Application API 客户端
  */
 export class ApplicationApi {
-    constructor(private client: AxiosInstance) {
+    constructor(client?: AxiosInstance) {
+        this.client = client ?? getClient();
     }
+
+    private client: AxiosInstance;
 
     /**
      * 按条件分页查询列表
@@ -243,4 +251,7 @@ export class ApplicationApi {
     }
 }
 
-export default {TenantApi, ApplicationApi};
+const tenantApi = new TenantApi();
+const applicationApi = new ApplicationApi();
+export {tenantApi, applicationApi};
+export default {tenantApi, applicationApi};
