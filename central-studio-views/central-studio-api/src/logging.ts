@@ -12,21 +12,39 @@ import {getClient} from './client';
 
 // ============ Collector API ============
 
+/**
+ * 日志采集器参数
+ */
 export interface LoggingCollectorParams {
+    /** 主键 */
     id?: string;
+    /** 标识 */
     name: string;
+    /** 名称 */
     code: string;
+    /** 类型 */
     type: string;
+    /** 备注 */
     remark?: string;
+    /** 是否启用 */
     enabled: boolean;
+    /** 初始化参数 */
     params: string;
 }
 
+/**
+ * 日志采集器分页查询
+ */
 export interface LoggingCollectorPageQuery extends PageQuery {
+    /** 主键 */
     id?: string;
+    /** 名称 */
     name?: string;
+    /** 标识 */
     code?: string;
+    /** 类型 */
     type?: string;
+    /** 是否启用 */
     enabled?: boolean;
 }
 
@@ -108,29 +126,55 @@ export class LogCollectorApi {
 
 // ============ Filter API ============
 
+/**
+ * 日志过滤器参数
+ */
 export interface LoggingFilterParams {
+    /** 主键 */
     id?: string;
+    /** 名称 */
     name: string;
+    /** 标识 */
     code: string;
+    /** 采集器主键 */
     collectorIds: string[];
+    /** 存储器主键 */
     storageIds: string[];
+    /** 备注 */
     remark?: string;
+    /** 是否启用 */
     enabled: boolean;
 }
 
+/**
+ * 日志过滤器分页查询
+ */
 export interface LoggingFilterPageQuery extends PageQuery {
+    /** 主键 */
     id?: string;
+    /** 名称 */
     name?: string;
+    /** 标识 */
     code?: string;
+    /** 采集器主键 */
     collectorId?: string;
+    /** 是否启用 */
     enabled?: boolean;
 }
 
+/**
+ * 日志断言参数
+ */
 export interface LoggingPredicateParams {
+    /** 主键 */
     id?: string;
+    /** 过滤器主键 */
     filterId: string;
+    /** 字段 */
     field: string;
+    /** 操作符 */
     operator: string;
+    /** 值 */
     value: string;
 }
 
@@ -236,21 +280,39 @@ export class LogFilterApi {
 
 // ============ Storage API ============
 
+/**
+ * 日志存储器参数
+ */
 export interface LoggingStorageParams {
+    /** 主键 */
     id?: string;
+    /** 名称 */
     name: string;
+    /** 标识 */
     code: string;
+    /** 类型 */
     type: string;
+    /** 备注 */
     remark?: string;
+    /** 是否启用 */
     enabled: boolean;
+    /** 初始化参数 */
     params: string;
 }
 
+/**
+ * 日志存储器分页查询
+ */
 export interface LoggingStoragePageQuery extends PageQuery {
+    /** 主键 */
     id?: string;
+    /** 名称 */
     name?: string;
+    /** 标识 */
     code?: string;
+    /** 类型 */
     type?: string;
+    /** 是否启用 */
     enabled?: boolean;
 }
 

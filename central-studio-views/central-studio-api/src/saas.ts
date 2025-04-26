@@ -11,18 +11,33 @@ import {Application, Page, PageQuery, Tenant} from './types';
 
 // ============ Tenant API ============
 
+/**
+ * 租户参数
+ */
 export interface TenantParams {
+    /** 主键 */
     id?: string;
+    /** 标识 */
     code: string;
+    /** 名称 */
     name: string;
+    /** 数据库主键 */
     databaseId: string;
+    /** 是否启用 */
     enabled: boolean;
+    /** 备注 */
     remark?: string;
 }
 
+/**
+ * 租户分页查询
+ */
 export interface TenantPageQuery extends PageQuery {
+    /** 主键 */
     id?: string;
+    /** 名称 */
     name?: string;
+    /** 标识 */
     code?: string;
 }
 
@@ -106,31 +121,59 @@ export class TenantApi {
 
 // ============ Application API ============
 
+/**
+ * 应用路由参数
+ */
 export interface ApplicationRouteParams {
+    /** 上下文路径 */
     contextPath: string;
+    /** 服务地址 */
     url: string;
+    /** 是否启用 */
     enabled: boolean;
+    /** 备注 */
     remark?: string;
 }
 
+/**
+ * 应用参数
+ */
 export interface ApplicationParams {
+    /** 主键 */
     id?: string;
+    /** 标识 */
     code: string;
+    /** 名称 */
     name: string;
+    /** 图标 */
     logo: string;
+    /** 上下文路径 */
     contextPath: string;
+    /** 业务视图首页 */
     businessView: string;
+    /** 管理视图首页 */
     consoleView: string;
+    /** 服务地址 */
     url: string;
+    /** 密钥 */
     secret: string;
+    /** 是否启用 */
     enabled: boolean;
+    /** 备注 */
     remark?: string;
+    /** 路由 */
     routes?: ApplicationRouteParams[];
 }
 
+/**
+ * 应用分页查询
+ */
 export interface ApplicationPageQuery extends PageQuery {
+    /** 主键 */
     id?: string;
+    /** 名称 */
     name?: string;
+    /** 标识 */
     code?: string;
 }
 

@@ -12,17 +12,31 @@ import {getClient} from './client';
 
 // ============ Account API ============
 
+/**
+ * 账户参数
+ */
 export interface IdentityAccountParams {
+    /** 主键 */
     id?: string;
+    /** 用户名 */
     username: string;
+    /** 姓名 */
     name: string;
+    /** 邮箱 */
     email?: string;
+    /** 手机号 */
     mobile?: string;
+    /** 头像 */
     avatar?: string;
+    /** 是否启用 */
     enabled: boolean;
+    /** 是否已删除 */
     deleted?: boolean;
+    /** 组主键列表 */
     groupIds?: string[];
+    /** 用户配置 */
     profile: {
+        /** 用户壁纸 */
         wallpaper?: string;
     };
 }
@@ -33,10 +47,15 @@ export interface IdentityAccountParams {
  * 与后端 AccountPageQuery 保持一致
  */
 export interface IdentityAccountPageQuery extends PageQuery {
+    /** 主键 */
     id?: string;
+    /** 用户名 */
     username?: string;
+    /** 邮箱 */
     email?: string;
+    /** 手机号 */
     mobile?: string;
+    /** 姓名 */
     name?: string;
 }
 
@@ -131,11 +150,17 @@ export type IdentityGroupType = 'area' | 'unit' | 'department';
  * 与后端 IdentityGroupParams 保持一致
  */
 export interface IdentityGroupParams {
+    /** 主键 */
     id?: string;
+    /** 父组主键 */
     parentId?: string;
+    /** 名称 */
     name: string;
+    /** 标识 */
     code: string;
+    /** 类型 */
     type: IdentityGroupType;
+    /** 排序号 */
     order: number;
 }
 
@@ -145,10 +170,15 @@ export interface IdentityGroupParams {
  * 与后端 StrategyPageQuery.GroupPageQuery 保持一致
  */
 export interface IdentityGroupPageQuery extends PageQuery {
+    /** 主键 */
     id?: string;
+    /** 父组主键 */
     parentId?: string;
+    /** 标识 */
     code?: string;
+    /** 名称 */
     name?: string;
+    /** 类型 */
     type?: IdentityGroupType;
 }
 
@@ -236,12 +266,19 @@ export class IdentityGroupApi {
  * 与后端 IdentityStrategyParams 保持一致
  */
 export interface IdentityStrategyParams {
+    /** 主键 */
     id?: string;
+    /** 名称 */
     name: string;
+    /** 标识 */
     code: string;
+    /** 类型 */
     type: string;
+    /** 是否启用 */
     enabled: boolean;
+    /** 备注 */
     remark?: string;
+    /** 初始化参数 */
     params: string;
 }
 
@@ -251,9 +288,13 @@ export interface IdentityStrategyParams {
  * 与后端 StrategyPageQuery 保持一致
  */
 export interface IdentityStrategyPageQuery extends PageQuery {
+    /** 主键 */
     id?: string;
+    /** 名称 */
     name?: string;
+    /** 标识 */
     code?: string;
+    /** 类型 */
     type?: string;
 }
 

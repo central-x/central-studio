@@ -12,29 +12,57 @@ import {getClient} from './client';
 
 // ============ Database API ============
 
+/**
+ * 数据库配置参数
+ */
 export interface DatabasePropertiesParams {
+    /** 驱动 */
     driver: string;
+    /** 连接字符串 */
     url: string;
+    /** 用户名 */
     username?: string;
+    /** 密码 */
     password?: string;
 }
 
+/**
+ * 数据库参数
+ */
 export interface DatabaseParams {
+    /** 主键 */
     id?: string;
+    /** 应用主键 */
     applicationId: string;
+    /** 名称 */
     name: string;
+    /** 标识 */
     code: string;
+    /** 类型 */
     type: string;
+    /** 备注 */
     remark?: string;
+    /** 是否启用 */
     enabled: boolean;
+    /** 主数据库 */
     master: DatabasePropertiesParams;
+    /** 从数据库 */
+    slaves?: DatabasePropertiesParams[];
+    /** 初始化参数 */
     params: string;
 }
 
+/**
+ * 数据库分页查询
+ */
 export interface DatabasePageQuery extends PageQuery {
+    /** 主键 */
     id?: string;
+    /** 名称 */
     name?: string;
+    /** 标识 */
     code?: string;
+    /** 驱动 */
     driver?: string;
 }
 
@@ -116,27 +144,51 @@ export class DatabaseApi {
 
 // ============ Dictionary API ============
 
+/**
+ * 字典参数
+ */
 export interface DictionaryParams {
+    /** 主键 */
     id?: string;
+    /** 所属应用主键 */
     applicationId: string;
+    /** 名称 */
     name: string;
+    /** 标识 */
     code: string;
+    /** 备注 */
     remark?: string;
+    /** 是否启用 */
     enabled: boolean;
+    /** 字典项 */
     items: DictionaryItemParams[];
 }
 
+/**
+ * 字典分页查询
+ */
 export interface DictionaryPageQuery extends PageQuery {
+    /** 主键 */
     id?: string;
+    /** 名称 */
     name?: string;
+    /** 标识 */
     code?: string;
+    /** 是否启用 */
     enabled?: boolean;
 }
 
+/**
+ * 字典项参数
+ */
 export interface DictionaryItemParams {
+    /** 名称 */
     name: string;
+    /** 标识 */
     code: string;
+    /** 是否主选项 */
     primary: boolean;
+    /** 排序号 */
     order: number;
 }
 

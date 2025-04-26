@@ -12,37 +12,71 @@ import {getClient} from './client';
 
 // ============ Role API ============
 
+/**
+ * 角色参数
+ */
 export interface RoleParams {
+    /** 主键 */
     id?: string;
+    /** 应用主键 */
     applicationId: string;
+    /** 名称 */
     name: string;
+    /** 标识 */
     code: string;
+    /** 备注 */
     remark?: string;
+    /** 是否启用 */
     enabled: boolean;
 }
 
+/**
+ * 角色分页查询
+ */
 export interface RolePageQuery extends PageQuery {
+    /** 应用主键 */
     applicationId: string;
+    /** 主键 */
     id?: string;
+    /** 名称 */
     name?: string;
+    /** 标识 */
     code?: string;
 }
 
+/**
+ * 角色权限关联参数
+ */
 export interface RolePermissionParams {
+    /** 应用主键 */
     applicationId: string;
+    /** 角色主键 */
     roleId: string;
+    /** 权限主键 */
     permissionIds: string[];
 }
 
+/**
+ * 角色主体关联参数
+ */
 export interface RolePrincipalParams {
+    /** 应用主键 */
     applicationId: string;
+    /** 角色主键 */
     roleId: string;
+    /** 授权主体 */
     principals: { id: string; type: PrincipalType }[];
 }
 
+/**
+ * 角色数据范围关联参数
+ */
 export interface RoleRangeParams {
+    /** 应用主键 */
     applicationId: string;
+    /** 角色主键 */
     roleId: string;
+    /** 授权范围 */
     ranges: { type: RangeType; targetId: string }[];
 }
 
@@ -227,23 +261,43 @@ export class RoleApi {
 
 // ============ Menu API ============
 
+/**
+ * 菜单参数
+ */
 export interface MenuParams {
+    /** 主键 */
     id?: string;
+    /** 应用主键 */
     applicationId: string;
+    /** 父菜单主键 */
     parentId?: string;
+    /** 名称 */
     name: string;
+    /** 标识 */
     code: string;
+    /** 图标 */
     icon?: string;
+    /** 地址 */
     url?: string;
+    /** 排序号 */
     order: number;
+    /** 类型 */
     type: 'business' | 'console';
+    /** 是否启用 */
     enabled: boolean;
+    /** 备注 */
     remark?: string;
 }
 
+/**
+ * 菜单分页查询
+ */
 export interface MenuPageQuery extends PageQuery {
+    /** 应用主键 */
     applicationId: string;
+    /** 父菜单主键 */
     parentId?: string;
+    /** 类型 */
     type?: 'business' | 'console';
 }
 

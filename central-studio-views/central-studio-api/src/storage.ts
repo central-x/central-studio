@@ -10,34 +10,65 @@ import {AxiosInstance} from 'axios';
 import {Page, PageQuery, StorageBucket, StorageObject} from './types';
 import {getClient} from './client';
 
+/**
+ * 存储桶参数
+ */
 export interface StorageBucketParams {
+    /** 主键 */
     id?: string;
+    /** 应用主键 */
     applicationId: string;
+    /** 名称 */
     name: string;
+    /** 标识 */
     code: string;
+    /** 类型 */
     type: string;
+    /** 备注 */
     remark?: string;
+    /** 是否启用 */
     enabled: boolean;
+    /** 初始化参数 */
     params: string;
 }
 
+/**
+ * 存储桶分页查询
+ */
 export interface StorageBucketPageQuery extends PageQuery {
+    /** 主键 */
     id?: string;
+    /** 名称 */
     name?: string;
+    /** 标识 */
     code?: string;
 }
 
+/**
+ * 存储对象参数
+ */
 export interface StorageObjectParams {
+    /** 主键 */
     id: string;
+    /** 存储桶主键 */
     bucketId: string;
+    /** 文件名 */
     name?: string;
+    /** 确认状态 */
     confirmed?: boolean;
 }
 
+/**
+ * 存储对象分页查询
+ */
 export interface StorageObjectPageQuery extends PageQuery {
+    /** 主键 */
     id?: string;
+    /** 文件名 */
     name?: string;
+    /** 存储桶主键 */
     bucketId?: string;
+    /** 路径 */
     path?: string;
 }
 

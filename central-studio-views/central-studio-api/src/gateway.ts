@@ -10,26 +10,49 @@ import {AxiosInstance} from 'axios';
 import {GatewayFilter, Page, PageQuery} from './types';
 import {getClient} from './client';
 
+/**
+ * 网关过滤器参数
+ */
 export interface GatewayFilterParams {
+    /** 主键 */
     id?: string;
+    /** 类型 */
     type: string;
+    /** 匹配路径 */
     path: string;
+    /** 排序号 */
     order?: number;
+    /** 是否启用 */
     enabled: boolean;
+    /** 备注 */
     remark?: string;
+    /** 初始化参数 */
     params: string;
+    /** 断言 */
     predicates?: GatewayPredicateInput[];
 }
 
+/**
+ * 网关断言输入
+ */
 export interface GatewayPredicateInput {
+    /** 类型 */
     type: string;
+    /** 参数 */
     params: string;
 }
 
+/**
+ * 网关过滤器分页查询
+ */
 export interface GatewayFilterPageQuery extends PageQuery {
+    /** 主键 */
     id?: string;
+    /** 名称 */
     name?: string;
+    /** 过滤器类名 */
     filterClass?: string;
+    /** 是否启用 */
     enabled?: boolean;
 }
 

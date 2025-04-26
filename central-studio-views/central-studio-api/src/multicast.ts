@@ -10,28 +10,53 @@ import {AxiosInstance} from 'axios';
 import {MulticastBroadcaster, MulticastMessage, Page, PageQuery} from './types';
 import {getClient} from './client';
 
+/**
+ * 广播器参数
+ */
 export interface MulticastBroadcasterParams {
+    /** 主键 */
     id?: string;
+    /** 应用主键 */
     applicationId: string;
+    /** 名称 */
     name: string;
+    /** 标识 */
     code: string;
+    /** 类型 */
     type: string;
+    /** 是否启用 */
     enabled: boolean;
+    /** 备注 */
     remark?: string;
+    /** 初始化参数 */
     params: string;
 }
 
+/**
+ * 广播器分页查询
+ */
 export interface MulticastBroadcasterPageQuery extends PageQuery {
+    /** 主键 */
     id?: string;
+    /** 名称 */
     name?: string;
+    /** 标识 */
     code?: string;
+    /** 是否启用 */
     enabled?: boolean;
 }
 
+/**
+ * 广播消息分页查询
+ */
 export interface MulticastMessagePageQuery extends PageQuery {
+    /** 广播器主键 */
     broadcasterId?: string;
+    /** 发送人 */
     sender?: string;
+    /** 开始时间 */
     startTime?: string;
+    /** 结束时间 */
     endTime?: string;
 }
 
