@@ -74,18 +74,6 @@ configureClient(axios => {
 | Multicast | `multicastApi`                                                  | 广播消息        |
 | System    | `databaseApi`, `dictionaryApi`                                  | 数据库、字典配置    |
 
-每类 API 都提供以下方法：
-
-| 方法               | 说明       |
-|------------------|----------|
-| `page(query)`    | 分页查询列表   |
-| `details(id)`    | 根据主键查询详情 |
-| `add(params)`    | 新增数据     |
-| `update(params)` | 更新数据     |
-| `delete(ids)`    | 删除数据     |
-| `enable(id)`     | 启用数据     |
-| `disable(id)`    | 禁用数据     |
-
 ## 类型定义
 
 所有类型在导入时自动可用：
